@@ -1,7 +1,7 @@
-# 🧠 Cisco Quiz — Comprehensive Networking Vocabulary, Questions and Answers
+# Cisco Networking Quiz - State Round Preparation and General Reference
 
 > [!TIP]
-> **🧭 Jump to a stage:** [📘 Basics](#stage-1) · [🚀 First steps](#stage-2) · [🛡️ Priority](#stage-3) · [⚙️ Practical work](#stage-4) · [🧰 Advanced](#stage-5) · [✅ Final](#stage-6)
+> **🧭 Jump to a stage:** [State Round](#state-round) · [📘 Basics](#stage-1) · [🚀 First steps](#stage-2) · [🛡️ Priority](#stage-3) · [⚙️ Practical work](#stage-4) · [🧰 Advanced](#stage-5) · [New practice](#addressing-practice) · [✅ Final](#stage-6)
 > **🎯 Goal:** Work from foundational concepts toward more complex configuration and scenario questions.
 
 > [!IMPORTANT]
@@ -15,6 +15,46 @@
 
 
 > **Guide order:** Basics and vocabulary → First study tasks → Common fundamentals and ports → Intermediate concepts → Advanced scenarios and protocol details → Final review. These are priority study topics, **not** a prediction of secret quiz items.
+
+---
+
+<a id="state-round"></a>
+
+## State Round: start here
+
+**Checked December 5, 2026.** The [official CP-19 schedule](https://www.uscyberpatriot.org/challenges-and-scoring-values/) lists the State Round for **December 10-13, 2026**:
+
+| High-school challenge | Assigned Content Course modules | Maximum points |
+|---|---|---:|
+| Networking Quiz - Platinum, Gold and Silver | **8-11** | **30** |
+| Packet Tracer - Platinum, Gold and Silver | **1-11** | **70** |
+
+The quiz's 30-point maximum does **not** establish its question count. Middle-school scope is different; see the [all-round quiz table](#quiz-scope). Current round instructions control any changes.
+
+### Match your assigned course before choosing topics
+
+Open modules **8-11 in your team's CyberPatriot Content Course** and use their actual titles and objectives. The public competition schedule gives module numbers, but the public course listing does not expose their titles. **The topic groups below are a reference index, not a verified module-title mapping or a complete State syllabus.** Standalone Cisco courses can use different numbering.
+
+For each assigned objective, read its course explanation, find the corresponding section below, and answer relevant questions before uncovering their answers. Use the broader sections only as needed for those objectives or prerequisite gaps.
+
+| If the assigned objective covers... | Go to | Useful existing questions |
+|---|---|---|
+| Devices, Ethernet, layers and delivery | [Fundamentals](#network-basics-and-core-vocabulary), [models](#osi-model-tcpip-model-and-data-flow), [media](#network-devices-physical-media-and-ethernet) | Q001-Q052 |
+| IPv4 addresses, masks and subnets | [IPv4](#ipv4-addressing-and-subnetting) | Q053-Q076; worked calculations Q275-Q287 |
+| IPv6 notation and address purposes | [IPv6 basics](#ipv6-basics) | Q107-Q118; RA/neighbor details Q378-Q379 |
+| DHCP, DNS, NAT and host settings | [Protocols](#tcp-udp-applications-and-common-protocols), [addressing services](#dns-dhcp-nat-and-traffic-delivery) | Q082-Q087, Q119-Q130, Q314-Q317, Q375 |
+| VLANs, switching and segmentation | [Switching](#switching-vlans-trunks-and-layer-2-security) | Q131-Q153, Q246, Q289-Q301 |
+| Routing and path selection | [Routing](#routing-ospf-eigrp-rip-and-bgp) | Q212-Q233, Q302-Q313 |
+| Security, wireless and device administration | [Security](#network-security-and-wireless-concepts), [IOS](#cisco-ios-and-packet-tracer-terminology) | Q154-Q201, Q323-Q339 |
+
+The [24 added addressing and DHCP scenarios](#addressing-practice), Q386-Q409, fill gaps in the general bank. Use the relevant ones after reviewing the assigned course; they are original practice, not predictions of State quiz questions.
+
+### Before taking the quiz
+
+- [ ] Reviewed every assigned module objective, including diagrams and course practice.
+- [ ] Can explain each missed answer and apply it to a changed example.
+- [ ] Checked current rules for references and the [team's competition deadline](packet-tracer.md#vm-start).
+- [ ] Identified the quiz's own attempt, submission and completion instructions. Packet Tracer's **End Test** completes its separate practical workflow.
 
 ---
 
@@ -535,7 +575,7 @@ These high-frequency fundamentals help answer direct-recall and short scenario q
 
 **Answer:** Dynamic Host Configuration Protocol, which supplies clients with IP configuration such as address, subnet mask, gateway and DNS servers.
 
-**Q086. What are the DHCP DORA steps?**
+**Q086. What are the DORA steps for typical initial DHCP address acquisition?**
 
 **Answer:** Discover → Offer → Request → Acknowledge, the common initial IPv4 lease process.
 
@@ -708,7 +748,7 @@ Study service behavior, protocol distinctions, switch security, IPv6 and command
 
 **Q110. What is an IPv6 global unicast address?**
 
-**Answer:** A routable unicast address, commonly allocated from 2000::/3.
+**Answer:** An IPv6 unicast address intended for global addressing, commonly allocated from 2000::/3. Actual reachability depends on routing/policy; special-use prefixes such as documentation range 2001:db8::/32 are exceptions to ordinary public use.
 
 **Q111. What is an IPv6 unique local address?**
 
@@ -954,7 +994,7 @@ Study service behavior, protocol distinctions, switch security, IPv6 and command
 
 **Answer:** Authentication establishes identity; Authorization determines permissions; Accounting records activity.
 
-**Q169. What is SSH preferred over Telnet?**
+**Q169. Why is SSH preferred over Telnet?**
 
 **Answer:** SSH encrypts authentication and management traffic; classic Telnet exposes them in plaintext.
 
@@ -1284,7 +1324,7 @@ Apply concepts through multi-step reasoning, CLI output interpretation, protocol
 
 **Answer:** ARP; IPv6 uses Neighbor Discovery instead.
 
-**Q245. A quiz asks for the DHCP message order. What is the answer?**
+**Q245. What is the usual DHCP message order for initial address acquisition?**
 
 **Answer:** Discover, Offer, Request, Acknowledge (DORA).
 
@@ -1713,7 +1753,7 @@ These are **new, original**, short-answer practice items supplementing Q001–Q2
 
 **Answer:** No. Subnet masks mark prefix bits with ones; Cisco ACL wildcard bits use zeros for bits that must match.
 
-**Q347. Is 192.168.0.0/16 the only private Class C-like range?**
+**Q347. Is 192.168.0.0/16 the only private IPv4 range?**
 
 **Answer:** No. RFC 1918 also reserves 10.0.0.0/8 and 172.16.0.0/12; modern subnetting is classless.
 
@@ -1807,33 +1847,33 @@ A **model** splits networking into layers. Each layer does one job and hands its
 | Device | Layer | What it does |
 |---|---|---|
 | **Hub** | 1 | Repeats every signal out every port. Old and slow, because everyone shares the bandwidth. |
-| **Switch** | 2 | Connects devices in the same network. Learns MAC addresses and sends each frame only out the right port. |
+| **Switch** | 2 | Learns source MAC addresses; forwards known unicasts toward their destination port and floods broadcasts/unknown unicasts within the VLAN as appropriate. |
 | **Router** | 3 | Connects *different* networks and picks the path for each packet using IP addresses. |
 | **Access point (AP)** | 2 | Lets wireless devices join a wired network. |
 | **Firewall** | 3 and up | Allows or blocks traffic based on rules. |
 
 ##### Addresses and traffic types
 
-- A **MAC address** (Media Access Control) is the physical address burned into a network card. It is 48 bits, written as 12 hexadecimal digits, like `00:1A:2B:3C:4D:5E`. Switches use it. It only matters on the local network.
+- An Ethernet **MAC address** (Media Access Control) is a 48-bit link-layer address, written as 12 hexadecimal digits, like `00:1A:2B:3C:4D:5E`. It may be manufacturer-assigned or locally configured. Switches use MAC addresses for delivery on the local Layer 2 network.
 - An **IP address** (Internet Protocol) is the logical address you set in software, like `192.168.1.10`. Routers use it to move packets between networks.
 - **Unicast** goes to one device. **Broadcast** goes to every device on the local network (the MAC address `FF:FF:FF:FF:FF:FF`). **Multicast** goes to a group of devices that asked for it.
-- Routers do **not** forward broadcasts. Each router interface is the edge of a **broadcast domain**.
+- Routers normally separate Layer 2 broadcast domains. A configured DHCP relay forwards selected requests as a separate relay function; it does not bridge every broadcast between networks.
 
 ##### TCP vs UDP
 
 | | TCP (Transmission Control Protocol) | UDP (User Datagram Protocol) |
 |---|---|---|
 | Connection | Sets up a connection first (three-way handshake: SYN, SYN-ACK, ACK) | No setup, just sends |
-| Reliable? | Yes. Numbers the data, confirms delivery, resends lost pieces | No. Lost data stays lost |
-| Speed | Slower, more overhead | Faster, less overhead |
+| Delivery | Ordered byte stream with acknowledgments and retransmission | No built-in guarantee of delivery or order; applications may add recovery |
+| Overhead | Connection state, acknowledgments and congestion control | Smaller transport header and no connection handshake; performance depends on the application and network |
 | Used for | Web pages, email, file transfer, SSH | DNS lookups, DHCP, video calls, streaming, online games |
 
 ##### The protocols that make a network work
 
-- **DHCP** (Dynamic Host Configuration Protocol) gives a device its IP address, subnet mask, default gateway and DNS server automatically. The four steps are **DORA**: **D**iscover (the client broadcasts "is there a DHCP server?"), **O**ffer (a server offers an address), **R**equest (the client asks for that address), **A**cknowledge (the server confirms).
+- **DHCP** (Dynamic Host Configuration Protocol) can supply a device's IP address, subnet mask, default gateway and DNS settings. The usual initial exchange is **DORA**: **D**iscover, **O**ffer, **R**equest, **A**cknowledge. Renewing an existing lease normally uses Request/Acknowledge; it does not always restart DORA. See [DHCP practice](#dhcp-practice) and its sources.
 - **DNS** (Domain Name System) turns names like `www.example.com` into IP addresses.
 - **ARP** (Address Resolution Protocol) finds the MAC address that goes with an IPv4 address on the local network. The question is a broadcast ("who has 192.168.1.1?"), the answer is unicast.
-- **NAT** (Network Address Translation) lets many devices with private addresses share one public address on the internet. The router rewrites the addresses as traffic passes through.
+- **NAT** (Network Address Translation) translates addresses. **PAT/NAT overload** is the common many-to-one form that also tracks transport identifiers so multiple inside hosts can share an outside address; see Q119-Q120.
 - **ICMP** (Internet Control Message Protocol) carries error and test messages. `ping` and `traceroute` use it.
 - The **default gateway** is the router address a device sends traffic to when the destination is on a *different* network. If it's wrong or missing, a PC can reach its own network but nothing beyond it.
 
@@ -1860,7 +1900,7 @@ Classes are an old system that modern networks no longer use, but quizzes still 
 | B | 128 to 191 | 255.255.0.0 (/16) | Medium networks |
 | C | 192 to 223 | 255.255.255.0 (/24) | Small networks |
 | D | 224 to 239 | none | Multicast |
-| E | 240 to 255 | none | Experimental |
+| E | 240 to 255 | none | Reserved; treat limited broadcast 255.255.255.255 separately |
 
 | Range | Meaning |
 |---|---|
@@ -1868,13 +1908,13 @@ Classes are an old system that modern networks no longer use, but quizzes still 
 | `172.16.0.0/12` (172.16.0.0 to 172.31.255.255) | Private |
 | `192.168.0.0/16` (192.168.0.0 to 192.168.255.255) | Private |
 | `127.0.0.0/8` | Loopback (the device itself, usually `127.0.0.1`) |
-| `169.254.0.0/16` | APIPA (Automatic Private IP Addressing): a PC gives itself one when it can't reach a DHCP server |
+| `169.254.0.0/16` | IPv4 link-local/APIPA: a supporting client may self-configure a link-local address; DHCP failure does not guarantee this result (see Q122) |
 
-**Private** addresses are free to use inside any network but are not routed on the internet. NAT translates them to a public address.
+**Private** addresses can be reused in separate networks and are not globally routed on the public Internet. They must still be unique within the relevant connected network. **Not RFC 1918 private** does not automatically mean **globally reachable**: loopback, link-local, shared and documentation ranges have other purposes. See the [IANA IPv4 registry](https://www.iana.org/assignments/iana-ipv4-special-registry/) and [IPv4 link-local specification](https://www.rfc-editor.org/rfc/rfc3927.html).
 
 ##### CIDR and subnet masks
 
-**CIDR** (Classless Inter-Domain Routing) notation writes the mask as a slash and the number of network bits: `/24` means the first 24 bits are network bits, so the mask is `255.255.255.0`. Usable hosts = 2^(host bits) − 2, because the first address is the network address and the last is the broadcast address.
+**CIDR** (Classless Inter-Domain Routing) notation writes the mask as a slash and the number of network bits: `/24` means the first 24 bits are network bits, so the mask is `255.255.255.0`. For a **conventional IPv4 subnet**, usable hosts = 2^(host bits) − 2, excluding network and broadcast addresses. A supported `/31` point-to-point link uses both endpoints; `/32` identifies one address. See [RFC 3021](https://www.rfc-editor.org/rfc/rfc3021.html).
 
 | CIDR | Subnet mask | Usable hosts | Block size (octet it changes in) |
 |---|---|---|---|
@@ -1903,16 +1943,17 @@ Classes are an old system that modern networks no longer use, but quizzes still 
 | /30 | 255.255.255.252 | 2 | 4 (octet 4) |
 
 > [!TIP]
-> Memorize the last-octet mask values: **128, 192, 224, 240, 248, 252, 254, 255**. Block size is always **256 minus the mask value** in the octet that isn't 255 or 0.
+> Memorize the partial-octet mask values: **128, 192, 224, 240, 248, 252, 254**. In a partially covered octet, block size is **256 minus that mask value**. Whole-octet boundaries such as `/8`, `/16` and `/24` use the separate rule below.
 
 ##### Step-by-step: find the network, broadcast and hosts
 
-1. Find the **interesting octet**: the one where the mask is not 255 and not 0.
-2. **Block size** = 256 − the mask value in that octet.
-3. List the multiples of the block size (0, block, 2 × block, …). The **network address** is the biggest multiple that is less than or equal to the IP's value in that octet. Octets after it become 0.
-4. The **broadcast address** is the next network address minus 1. Octets after the interesting one become 255.
-5. **First host** = network address + 1. **Last host** = broadcast address − 1.
-6. **Number of hosts** = 2^(32 − prefix) − 2.
+1. The general rule is **network address = IPv4 address AND subnet mask**, bit by bit. To decide local versus remote in the ordinary subnet/gateway model, apply the sender's mask to both its own address and the destination.
+2. If the prefix ends on an octet boundary (`/8`, `/16`, `/24`), retain the covered network octets. Set remaining octets to **0** for the network or **255** for the conventional broadcast. For `192.168.7.42/24`, these are `192.168.7.0` and `192.168.7.255`.
+3. Otherwise, find the partial octet: its mask value is neither 255 nor 0. **Block size = 256 − that value.** The network uses the largest block multiple no greater than the address's value there; later octets become zero.
+4. In a conventional subnet, the broadcast is the address just before the next subnet boundary. Set all host bits to one.
+5. Conventional usable range: **network + 1** through **broadcast − 1**. Conventional usable count: **2^(32 − prefix) − 2**. Apply the `/31` and `/32` exceptions separately.
+
+[Cisco addressing/subnetting reference](https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html).
 
 ##### Worked example 1: 192.168.10.77/26
 
@@ -1938,23 +1979,26 @@ Classes are an old system that modern networks no longer use, but quizzes still 
 
 ##### Picking a mask for a number of hosts
 
-Find the smallest number of host bits where 2^(host bits) − 2 is at least the number of hosts you need. Example: you need 50 hosts. 2^5 − 2 = 30 is too small, 2^6 − 2 = 62 is enough. That's 6 host bits, so the prefix is 32 − 6 = **/26**.
+For a conventional subnet, find the smallest number of host bits where 2^(host bits) − 2 covers **all required addressed interfaces**, including the gateway. Example: 50 addressed interfaces require six host bits because 30 usable addresses are insufficient and 62 are enough. The prefix is 32 − 6 = **/26**.
 
 ##### IPv6 basics
 
 - An IPv6 address is **128 bits**, written as 8 groups of 4 hexadecimal digits separated by colons: `2001:0db8:0000:0000:0000:ff00:0042:8329`.
 - **Shortening rule 1:** drop leading zeros in any group (`0db8` becomes `db8`, `0042` becomes `42`).
-- **Shortening rule 2:** replace **one** run of consecutive all-zero groups with `::`. You may only use `::` once in an address.
+- **Shortening rule 2:** `::` can represent one run of zero groups and may appear at most once. Canonical notation compresses the longest run of at least two groups; on a tie use the leftmost run. Keep an isolated zero as `0` in canonical form.
 - So the address above becomes `2001:db8::ff00:42:8329`.
+
+Legal notation and preferred **canonical** notation differ: uppercase hexadecimal and `::` for one zero group can be legal, while canonical notation uses lowercase and leaves a single zero group uncompressed. [RFC 4291 section 2.2](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.2) defines legal representation; [RFC 5952 section 4](https://www.rfc-editor.org/rfc/rfc5952.html#section-4) defines canonical formatting.
 
 | Address | Meaning |
 |---|---|
 | `::1` | Loopback (like 127.0.0.1) |
-| `fe80::/10` | Link-local: works only on the local link. Every IPv6 interface makes one automatically. |
-| `2000::/3` | Global unicast: public addresses, routed on the internet |
+| `fe80::/10` | Link-local: used on the local link; IPv6-enabled interfaces normally configure one |
+| `2000::/3` | Common global-unicast allocation space; actual reachability depends on routing and special-use exceptions |
 | `fc00::/7` | Unique local: private addresses, like 10.x.x.x in IPv4 |
+| `2001:db8::/32` | Documentation examples; not ordinary globally reachable production addresses |
 
-A normal IPv6 network (LAN) uses a **/64** prefix. IPv6 has no broadcast. It uses multicast instead.
+A typical IPv6 LAN using SLAAC has a **/64** prefix. IPv6 has no broadcast. Address purpose and global reachability are separate questions; consult the [IANA IPv6 registry](https://www.iana.org/assignments/iana-ipv6-special-registry/) for special-use prefixes.
 
 #### Common ports
 
@@ -1962,7 +2006,7 @@ A **port** number tells the receiving computer which program the traffic is for.
 
 | Port | Protocol | TCP / UDP | What it is |
 |---|---|---|---|
-| 20, 21 | FTP (File Transfer Protocol) | TCP | File transfer. 21 = commands, 20 = data. Not encrypted. |
+| 20, 21 | FTP (File Transfer Protocol) | TCP | 21 = control; 20 = traditional active-mode data. Passive data uses negotiated ports. Classic FTP is unencrypted. |
 | 22 | SSH (Secure Shell) | TCP | Encrypted remote login. Also SFTP and SCP. |
 | 23 | Telnet | TCP | Remote login with **no** encryption. Replace with SSH. |
 | 25 | SMTP (Simple Mail Transfer Protocol) | TCP | Sending email between servers |
@@ -2082,6 +2126,125 @@ The following new questions are original and reinforce the network topics emphas
 
 **Answer:** The client may use the wrong DNS server, be unable to route to it, or be blocked by a firewall/ACL; record correctness alone is insufficient.
 
+---
+
+<a id="addressing-practice"></a>
+
+### Addressing and DHCP practice gaps — 24 original questions
+
+These scenarios extend the general bank with address interpretation and troubleshooting practice. Select questions that support your assigned objectives; see the [State Round study scope](#state-round).
+
+#### IPv4 boundaries and local-versus-remote decisions
+
+Assume ordinary connected-subnet/default-gateway forwarding unless a question specifies otherwise.
+
+**Q386. A host is `172.18.19.200/20`. Which destination is on its connected subnet: `172.18.31.8` or `172.18.32.8`?**
+
+**Answer:** `172.18.31.8`. The mask is `255.255.240.0`, giving network `172.18.16.0/20`, which spans third octets 16-31. The other destination requires routing.
+
+**Q387. Host A uses `192.168.1.10/24`; host B uses `192.168.1.200/25`. Do they make the same local-versus-remote decision about each other?**
+
+**Answer:** No. A treats B as local, but B's connected subnet is `192.168.1.128/25`, so it treats A as remote. Each host uses its own mask; inconsistent masks can create asymmetric forwarding.
+
+**Q388. Can `192.168.10.255` and `192.168.11.0` be ordinary host addresses in `192.168.10.0/23`?**
+
+**Answer:** Yes. Its network address is `192.168.10.0` and broadcast is `192.168.11.255`. A final octet of `.0` or `.255` alone does not identify an unusable host address.
+
+**Q389. Are both `172.31.4.5` and `172.32.4.5` RFC 1918 private addresses?**
+
+**Answer:** No. Only `172.31.4.5` is private. The private `172.16.0.0/12` range ends at `172.31.255.255`; it does not include every address starting with 172.
+
+**Q390. Neither `100.64.1.8` nor `198.51.100.8` is RFC 1918 private. Does that make both ordinary globally reachable public addresses?**
+
+**Answer:** No. `100.64.1.8` belongs to shared address space; `198.51.100.8` belongs to a documentation range. An address outside RFC 1918 can still have a special purpose that prevents ordinary public use.
+
+**Q391. A LAN needs addresses for 30 PCs and one router gateway. Is a conventional `/27` sufficient?**
+
+**Answer:** No. A `/27` supplies 30 usable addresses total, but these devices need 31. A `/26` supplies 62 usable addresses and is the smallest conventional subnet that fits.
+
+**Q392. A PC uses `192.168.10.65/26` with gateway `192.168.10.1`. What addressing problem should you investigate?**
+
+**Answer:** The gateway is outside the PC's connected subnet, `192.168.10.64/26`. Compare both settings with the address plan; an ordinary Ethernet host needs a reachable gateway within its connected subnet.
+
+**Q393. How are the addresses interpreted in `192.0.2.10/31` on a supported point-to-point link and `192.0.2.11/32` as a host route?**
+
+**Answer:** The `/31` uses `.10` and `.11` as its two endpoints. The `/32` matches only `.11`. The conventional rule that subtracts network and broadcast addresses does not apply to these cases.
+
+**IPv4 references:** [Cisco subnet calculations](https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html), [Cisco local-versus-remote explanation, page 25](https://www.cisco.com/c/dam/en_us/about/ac123/ac147/archived_issues/ipj_9-1/ipj_9-1.pdf), [IANA special-purpose ranges](https://www.iana.org/assignments/iana-ipv4-special-registry/), [RFC 3021 point-to-point addressing](https://www.rfc-editor.org/rfc/rfc3021.html).
+
+#### IPv6 representation and address interpretation
+
+**Q394. Write the canonical shortened form of `2001:0db8:0010:0000:0000:00a0:0000:0007`.**
+
+**Answer:** `2001:db8:10::a0:0:7`. Remove leading zeros and compress the two adjacent zero hextets. Keep the later isolated zero as `0`.
+
+**Q395. Fully expand `2001:db8:24::b:2`.**
+
+**Answer:** `2001:0db8:0024:0000:0000:0000:000b:0002`. Five hextets are explicit, so `::` represents three zero hextets; every expanded hextet contains four hexadecimal digits.
+
+**Q396. A student changes hextet `00a0` to `a`. Does that preserve its value?**
+
+**Answer:** No. The correct shortening is `a0`. Only leading zeros may be removed: hexadecimal `a0` is 160, while `a` is 10.
+
+**Q397. Why is `2001:db8::5::7` invalid?**
+
+**Answer:** An IPv6 address can contain `::` only once. Two occurrences make it impossible to determine uniquely how many zero hextets belong in each location.
+
+**Q398. Write the canonical form of `2001:db8:0:0:3:0:0:4`.**
+
+**Answer:** `2001:db8::3:0:0:4`. The two zero runs have equal lengths, so canonical notation compresses the leftmost one.
+
+**Q399. Is `2001:db8::1:2:3:4:5` legal IPv6 syntax, and is it canonical?**
+
+**Answer:** It is legal under RFC 4291, but not canonical under RFC 5952 because `::` replaces only one zero hextet. Its canonical form is `2001:db8:0:1:2:3:4:5`.
+
+**Q400. Do `2001:db8:30:1::a/64` and `2001:db8:30:2::b/64` have the same `/64` prefix?**
+
+**Answer:** No. Their first four hextets differ: `2001:db8:30:1::/64` versus `2001:db8:30:2::/64`. Matching only the first three hextets is insufficient for a `/64`.
+
+**Q401. An address starts with `2001:db8`. Does that prove it can be used as an ordinary public Internet address?**
+
+**Answer:** No. `2001:db8::/32` is reserved for documentation. An address's general format does not establish that it is assigned, globally reachable or appropriate for real deployment.
+
+**IPv6 references:** [RFC 4291 legal representation](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.2), [RFC 5952 canonical representation](https://www.rfc-editor.org/rfc/rfc5952.html#section-4), [IANA special-purpose ranges](https://www.iana.org/assignments/iana-ipv6-special-registry/).
+
+<a id="dhcp-practice"></a>
+
+#### DHCP configuration and troubleshooting
+
+**Q402. During initial DHCP acquisition, a client receives DHCPOFFER. Has the normal address-assignment exchange finished?**
+
+**Answer:** No. The client still sends DHCPREQUEST for its selection and waits for DHCPACK confirming the configuration. An offer alone does not complete the normal initial exchange.
+
+**Q403. A server receives a unicast DHCPREQUEST from a client that still has a valid lease. Must Discover and Offer have gone missing from the capture?**
+
+**Answer:** No. The client may be renewing its lease with the original server. Successful renewal normally uses DHCPREQUEST/DHCPACK, without a new Discover/Offer exchange.
+
+**Q404. The DHCP server becomes unreachable two hours into an eight-hour lease on the same network. Must the client immediately switch to an APIPA address?**
+
+**Answer:** No. Its existing lease is still valid, so it can continue using that configuration while attempting renewal later. If renewal/rebinding fails through expiration, it must stop using the expired lease; fallback behavior depends on the client.
+
+**Q405. A printer is manually configured as `192.168.10.50`, but the DHCP pool includes `.20-.100`. What conflict risk exists?**
+
+**Answer:** DHCP could assign `.50` to another client. Exclude the printer's static address from dynamic allocation, or use an unused static address outside the pool but within the correct subnet.
+
+**Q406. A printer receives the same address through a DHCP reservation. Is that the same as manually setting a static address on the printer?**
+
+**Answer:** No. A reservation still delivers configuration through DHCP. A manually static printer stores its address settings locally. Receiving a predictable address does not reveal which method is in use.
+
+**Q407. A laptop moves to a different subnet, requests its remembered DHCP address and receives DHCPNAK. What should happen next?**
+
+**Answer:** It must stop trying to reuse that rejected configuration and restart address acquisition. DHCPNAK means the requested configuration is unacceptable; forcing the old address manually does not fix it.
+
+**Q408. A new IPv4 DHCP client has no address yet. What IP addresses and UDP ports does its initial DHCPDISCOVER normally use on the client LAN?**
+
+**Answer:** Source `0.0.0.0`, destination `255.255.255.255`, UDP client port **68** to server port **67**. The broadcast can reach a local server or relay before the client has usable IP configuration.
+
+**Q409. You correct the DNS-server value in a DHCP pool, but an existing client still lists the old DNS server. Does that prove the pool change failed?**
+
+**Answer:** No. Existing lease configuration is not necessarily updated immediately. In a practice lab, renew a test client's lease, inspect the received options, and confirm the intended DHCP server and scope supplied them.
+
+**DHCP references:** [RFC 2131 exchanges and lease handling](https://www.rfc-editor.org/rfc/rfc2131.html), [RFC 2132 configuration options](https://www.rfc-editor.org/rfc/rfc2132.html), [Cisco DHCP troubleshooting and manual bindings](https://www.cisco.com/c/en/us/support/docs/ip/dynamic-address-allocation-resolution/27470-100.html), [RFC 3927 IPv4 link-local behavior](https://www.rfc-editor.org/rfc/rfc3927.html).
 
 ---
 
@@ -2096,6 +2259,8 @@ The following new questions are original and reinforce the network topics emphas
 Review all missed terms, official course modules and the permitted reference policy before any assessment.
 
 ### Last-minute quiz review checklist
+
+This checklist covers the **general question bank**. For State, begin with [modules 8-11 in your assigned course](#state-round) and select the relevant items below; this list does not establish the round's syllabus.
 
 - [ ] OSI Layers 1–7, major PDUs, TCP/IP 4-layer mapping
 - [ ] Hub, switch, router, access point, firewall, modem and NIC roles
