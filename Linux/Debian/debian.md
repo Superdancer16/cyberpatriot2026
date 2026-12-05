@@ -1325,9 +1325,17 @@ Create the containing directory first. Inspect `systemd-analyze cat-config syste
 <a id="stage-6"></a>
 <a id="finish"></a>
 
-# Debian 12 — 21 niche checks (D40–D60)
+<a id="d39"></a>
 
-Use this after D38 in the [main Debian guide](debian.md). These are targeted, low-frequency checks—not a mandate to disable every feature. Compare with the image README, installed roles, package ownership and actual clients. Preserve forensic evidence. After each applicable task: fix only a confirmed issue, verify the behavior, refresh the score, and move on.
+## D39 — Close the core pass and isolate remaining findings
+
+Refresh the scoring report and list only findings unresolved after D01–D38. Record the last change associated with each regression. Do not repeat completed checks or make speculative changes to a setting that already passes.
+
+**Done:** core tasks D01–D38 are verified or have a specific unresolved note; the current score and timestamp are recorded. Continue to D40 only after required services still work.
+
+# Debian 12 — 21 niche checks (D40–D59)
+
+Use this after D39 in the main Debian guide. These are targeted, low-frequency checks—not a mandate to disable every feature. Compare with the image README, installed roles, package ownership and actual clients. Preserve forensic evidence. After each applicable task: fix only a confirmed issue, verify the behavior, refresh the score, and move on.
 
 Research basis: public CyberPatriot practice-image fixtures explicitly plant examples such as a fake sudo alias, unauthorized UID-0 account, SUID find, PAM bypass, cron payload, ld.so.preload, SSH overrides, dconf/LightDM overrides, Firefox safe-browsing downgrades, weak sysctl values and package holds. Historical high-scoring competitor guidance emphasizes treating the image as incident response, not blind hardening. The tasks below expand beyond those known fixtures into Debian service and boot persistence surfaces.
 
