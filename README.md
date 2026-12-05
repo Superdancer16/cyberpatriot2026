@@ -10,7 +10,7 @@
 | Image / activity | Complete handbook | Searchable forensics | Printable checklist |
 |---|---|---|---|
 | 🪟 **Windows 10 / 11** | [Windows workstation](Windows/windows-10-11.md) | [Windows forensics](Windows/forensics.md) | [Checklist PDF](Windows/Checklists/windows-10-11-checklist.pdf) |
-| 🖥️ **Windows Server / AD** | [Standalone Server guide](Server/windows-server.md) | [Server forensics](Server/forensics.md) | [Checklist PDF](Server/Checklists/windows-server-checklist.pdf) |
+| 🖥️ **Windows Server / AD** | [Categorized 92-check State Round runbook](Server/windows-server.md) | [Server forensics](Server/forensics.md) | [92-check categorized tracker](Server/Checklists/windows-server-checklist.md) |
 | 🌐 **Cisco dCloud Packet Tracer / quiz** | [VM launch, configuration and submission guide](Cisco/packet-tracer.md) · [Networking quiz](Cisco/cisco-quiz.md) | Use activity tasks / topology first | [Cisco checklist PDF](Cisco/Checklists/cisco-packet-tracer-checklist.pdf) |
 | 🐧 **Debian 12 — State Round** | [Ordered fix-and-verify guide](Linux/Debian/debian.md) | [Linux forensics](Linux/forensics.md) | [80-check categorized tracker](Linux/Debian/Checklists/debian-checklist.md) |
 | 🌿 **Linux Mint** | [Categorized 80-check step-by-step guide](Linux/Mint/linux-mint.md) | [Linux forensics](Linux/forensics.md) | [60-task Markdown tracker](Linux/Mint/Checklists/linux-mint-checklist.md) |

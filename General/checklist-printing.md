@@ -7,7 +7,7 @@ The PDFs are black-and-white-friendly, **US Letter (8.5 x 11 in), portrait**. Pr
 | Platform | Printable PDF | Editable Markdown | Individual tasks | PDF pages |
 |---|---|---|---:|---:|
 | Windows 10 / 11 | [Print Windows checklist](../Windows/Checklists/windows-10-11-checklist.pdf) | [Track Windows completion](../Windows/Checklists/windows-10-11-checklist.md) | 175 | 8 |
-| Windows Server | [Print Windows Server checklist](../Server/Checklists/windows-server-checklist.pdf) | [Track Server completion](../Server/Checklists/windows-server-checklist.md) | 246 | 10 |
+| Windows Server — State Round | [Legacy 246-item PDF — superseded](../Server/Checklists/windows-server-checklist.pdf) | [92-check categorized tracker](../Server/Checklists/windows-server-checklist.md) | 92 | — |
 | Debian 12 — State Round | [Legacy 39-task PDF — superseded](../Linux/Debian/Checklists/debian-checklist.pdf) | [Track Debian completion](../Linux/Debian/Checklists/debian-checklist.md) | 80 | — |
 | Cisco Packet Tracer / dCloud VM | [Print Cisco checklist](../Cisco/Checklists/cisco-packet-tracer-checklist.pdf) | [Track Packet Tracer completion](../Cisco/Checklists/cisco-packet-tracer-checklist.md) | 96 | 4 |
 
