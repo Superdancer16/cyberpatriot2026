@@ -55,7 +55,11 @@ Keep completed copies private. Do not publish credentials, image-specific eviden
 - [ ] **D37** — [Apply/verify intended kernel and actual interface protections.](../debian.md#d37) **Δ:** ____
 - [ ] **D38** — [If required, enforce the core-dump policy in the mechanism actually used.](../debian.md#d38) **Δ:** ____
 
-## 04. Niche Debian 12 checks
+## 04. Core-pass checkpoint
+
+- [ ] **D39** — [Record the core-pass score and unresolved findings before niche checks.](../debian.md#d39) **Δ:** ____
+
+## 05. Niche Debian 12 checks
 
 - [ ] **D40** — [SSH trust files, forced commands and user startup hooks](../debian.md#d40) **Δ:** ____
 - [ ] **D41** — [Legacy remote-login and inetd/systemd socket activation](../debian.md#d41) **Δ:** ____
