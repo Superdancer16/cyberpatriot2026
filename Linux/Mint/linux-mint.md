@@ -1,49 +1,10 @@
-# Linux Mint — State Round guide: fix, verify, score, move on
+# Linux Mint — State Round runbook
 
-**For Mint 20/21/22 Cinnamon-family images.** Confirm the actual release, Ubuntu base, desktop (Cinnamon/MATE/Xfce), display manager and installed services first. Mint uses Ubuntu packages, but Mint-specific GUI controls, Update Manager, Flatpak and LightDM behavior matter.
+**Run the checks in order.** For each issue: open the named setting → make the listed change → run the verification command → refresh the Scoring Report → move on. Do not spend time reading change history or repeating completed checks.
 
-**No guide can promise 100 points.** The image README, scoring report, forensic questions and required services are authoritative. Public practice fixtures show recurring planted issues, but hidden scoring checks vary. Do not blindly apply every hardening setting.
+Use the [80-check tracker](Checklists/linux-mint-checklist.md). Follow the Cinnamon steps on Mint Cinnamon; follow GNOME/KDE/Xfce steps only if that desktop is installed. Service checks apply only to roles named in the image README.
 
-Use the [80-task tracker](Checklists/linux-mint-checklist.md). For each applicable task: **fix one confirmed issue → verify → refresh score → record change → move on**. Mark N/A only when genuinely absent/unrequired. If score or functionality drops, reverse the last change rather than rerunning completed sections.
-
-## Start here
-
-> 🟦 **CHECK** = inspect · 🟨 **FIX** = smallest confirmed change · 🟩 **VERIFY** = test actual behavior · 🟥 **STOP** = protect recovery and evidence.
-
-
-
-- Read the README; record exact authorized users/admins, required apps/services/ports, prohibited software/media and protected credentials.
-- Answer forensic questions before deleting accounts/files, rotating passwords, upgrading packages or clearing logs. Use [Linux forensics](../forensics.md).
-- Open the Scoring Report; record starting score/time. Use a permitted VM snapshot/recovery console if available.
-- Open Terminal (Ctrl+Alt+T). Commands are individual commands; replace uppercase placeholders. Do not paste a whole section without reading it.
-- Identify release/base, desktop and admin access:
-
-~~~bash
-cat /etc/os-release
-lsb_release -a 2>/dev/null
-inxi -S 2>/dev/null
-systemctl status display-manager --no-pager
-id
-sudo -v
-~~~
-
-- Make one protected config backup:
-
-~~~bash
-sudo install -d -m 700 /root/cp-backup
-sudo cp -an /etc /root/cp-backup/etc
-sudo test -d /root/cp-backup/etc
-~~~
-
-Keep it private. Database data, home files and credentials need separate backups. Never overwrite the original backup.
-
-## Core pass — D01–D39
-
-> 🟦 CHECK = inspect · 🟨 FIX = repair only confirmed issues · 🟩 VERIFY = test actual behavior · 🟥 STOP = preserve evidence and recovery access.
-
-**Work in category order.** Desktop-only checks apply only to the installed desktop; required-service checks apply only when listed in the image README.
-
-## 01 · Preparation and evidence
+🟦 CHECK = find it · 🟨 FIX = exact change · 🟩 VERIFY = prove it · 🟥 STOP = do not make a change that locks out the administrator or breaks a required service.
 
 <a id="d01"></a>
 ### D01 — README, forensics and baseline
@@ -350,7 +311,7 @@ Inspect /etc/pam.d/su and pam_wheel.so. Restrict su only if the image policy req
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
 
 <a id="d64"></a>
 ### D64 — root console and securetty policy

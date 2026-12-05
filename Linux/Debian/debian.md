@@ -1,36 +1,10 @@
-# Debian 12 State Round — fix, verify, score, move on
+# Debian 12 — State Round runbook
 
-**For CyberPatriot XIX State, December 10–13, 2026. Debian 12 is worth 100 points.** [Official image list and scoring](https://www.uscyberpatriot.org/challenges-and-scoring-values/). Research checked December 5, 2026.
+**Run the checks in order.** For each issue: open the named setting → make the listed change → run the verification command → refresh the Scoring Report → move on. Do not spend time reading change history or repeating completed checks.
 
-Work from top to bottom. Each task appears once. Use the [matching tracker](Checklists/debian-checklist.md) or [printable checklist](Checklists/debian-checklist.pdf).
+Use the [80-check tracker](Checklists/debian-checklist.md). Complete GNOME checks only on GNOME; KDE/Xfce checks only on those desktops. Service checks apply only to roles named in the image README.
 
-**After each numbered task:** run its **Done** check → refresh the scoring report → write the score change → move on. A secure setting may earn no points; do not keep changing it. If points or required functionality drop, undo that particular change. Put unclear findings in an **unresolved** list instead of repeating whole sections.
-
-The image README controls required users, passwords, applications, services and ports. Its absence of a particular setting does not make an insecure setting safe. Keep CyberPatriot scoring/communication software and required service accounts intact. This is a preparation checklist, not a list of the image's hidden scoring items.
-
-### Use these instructions
-
-- Open **Terminal** from the application menu. Run commands individually. Replace uppercase placeholders such as `USER`, `FILE`, `PACKAGE` and `UNIT` with the real value; do not type them literally.
-- `bash` blocks are terminal commands. `text` blocks are file contents. In `nano`: **Ctrl+W** searches; **Ctrl+O → Enter** saves; **Ctrl+X** exits.
-- Keep the administrator console from D02 open. The backup from D02 covers original `/etc` files. Before changing anything elsewhere, copy that exact file into the private backup directory. Do not overwrite your original backup.
-- **Undo:** restore the particular saved file, then rerun that task's syntax check/reload. Remove a newly created configuration file if it caused the problem. Package removal, passwords and database grants need their own reversal; copying `/etc` back wholesale is not a repair.
-- **No blanket commands:** no recursive permission resets, mass user deletion, wildcard package purges, firewall resets or release upgrades.
-
-**Jump:** [Start](#start) · [Accounts](#accounts) · [APT](#updates) · [Passwords](#passwords) · [Cleanup/desktop](#cleanup) · [Network](#network) · [Required services](#services) · [Permissions](#permissions) · [Persistence](#persistence) · [System protection](#protection) · [Finish](#finish) · [Sources](#sources)
-
-<a id="stage-1"></a>
-<a id="stage-2"></a>
-<a id="start"></a>
-
-## Start
-
-> 🟦 **CHECK** = inspect · 🟨 **FIX** = smallest confirmed change · 🟩 **VERIFY** = test actual behavior · 🟥 **STOP** = protect recovery and evidence.
-
-> 🟦 CHECK = inspect · 🟨 FIX = repair only confirmed issues · 🟩 VERIFY = test actual behavior · 🟥 STOP = preserve evidence and recovery access.
-
-**Work in category order.** Desktop-only checks apply only to the installed desktop; required-service checks apply only when listed in the image README.
-
-## 01 · Preparation and evidence
+🟦 CHECK = find it · 🟨 FIX = exact change · 🟩 VERIFY = prove it · 🟥 STOP = do not make a change that locks out the administrator or breaks a required service.
 
 <a id="d01"></a>
 
@@ -423,7 +397,7 @@ Inspect /etc/pam.d/su and pam_wheel.so. Restrict su only if the image policy req
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
 
 <a id="d64"></a>
 ### D64 — root console and securetty policy
