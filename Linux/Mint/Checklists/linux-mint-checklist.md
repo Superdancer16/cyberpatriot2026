@@ -48,7 +48,6 @@ Use with the [field guide](../linux-mint.md). Complete each CHECK → FIX → VE
 - [ ] **D55** — [Cinnamon dconf system overrides](../linux-mint.md#d55) **Δ:** ____
 - [ ] **D56** — [LightDM legacy sections and layered config](../linux-mint.md#d56) **Δ:** ____
 - [ ] **D57** — [Firefox profile user.js/prefs.js and enterprise policy](../linux-mint.md#d57) **Δ:** ____
-- [ ] **D59** — [Task 59](../linux-mint.md#d59) **Δ:** ____
 - [ ] **D66** — [home dotfiles, symlinks and permissions](../linux-mint.md#d66) **Δ:** ____
 - [ ] **D67** — [X11/Xorg local display exposure](../linux-mint.md#d67) **Δ:** ____
 - [ ] **D70** — [USB/udisks authorization and automount rules](../linux-mint.md#d70) **Δ:** ____
@@ -98,6 +97,7 @@ Use with the [field guide](../linux-mint.md). Complete each CHECK → FIX → VE
 - [ ] **D52** — [Modprobe/module loading overrides](../linux-mint.md#d52) **Δ:** ____
 - [ ] **D53** — [Mount options and fstab](../linux-mint.md#d53) **Δ:** ____
 - [ ] **D54** — [Temporary directories, sticky bits and payloads](../linux-mint.md#d54) **Δ:** ____
+- [ ] **D59** — [Timeshift snapshots and recovery integrity](../linux-mint.md#d59) **Δ:** ____
 - [ ] **D62** — [cron allow/deny controls](../linux-mint.md#d62) **Δ:** ____
 - [ ] **D63** — [at job access controls](../linux-mint.md#d63) **Δ:** ____
 - [ ] **D71** — [APT/dpkg maintainer scripts and package hooks](../linux-mint.md#d71) **Δ:** ____

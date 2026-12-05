@@ -1385,6 +1385,29 @@ Inspect journald storage/forwarding and rsyslog destinations. Remove unauthorize
 
 Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
 
+<a id="d59"></a>
+### D59 — Timeshift snapshots and recovery integrity
+
+🟦 **CHECK — Find it**
+
+~~~bash
+command -v timeshift
+sudo timeshift --list 2>/dev/null
+systemctl list-timers --all | grep -i timeshift
+sudo find /etc/timeshift /etc/cron.d /etc/cron.daily -iname '*timeshift*' -ls 2>/dev/null
+~~~
+
+🟨 **FIX — Exact steps**
+
+1. Open **Menu → Administration → Timeshift** if installed.
+2. Inspect snapshot schedule, snapshot target disk, retention and user access.
+3. Keep Timeshift if it is the legitimate Mint recovery tool. Do not delete snapshots or restore one during the round without authorization.
+4. Investigate only an unauthorized schedule, writable hook or target path. Correct its owner/mode or remove the exact unauthorized job after preserving evidence.
+
+🟩 **VERIFY — Done**
+
+Timeshift opens, required recovery snapshots remain available, and no unauthorized user can alter the snapshot target or schedule.
+
 <a id="d79"></a>
 ### D79 — final fresh-session and reboot persistence test
 
