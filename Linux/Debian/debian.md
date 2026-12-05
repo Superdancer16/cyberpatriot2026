@@ -26,20 +26,35 @@ The image README controls required users, passwords, applications, services and 
 
 > 🟦 **CHECK** = inspect · 🟨 **FIX** = smallest confirmed change · 🟩 **VERIFY** = test actual behavior · 🟥 **STOP** = protect recovery and evidence.
 
+> 🟦 CHECK = inspect · 🟨 FIX = repair only confirmed issues · 🟩 VERIFY = test actual behavior · 🟥 STOP = preserve evidence and recovery access.
+
+**Work in category order.** Desktop-only checks apply only to the installed desktop; required-service checks apply only when listed in the image README.
+
+## 01 · Preparation and evidence
 
 <a id="d01"></a>
 
 ### D01 — Read the README and protect evidence
 
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
 - [ ] Record authorized **administrators**, **ordinary users**, required groups, protected passwords, required services/ports and prohibited software/media. Record the starting score and report timestamp.
 - [ ] Open the forensic questions **before** deleting files, users, packages, history or logs. Answer them or preserve the exact evidence they need. Use the separate [Linux forensic guide](../forensics.md) if necessary; return here afterward.
 - [ ] Open each required website/share/service once and note how to test it. Keep that test available for the corresponding service card.
 
-**Done:** you have a short requirements list, an initial score and no unresolved evidence-dependent deletion.
+🟩 **VERIFY — Done:** you have a short requirements list, an initial score and no unresolved evidence-dependent deletion.
 
 <a id="d02"></a>
 
 ### D02 — Confirm Debian 12, administrator access and one backup
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 Before privileged commands, check command resolution:
 
@@ -67,16 +82,23 @@ sudo cp -an /etc /root/cp-backup/
 sudo test -f /root/cp-backup/etc/passwd
 ```
 
-**Done:** the last command succeeds, and a fresh authorized administrator login can elevate. Stay on Debian 12; `stable` can refer to a different release. A non-12 practice image needs its own version-specific instructions.
+🟩 **VERIFY — Done:** the last command succeeds, and a fresh authorized administrator login can elevate. Stay on Debian 12; `stable` can refer to a different release. A non-12 practice image needs its own version-specific instructions.
 
 <a id="stage-3"></a>
 <a id="accounts"></a>
 
 ## Accounts and privileges
 
+## 02 · Accounts, groups and administrator access
+
 <a id="d03"></a>
 
 ### D03 — Remove unauthorized accounts, including hidden administrators
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ```bash
 getent passwd
@@ -111,11 +133,16 @@ sudo chage -l USER
 
 Address any confirmed unwanted existing process by its exact PID after preserving evidence; account deletion/expiration does not terminate it. A password lock alone does not disable every authentication method.
 
-**Done:** unauthorized accounts are absent or disabled as required; only approved UID 0 identities remain; required accounts still work.
+🟩 **VERIFY — Done:** unauthorized accounts are absent or disabled as required; only approved UID 0 identities remain; required accounts still work.
 
 <a id="d04"></a>
 
 ### D04 — Create missing users and correct required group memberships
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 Use only the README's names. Create a missing human account with a temporarily disabled password; D12 sets its final password once the policy is ready. Check a required group with `getent group GROUP`; if absent, create it with `sudo addgroup GROUP` before adding members.
 
@@ -141,11 +168,16 @@ id USER
 
 Remove only unauthorized memberships with `sudo deluser USER GROUP`. If the **primary** group is wrong, set the actual intended primary group with `sudo usermod -g GROUP USER`. Do not remove legitimate service memberships.
 
-**Done:** `id USER` matches the required account role. A fresh login is needed for an existing session to pick up group changes.
+🟩 **VERIFY — Done:** `id USER` matches the required account role. A fresh login is needed for an existing session to pick up group changes.
 
 <a id="d05"></a>
 
 ### D05 — Remove extra sudo and polkit access
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ```bash
 sudo visudo -c
@@ -167,15 +199,22 @@ sudo find /etc/polkit-1/rules.d /etc/polkit-1/localauthority -type f -print 2>/d
 
 Open any unexplained file. Remove only a confirmed unauthorized rule returning unconditional administrator authorization; keep packaged or required desktop rules.
 
-**Done:** `sudo visudo -c` passes; `sudo -l -U USER` shows only intended access; an approved administrator can authenticate with sudo in a fresh session.
+🟩 **VERIFY — Done:** `sudo visudo -c` passes; `sudo -l -U USER` shows only intended access; an approved administrator can authenticate with sudo in a fresh session.
 
 <a id="updates"></a>
 
 ## APT and updates
 
+## 03 · Updates and package trust
+
 <a id="d06"></a>
 
 ### D06 — Repair repositories and package-manager overrides
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 Inspect before running package operations:
 
@@ -198,11 +237,16 @@ Keep legitimate required `contrib`/`non-free` components or vendor repositories.
 
 Use `apt-config dump` to verify effective options and any custom `Dir::Etc` configuration paths. Remove unauthorized trust/signature bypasses (`trusted=yes`, `Trusted: yes`, `AllowUnauthenticated`) and unexplained proxy/pinning settings. Investigate package hooks that execute unexpected programs; ordinary Debian hooks are legitimate. If a hold blocks a required security update, release **that package only** with `sudo apt-mark unhold PACKAGE`.
 
-**Done:** the intended Debian signing key is used, security updates have an eligible source, and no unexplained override blocks or replaces them. Do not bypass a signature error.
+🟩 **VERIFY — Done:** the intended Debian signing key is used, security updates have an eligible source, and no unexplained override blocks or replaces them. Do not bypass a signature error.
 
 <a id="d07"></a>
 
 ### D07 — Install available updates and needed policy tools
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ```bash
 sudo apt update
@@ -231,11 +275,16 @@ Include installed Firefox ESR and required server packages. A held-back package 
 sudo apt install libpam-pwquality unattended-upgrades acl libcap2-bin
 ```
 
-**Done:** updates finish without unresolved signature/dependency errors; `apt list --upgradable` has no unexplained pending required update. Do not restart the VM merely to test this step.
+🟩 **VERIFY — Done:** updates finish without unresolved signature/dependency errors; `apt list --upgradable` has no unexplained pending required update. Do not restart the VM merely to test this step.
 
 <a id="d08"></a>
 
 ### D08 — Enable automatic security updates
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 Edit `/etc/apt/apt.conf.d/20auto-upgrades`:
 
@@ -260,7 +309,7 @@ sudo systemctl enable --now apt-daily.timer apt-daily-upgrade.timer
 systemctl list-timers --all apt-daily.timer apt-daily-upgrade.timer
 ```
 
-**Done:** timers are scheduled and the dry run accepts the expected security origin. The one-shot service can be inactive between runs; its timer should be waiting. A dry run with nothing to update is normal after D07.
+🟩 **VERIFY — Done:** timers are scheduled and the dry run accepts the expected security origin. The one-shot service can be inactive between runs; its timer should be waiting. A dry run with nothing to update is normal after D07.
 
 <a id="passwords"></a>
 
@@ -268,9 +317,16 @@ systemctl list-timers --all apt-daily.timer apt-daily-upgrade.timer
 
 Use README-specified numbers. When none are given, this guide uses **12 characters with all four character classes, history 5, maximum age 90 days, minimum age 1 day, warning 7 days; 5 failed password attempts within 900 seconds, unlocked after 900 seconds**. These are working policy defaults, not a claim about secret scoring thresholds.
 
+## 04 · Password policy and PAM authentication
+
 <a id="d09"></a>
 
 ### D09 — Check the active PAM path for bypasses
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ```bash
 dpkg-query -W libpam-runtime libpam-modules libpam-pwquality
@@ -282,11 +338,16 @@ Remove a **confirmed injected** early authentication bypass or unapproved progra
 
 **D10–D11's exact examples apply to the local Debian Unix stack.** If legitimate `pam_sss`, `pam_winbind`, LDAP, fingerprint or other custom authentication changes its control flow, retain that integration and adapt its supported profile. Do not replace the file with a local-only example.
 
-**Done:** you know which modules actually authenticate users and have removed only identified bypasses. Keep the D02 root console open through D12.
+🟩 **VERIFY — Done:** you know which modules actually authenticate users and have removed only identified bypasses. Keep the D02 root console open through D12.
 
 <a id="d10"></a>
 
 ### D10 — Enforce password quality and history
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ```bash
 sudo pam-auth-update
@@ -318,11 +379,16 @@ password required pam_permit.so
 
 Preserve legitimate trailing modules and existing secure Unix options. Do not append a second copy of the stack. Bookworm's `pam_pwhistory` uses the module's `remember=` option; do not assume a newer `pwhistory.conf` procedure. Keep `yescrypt` rather than downgrading it to match an old checklist.
 
-**Done:** quality → history → password storage appear in that order, with the same password token passed through. Test actual password rejection/acceptance while setting final passwords in D12.
+🟩 **VERIFY — Done:** quality → history → password storage appear in that order, with the same password token passed through. Test actual password rejection/acceptance while setting final passwords in D12.
 
 <a id="d11"></a>
 
 ### D11 — Enable failed-password lockout in the actual PAM stack
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 Edit `/etc/security/faillock.conf`:
 
@@ -347,13 +413,18 @@ auth required pam_faillock.so authsucc
 
 Preserve legitimate Unix options except prohibited `nullok`, plus existing legitimate optional trailing modules such as `pam_cap`. Replace the old authentication `pam_permit` line with `authsucc`; do not add a second complete block. The success jump is **2** because it skips `authfail` and `pam_deny`. Leave `common-account` unchanged for this layout.
 
-**Done:** choose an approved ordinary account whose current password is known and whose tally is clear. Inspect `sudo faillock --user USER`; reset only that test account if necessary. From a separate **non-root** terminal, use `su - USER`: one controlled wrong-password attempt should appear in the tally; a subsequent correct login should clear it. Keep that ordinary-user session for D12. If no eligible known-password account exists, set an authorized account's final password in D12 first, then complete this login test. Do not deliberately lock out the active administrator. This is password-authentication lockout, not a universal SSH-key ban.
+🟩 **VERIFY — Done:** choose an approved ordinary account whose current password is known and whose tally is clear. Inspect `sudo faillock --user USER`; reset only that test account if necessary. From a separate **non-root** terminal, use `su - USER`: one controlled wrong-password attempt should appear in the tally; a subsequent correct login should clear it. Keep that ordinary-user session for D12. If no eligible known-password account exists, set an authorized account's final password in D12 first, then complete this login test. Do not deliberately lock out the active administrator. This is password-authentication lockout, not a universal SSH-key ban.
 
 If authentication breaks, use the retained root console to restore the changed `common-auth` file from `/root/cp-backup/etc/pam.d/`, then run `faillock --user USER --reset`. No daemon restart is needed for the restored PAM file. Do not blindly regenerate the stack after these local edits.
 
 <a id="d12"></a>
 
 ### D12 — Set strong passwords, aging and root policy
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 **Test before setting minimum age:** in the eligible ordinary user's session from D11, run `passwd`. Try one weak candidate to confirm rejection, then set that account's intended final strong password. If its old minimum-age setting blocks the test, temporarily run `sudo chage -m 0 USER` for this account from the administrator terminal; the final aging command below restores the policy. Skip this test on a README-protected password.
 
@@ -388,15 +459,90 @@ sudo awk -F: '$2 == "" {print $1}' /etc/shadow
 
 If direct root-password login is prohibited, first verify a separate approved administrator can elevate, then run `sudo passwd -l root`. Otherwise preserve the required root recovery account and secure its password. Never delete `root`.
 
-**Done:** human accounts have usable strong passwords and matching aging; no prohibited empty password remains; a fresh ordinary login and `sudo -k` followed by `sudo -v` work. The weak-password rejection was tested before final aging. Root's `su - USER` alone does not test that user's password.
+🟩 **VERIFY — Done:** human accounts have usable strong passwords and matching aging; no prohibited empty password remains; a fresh ordinary login and `sudo -k` followed by `sudo -v` work. The weak-password rejection was tested before final aging. Root's `su - USER` alone does not test that user's password.
 
 <a id="cleanup"></a>
 
 ## Prohibited content and desktop
 
+<a id="d61"></a>
+### D61 — su access and PAM group restriction
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+🟦 **CHECK**
+
+~~~bash
+sudo grep -Rns 'pam_wheel' /etc/pam.d/su /etc/pam.d 2>/dev/null
+getent group sudo
+~~~
+
+🟨 **FIX**
+
+Inspect /etc/pam.d/su and pam_wheel.so. Restrict su only if the image policy requires it; test an approved admin and an ordinary user separately.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+<a id="d64"></a>
+### D64 — root console and securetty policy
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+🟦 **CHECK**
+
+~~~bash
+sudo cat /etc/securetty 2>/dev/null
+sudo grep -Rns 'pam_securetty' /etc/pam.d 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect /etc/securetty and pam_securetty references. Preserve VM console recovery; this does not control SSH authentication.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+<a id="d65"></a>
+### D65 — default umask and inherited ACLs
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+🟦 **CHECK**
+
+~~~bash
+grep -RnsE 'umask|UMASK' /etc/login.defs /etc/profile /etc/profile.d /etc/bash.bashrc 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect /etc/login.defs, /etc/profile, /etc/profile.d and shell rc files. Set only required default umask; test new file and directory permissions in a fresh session.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+## 05 · Prohibited applications, games and media
+
 <a id="d13"></a>
 
 ### D13 — Remove prohibited applications
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ```bash
 dpkg-query -W -f='${binary:Package}\t${db:Status-Abbrev}\n'
@@ -414,11 +560,20 @@ dpkg-query -W -f='${db:Status-Abbrev}\n' PACKAGE
 
 Proceed only if the removal list preserves required applications and their dependencies. Do not run blanket `autoremove` or wildcard purges. Remove a prohibited Snap/Flatpak using its actual package ID and manager. Portable applications under `/opt`, `/usr/local` or a home directory need their own exact-file removal.
 
-**Done:** the prohibited application is no longer installed/running, and a required dependency was not removed.
+🟩 **VERIFY — Done:** the prohibited application is no longer installed/running, and a required dependency was not removed.
+
+### 🎮 GUI path for games
+
+Open **Menu → Administration → Software Manager** (or the installed app manager), search the exact README-banned game and choose Remove. Also inspect Flatpak/Snap inventories and Menu → Games. For APT, simulate with `apt -s purge PACKAGE`, review removals, then purge the exact package. For Flatpak/Snap, remove by exact app ID/name. Do not remove shared dependencies or educational apps merely because their names contain “game”.
 
 <a id="d14"></a>
 
 ### D14 — Remove prohibited media and disguised files
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 Search once, including hidden folders and Trash:
 
@@ -435,11 +590,22 @@ sudo rm -i -- "/actual/path/FILE"
 
 Delete only confirmed prohibited files after the D01 evidence gate. Preserve required business media, application assets and wallpapers. Do not retain another prohibited copy in Trash or a random backup folder after its evidence is no longer needed.
 
-**Done:** each finding was removed or marked allowed with a reason. Do not expect all audio/video files on the entire operating system to be forbidden.
+🟩 **VERIFY — Done:** each finding was removed or marked allowed with a reason. Do not expect all audio/video files on the entire operating system to be forbidden.
+
+## 06 · Desktop security — GNOME together, other desktops separately
+
+### 🎵 GUI path for music and media
+
+Open **File Manager → each user's Home → Music / Videos / Downloads / Desktop**; press **Ctrl+H** for hidden folders and inspect Trash. Search /home, /root, /tmp, /var/tmp and /opt. Run `file -- '/exact/path/file'` before deletion. Preserve forensic evidence; remove only exact files prohibited by README with File Manager → Delete or `rm -i -- '/exact/path/file'`. Keep required business media, wallpapers, application assets and allowed school files.
 
 <a id="d15"></a>
 
 ### D15 — Disable automatic and guest login
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ```bash
 systemctl status display-manager --no-pager
@@ -455,11 +621,16 @@ Use the branch for the installed display manager:
 
 Remove a conflicting override instead of adding repeated settings. A headless image has no display-manager task. Do not restart the display manager during your current work; it can close the desktop and unsaved work.
 
-**Done:** the effective configuration requires an authorized user's login; no guest/automatic session is enabled.
+🟩 **VERIFY — Done:** the effective configuration requires an authorized user's login; no guest/automatic session is enabled.
 
 <a id="d16"></a>
 
 ### D16 — Lock the desktop and remove unsafe browser settings
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 Use the authorized user's desktop, not the root console:
 
@@ -468,15 +639,146 @@ Use the authorized user's desktop, not the root console:
 - **Firefox ESR:** Settings → Privacy & Security → Security: enable protection against dangerous/deceptive content and downloads. Remove unauthorized extensions and proxy/search/homepage overrides. Keep required internal proxy settings.
 - If a browser setting is locked, inspect `about:policies` and the actual Firefox policy/AutoConfig files (`/etc/firefox-esr`, installation `distribution/policies.json`, `mozilla.cfg`). Remove only the unauthorized policy/override.
 
-**Done:** a screen lock requires authentication; the expected browser settings remain effective after reopening Firefox; required sites still load.
+🟩 **VERIFY — Done:** a screen lock requires authentication; the expected browser settings remain effective after reopening Firefox; required sites still load.
 
 <a id="network"></a>
 
 ## Network exposure
 
+<a id="d55"></a>
+
+## D55 — Removable-media automount and autorun policy
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+~~~bash
+gsettings get org.gnome.desktop.media-handling automount 2>/dev/null
+gsettings get org.gnome.desktop.media-handling automount-open 2>/dev/null
+gsettings get org.gnome.desktop.media-handling autorun-never 2>/dev/null
+sudo grep -RnsE 'automount|autorun|media-handling' /etc/dconf/db /etc/udev/rules.d /etc/polkit-1/rules.d 2>/dev/null
+~~~
+
+Run GNOME gsettings as the logged-in desktop user, not root. Inspect effective dconf policy and later keyfiles; a local override can re-enable automount after a GUI setting is changed. Disable autorun/automatic opening when the policy requires it, but preserve required removable-media workflows. Check udisks/polkit rules for unauthorized mount privileges.
+
+🟩 **VERIFY — Done:** effective policy matches the image requirements after sudo dconf update when system dconf files changed; a test user's session reflects the intended value.
+
+<a id="d56"></a>
+
+## D56 — Login-screen and dconf overrides that defeat desktop settings
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+~~~bash
+sudo grep -RnsE 'automount|autorun-never|lock-enabled|idle-delay|autologin|allow-guest|disable-user-list' /etc/dconf /etc/gdm3 /etc/lightdm /etc/sddm.conf* 2>/dev/null
+sudo dconf dump /org/gnome/desktop/ 2>/dev/null
+~~~
+
+Check effective display-manager configuration and dconf database order. On GNOME, inspect /etc/dconf/db/local.d/ and /etc/dconf/db/local.d/locks/; system policy may override per-user GUI settings. On LightDM, legacy SeatDefaults sections and later drop-ins may override Seat:* settings. Remove only the unauthorized override, then run sudo dconf update for changed system keyfiles and re-login to test. Do not edit generated grub.cfg or compiled dconf databases directly.
+
+🟩 **VERIFY — Done:** effective login/lock/automount values—not just the GUI's displayed value—match policy.
+
+<a id="d57"></a>
+
+## D57 — Firefox profile-level security overrides and managed policies
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+~~~bash
+sudo find /home -type f \\( -name prefs.js -o -name user.js -o -name policies.json -o -name extensions.json \\) -print 2>/dev/null
+sudo grep -RnsE 'safebrowsing\\.(malware|phishing)\\.enabled|xpinstall\\.whitelist\\.required|security\\.tls|network\\.proxy|browser\\.startup\\.homepage' /home/*/.mozilla /etc/firefox-esr /usr/lib/firefox-esr/distribution 2>/dev/null
+~~~
+
+Inspect each actual Firefox ESR profile and enterprise policy source. user.js can reapply settings at every start even after a GUI change; prefs.js is profile-specific. Remove only unauthorized security downgrades, proxy/extension policies or homepage redirects. Preserve required proxy and approved extensions. Reopen Firefox and verify the effective policy page/settings.
+
+🟩 **VERIFY — Done:** safe-browsing protections and approved browser policy persist across a restart; required internal sites still load.
+
+<a id="d66"></a>
+### D66 — home dotfiles, symlinks and permissions
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+🟦 **CHECK**
+
+~~~bash
+sudo find /home -maxdepth 3 -type f \( -name '.profile' -o -name '.bashrc' -o -path '*/.config/autostart/*' -o -path '*/.ssh/*' \) -ls 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect hidden home files, symlink targets, .ssh, .config/autostart, .profile and .bashrc. Remove only confirmed unauthorized startup commands or writable paths.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+<a id="d67"></a>
+### D67 — X11/Xorg local display exposure
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+🟦 **CHECK**
+
+~~~bash
+sudo grep -RnsE 'Listen|TCPListen|X11Forwarding' /etc/X11 /etc/ssh 2>/dev/null
+sudo ss -lntup
+~~~
+
+🟨 **FIX**
+
+Inspect Xorg listening options, Xauthority ownership and remote desktop services. Disable network display only if not required; test a new local desktop session.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+<a id="d70"></a>
+### D70 — USB/udisks authorization and automount rules
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+🟦 **CHECK**
+
+~~~bash
+systemctl status udisks2 --no-pager
+sudo find /etc/udev/rules.d /etc/polkit-1/rules.d -type f -ls 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect udisks2, polkit and udev rules. Disable autorun/automount only when required; do not block keyboard, storage or forensic media.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+## 07 · Required services and network roles
+
 <a id="d17"></a>
 
 ### D17 — Stop unauthorized listeners and services
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ```bash
 sudo ss -lntup
@@ -502,7 +804,7 @@ sudo systemctl disable --now UNIT
 
 If it is prohibited software, remove its exact package using D13's already established procedure. For a standalone malicious process, preserve its command/path, remove its identified launch trigger in D30–D32, then use `sudo kill PID`; do not label every Python/Perl listener malicious or begin with `kill -9`.
 
-**Done:** the unauthorized listener is gone and cannot immediately reactivate. Required service listeners remain; record any unresolved trigger for the persistence stage.
+🟩 **VERIFY — Done:** the unauthorized listener is gone and cannot immediately reactivate. Required service listeners remain; record any unresolved trigger for the persistence stage.
 
 <a id="stage-4"></a>
 <a id="services"></a>
@@ -517,6 +819,11 @@ Do each required card once; skip only unrequired roles. A required role that is 
 <a id="d18"></a>
 
 ### D18 — SSH
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 <details>
 <summary>Open the SSH steps</summary>
@@ -560,6 +867,11 @@ After a successful syntax check and reload, rerun `sshd -T -C ...`. Keep the exi
 <a id="d19"></a>
 
 ### D19 — Websites and PHP
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 <details>
 <summary>Open Apache, nginx and PHP steps</summary>
@@ -640,6 +952,11 @@ Run the FPM command only if FPM is installed. Inspect any custom filename set by
 
 ### D20 — FTP / FTPS
 
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
 <details>
 <summary>Open the vsftpd steps</summary>
 
@@ -673,6 +990,11 @@ Read every referenced user list and applicable file in `user_config_dir`. The sy
 <a id="d21"></a>
 
 ### D21 — Samba file shares
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 <details>
 <summary>Open the Samba steps</summary>
@@ -709,6 +1031,11 @@ Read `include` files, each required share, `valid users`, `guest ok`/`public`, `
 <a id="d22"></a>
 
 ### D22 — Databases
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 <details>
 <summary>Open MariaDB and PostgreSQL steps</summary>
@@ -780,6 +1107,11 @@ Edit the reported files. Remove unauthorized broad `trust` rules; preserve requi
 
 ### D23 — DNS
 
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
 <details>
 <summary>Open the BIND steps</summary>
 
@@ -813,6 +1145,11 @@ sudo named-checkconf -z /etc/bind/named.conf
 <a id="d24"></a>
 
 ### D24 — DHCP
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 <details>
 <summary>Open ISC DHCP / Kea steps</summary>
@@ -851,6 +1188,11 @@ Read included files and the intended interfaces, subnets, pools, reservations, r
 <a id="d25"></a>
 
 ### D25 — Mail
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 <details>
 <summary>Open Postfix and Dovecot steps</summary>
@@ -907,9 +1249,247 @@ Inspect `!include` files, passdb/userdb definitions, service listeners, mailbox 
 
 </details>
 
+<a id="d40"></a>
+
+## D40 — SSH trust files, forced commands and user startup hooks
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+~~~bash
+sudo find /root /home -type f \\( -path '*/.ssh/authorized_keys' -o -path '*/.ssh/rc' -o -name environment \\) -ls 2>/dev/null
+sudo grep -RnsE '^(command=|from=|environment=|permitopen=|permitlisten=|no-pty|no-port-forwarding|no-agent-forwarding)' /root/.ssh /home/*/.ssh 2>/dev/null
+~~~
+
+Inspect every key and its options. An approved key may intentionally restrict a backup account; an unknown key, forced command, .ssh/rc, or SSH environment file can create hidden access or execute code at login. Remove only confirmed unauthorized entries; preserve authorized keys and their restrictions. Check owner and permissions on .ssh and authorized_keys.
+
+🟩 **VERIFY — Done:** every accepted key maps to an approved identity and intended access; a new authorized login still works.
+
+<a id="d41"></a>
+
+## D41 — Legacy remote-login and inetd socket activation
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+~~~bash
+sudo ss -lntup
+systemctl list-sockets --all
+systemctl list-unit-files | grep -Ei 'inetd|xinetd|telnet|rsh|rexec|rlogin'
+dpkg-query -W openbsd-inetd xinetd telnetd rsh-server 2>/dev/null
+sudo grep -RnsE 'telnet|rlogin|rsh|rexec|in\\.telnetd|in\\.rshd' /etc/inetd.conf /etc/inetd.d /etc/xinetd.conf /etc/xinetd.d 2>/dev/null
+~~~
+
+A listener can be launched by inetd/xinetd or a systemd socket even when its service is not listed as running. Disable/remove only a prohibited legacy service and its exact activation entry. Preserve required network services.
+
+🟩 **VERIFY — Done:** no unauthorized legacy remote-login listener or activation path remains; required remote access still works.
+
+<a id="d42"></a>
+
+## D42 — NFS exports, root mapping and RPC exposure
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+~~~bash
+sudo exportfs -v
+sudo cat /etc/exports
+sudo find /etc/exports.d -maxdepth 1 -type f -print 2>/dev/null
+sudo ss -lntup | grep -E ':(111|2049)\\b'
+~~~
+
+If NFS is required, restrict each export to the assigned client/network, avoid wildcard clients, retain root_squash unless the scenario explicitly requires otherwise, and avoid unsafe write access. Check included exports and rpcbind exposure. Do not disable NFS or rpcbind when a required share depends on it.
+
+🟩 **VERIFY — Done:** only authorized clients can mount required exports; test a real mount/read/write according to the README and confirm unauthorized clients are denied.
+
+<a id="d43"></a>
+
+## D43 — CUPS and printer discovery exposure
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+~~~bash
+systemctl status cups cups-browsed --no-pager
+sudo grep -RnsE '^(Listen|Port|Browsing|BrowseRemoteProtocols|BrowseLocalProtocols|WebInterface|Allow|Deny|Order|DefaultAuthType)' /etc/cups 2>/dev/null
+sudo ss -lntup | grep -E ':(631)\\b'
+~~~
+
+If printing is not required, disable only the unnecessary CUPS/cups-browsed services. If required, restrict remote administration and printer sharing to authorized clients; inspect CUPS access-control syntax for the installed version before editing. A local-only printer service is not the same as an Internet-facing one.
+
+🟩 **VERIFY — Done:** required local/remote printing works, while unapproved remote administration and browsing are unavailable.
+
+<a id="d44"></a>
+
+## D44 — Avahi/mDNS, Bluetooth and discovery daemons
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+~~~bash
+systemctl --type=service --state=running | grep -Ei 'avahi|bluetooth|ModemManager|wsdd|minissdp'
+sudo ss -lntup | grep -E ':(5353|1900)\\b'
+dpkg-query -W avahi-daemon bluez modemmanager wsdd 2>/dev/null
+~~~
+
+Check whether .local name discovery, Bluetooth, modem support, or Windows network discovery is required. If not, disable the specific daemon; if required, scope it to the correct interfaces and preserve needed functionality. Multicast DNS on UDP 5353 and SSDP on UDP 1900 are discovery protocols, not proof of compromise by themselves.
+
+🟩 **VERIFY — Done:** only required discovery services remain reachable on intended interfaces.
+
+<a id="d45"></a>
+
+## D45 — Container sockets and privileged container groups
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+~~~bash
+getent group docker lxd incus podman
+sudo ss -lxnp | grep -Ei 'docker|containerd|podman|lxd|incus'
+sudo find /run /var/run -type s \\( -name docker.sock -o -name podman.sock -o -name lxd.socket \\) -ls 2>/dev/null
+~~~
+
+Membership in docker, lxd or similar groups can effectively grant root-equivalent control. Compare every member with the README and required container workloads. Check socket owner/mode and remote API listeners. Remove only unauthorized membership or exposure; do not stop a required container runtime.
+
+🟩 **VERIFY — Done:** privileged container access and API sockets are limited to approved operators; required containers still run.
+
+<a id="d58"></a>
+
+## D58 — systemd-resolved, split DNS and resolver symlink ownership
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+~~~bash
+readlink -f /etc/resolv.conf
+resolvectl status 2>/dev/null
+systemctl status systemd-resolved --no-pager
+sudo grep -RnsE 'DNS=|Domains=|DNSSEC=|DNSOverTLS=|FallbackDNS=' /etc/systemd/resolved.conf /etc/systemd/resolved.conf.d /etc/systemd/network /etc/NetworkManager 2>/dev/null
+~~~
+
+Check the active resolver manager, per-link DNS domains and split-DNS routing. A correct /etc/resolv.conf can still be overridden by a per-interface manager or VPN. Remove unauthorized DNS servers/domains only; preserve the required internal resolver and search domains. Do not replace a managed symlink with a static file. Verify required internal and external names separately with resolvectl query or getent hosts.
+
+🟩 **VERIFY — Done:** the expected DNS server answers the required names on the correct link; no unauthorized resolver or split-DNS override remains.
+
+<a id="d68"></a>
+### D68 — D-Bus service policy and activation files
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+🟦 **CHECK**
+
+~~~bash
+sudo find /etc/dbus-1 /usr/share/dbus-1 -type f -ls 2>/dev/null
+systemctl list-unit-files | grep -i dbus
+~~~
+
+🟨 **FIX**
+
+Inspect D-Bus service files, policy XML and systemd activation units. Verify package ownership and writable parents; remove only confirmed unauthorized activation or permissive policy.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+<a id="d69"></a>
+### D69 — NTP/time synchronization configuration
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+🟦 **CHECK**
+
+~~~bash
+timedatectl
+systemctl status systemd-timesyncd chrony ntp --no-pager 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect timedatectl, timesyncd, chrony/ntp units and configured servers. Remove unauthorized time sources only; preserve time sync needed for certificates and logs.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+<a id="d76"></a>
+### D76 — NetworkManager autoconnect and stored secrets
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+🟦 **CHECK**
+
+~~~bash
+nmcli -f NAME,UUID,TYPE,AUTOCONNECT,DEVICE connection show 2>/dev/null
+nmcli connection show --active 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect NetworkManager profiles, autoconnect, DNS routes and secret flags without printing passwords. Remove unauthorized profiles; preserve active competition connectivity.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+<a id="d77"></a>
+### D77 — IPv6 firewall parity and exposed listeners
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+🟦 **CHECK**
+
+~~~bash
+sudo ufw status verbose
+sudo nft list ruleset
+ip -6 addr
+ip -6 route
+sudo ss -lntup
+~~~
+
+🟨 **FIX**
+
+Inspect UFW/nftables IPv6 rules, addresses, routes and IPv6 listeners. Confirm IPv6 is filtered consistently; do not disable IPv6 as a shortcut.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+## 08 · Firewall, permissions and executable integrity
+
 <a id="d26"></a>
 
 ### D26 — Enable the firewall without blocking required services
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 Keep VM console access. Identify the current rule manager:
 
@@ -963,7 +1543,7 @@ sudo nft list ruleset
 
 Apply only after the syntax check passes and the file has been reviewed. An existing `flush ruleset` removes other tables too: ensure the file recreates every required table and does not erase another manager's runtime policy. A runtime-only rule is insufficient if it disappears at startup. If another manager such as firewalld owns the policy, change it through that manager instead of loading a separate ruleset.
 
-**Done:** intended policy is active and persistent; required new client connections succeed; a prohibited new connection is blocked. Outbound scoring/DNS/updates still work. If access breaks, restore the particular rule/config from the retained console.
+🟩 **VERIFY — Done:** intended policy is active and persistent; required new client connections succeed; a prohibited new connection is blocked. Outbound scoring/DNS/updates still work. If access breaks, restore the particular rule/config from the retained console.
 
 
 
@@ -974,6 +1554,11 @@ Apply only after the syntax check passes and the file has been reviewed. An exis
 <a id="d27"></a>
 
 ### D27 — Repair sensitive-file ownership and permissions
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ```bash
 sudo stat -c '%a %U:%G %n' /etc/passwd /etc/group /etc/shadow /etc/gshadow /etc/sudoers /etc/sudoers.d /root /tmp /var/tmp
@@ -1001,11 +1586,16 @@ sudo chmod MODE /actual/FILE
 
 A named ACL can grant unexpected access. Remove the **specific** unauthorized user/group ACL, for example `sudo setfacl -x u:BADUSER /etc/shadow`. Do not clear every ACL recursively.
 
-**Done:** `stat` and `getfacl` show intended access; `sudo visudo -c` passes after sudoers repairs. Leave legitimate `/etc/passwd` entries and hash contents intact.
+🟩 **VERIFY — Done:** `stat` and `getfacl` show intended access; `sudo visudo -c` passes after sudoers repairs. Leave legitimate `/etc/passwd` entries and hash contents intact.
 
 <a id="d28"></a>
 
 ### D28 — Protect home folders and files executed by root
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ```bash
 sudo ls -ld /home/*
@@ -1023,11 +1613,16 @@ getfacl -p /actual/FILE /actual/PARENT_DIRECTORY
 
 Remove only unapproved write permissions/ACLs from both the file and its replaceable parent directory. A root-run script must not be writable or replaceable by an unauthorized user.
 
-**Done:** every relevant writable-path finding is fixed or justified; required users/apps retain necessary access. A legitimate shared writable file is not automatically a vulnerability.
+🟩 **VERIFY — Done:** every relevant writable-path finding is fixed or justified; required users/apps retain necessary access. A legitimate shared writable file is not automatically a vulnerability.
 
 <a id="d29"></a>
 
 ### D29 — Remove planted SUID/SGID bits and capabilities
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ```bash
 sudo find / -xdev -type f -perm /6000 -printf '%m %u:%g %p\n' 2>/dev/null
@@ -1046,15 +1641,190 @@ sudo setcap -r /actual/FILE
 
 Use only the applicable command; do not remove a legitimate capability needed by a required service. If an unauthorized `dpkg-statoverride` would restore the bad permission, remove that exact override with `sudo dpkg-statoverride --remove /actual/FILE`, then repair its mode/owner. Removing an override alone does not change current permissions.
 
-**Done:** the identified privilege is gone in `stat`/`getcap`, its restoration override is resolved, and the required program still works.
+🟩 **VERIFY — Done:** the identified privilege is gone in `stat`/`getcap`, its restoration override is resolved, and the required program still works.
 
 <a id="persistence"></a>
 
 ## Persistence — resolve the remaining launch paths once
 
+<a id="d46"></a>
+
+## D46 — Sudo environment, plugins and command aliases
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+~~~bash
+sudo grep -RnsE '^(Defaults|Plugin|Path|SetEnv|env_keep|secure_path|exempt_group|rootpw|targetpw|runaspw)' /etc/sudoers /etc/sudoers.d /etc/sudo.conf 2>/dev/null
+sudo find /etc/sudoers.d -maxdepth 1 -type f -printf '%m %u:%g %p\\n'
+sudo visudo -c
+~~~
+
+Inspect env_keep, SETENV, secure_path, sudo.conf plugin paths and writable included files. A user-writable plugin/config path or unsafe environment preservation can undermine sudo policy. Remove only unauthorized overrides; preserve the packaged sudoers plugin and intended environment needed by required commands.
+
+🟩 **VERIFY — Done:** included policy files are root-controlled, syntax passes, and effective privileges/environment match the approved policy.
+
+<a id="d47"></a>
+
+## D47 — System-wide command PATH and environment injection
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+~~~bash
+sudo grep -RnsE '(^|:)(\\.|/tmp|/var/tmp|/dev/shm)|LD_PRELOAD|LD_LIBRARY_PATH|BASH_ENV|ENV=' /etc/environment /etc/profile /etc/profile.d /etc/bash.bashrc /etc/security /etc/sudoers /etc/sudoers.d 2>/dev/null
+sudo find /usr/local/bin /usr/local/sbin /opt -type f -perm /0022 -ls 2>/dev/null
+~~~
+
+Inspect system-wide and sudo-specific environment sources, not just a user's .bashrc. A PATH entry writable by an unprivileged user can replace a command executed by a privileged script. Remove a confirmed untrusted path/export or repair the exact owner/mode. Preserve legitimate /usr/local administration tools.
+
+🟩 **VERIFY — Done:** privileged command paths resolve only through trusted directories; a fresh login and sudo command behave normally.
+
+<a id="d48"></a>
+
+## D48 — Dynamic-loader configuration and library search paths
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+~~~bash
+sudo grep -RnsE '^[[:space:]]*(include|/)' /etc/ld.so.conf /etc/ld.so.conf.d 2>/dev/null
+sudo find /etc/ld.so.conf.d /usr/local/lib /usr/local/lib64 -type f -perm /0022 -ls 2>/dev/null
+sudo cat /etc/ld.so.preload 2>/dev/null
+ldconfig -p | head -30
+~~~
+
+Inspect unexpected library directories, preload entries and writable shared libraries. A library path under a user-writable directory can affect privileged programs. Identify package ownership and dependencies before changing it. Remove only confirmed unauthorized entries, then run sudo ldconfig after a legitimate configuration change. Do not delete normal vendor libraries.
+
+🟩 **VERIFY — Done:** no untrusted library path/preload remains in privileged execution; required applications still launch.
+
+<a id="d54"></a>
+
+## D54 — Filesystem mount options and fstab overrides
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+~~~bash
+findmnt --verify --verbose
+findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS
+sudo grep -vE '^[[:space:]]*(#|$)' /etc/fstab
+~~~
+
+Check whether temporary or user-writable filesystems have the required nodev, nosuid, and (where compatible) noexec options. Do not add these to /, /usr, application upload paths, or service directories without testing dependencies. A separate /tmp, /var/tmp, /dev/shm or /home mount may be scored differently from a bind mount. Preserve required mount order and boot availability.
+
+🟩 **VERIFY — Done:** suspicious writable mounts are constrained appropriately; findmnt --verify is clean and required apps can still execute/access their data.
+
+<a id="d59"></a>
+
+## D59 — Temporary directories, sticky bits and executable payloads
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+~~~bash
+stat -c '%a %U:%G %n' /tmp /var/tmp /dev/shm
+sudo find /tmp /var/tmp /dev/shm -xdev -type f \\( -perm /111 -o -name '*.service' -o -name '*.sh' -o -name '*.so' \\) -printf '%m %u:%g %p\\n' 2>/dev/null
+sudo find /tmp /var/tmp /dev/shm -xdev -type d -perm -0002 -printf '%m %u:%g %p\\n' 2>/dev/null
+~~~
+
+The shared temporary directories normally need the sticky bit (often mode 1777). Investigate unexpected executable scripts/libraries, hashes, timestamps, process references and launch triggers before removal. Do not delete everything in /tmp or /dev/shm; active services use them. Check noexec only when the mount and workload support it.
+
+🟩 **VERIFY — Done:** temp directories have correct shared-directory semantics; confirmed payloads and persistence triggers are handled; required applications remain functional.
+
+
+## Finish — unresolved items only
+
+<a id="d60"></a>
+### D60 — sudo logging and timestamp policy
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+🟦 **CHECK**
+
+~~~bash
+sudo grep -RnsE 'log_input|log_output|timestamp_timeout|!logfile|!syslog' /etc/sudoers /etc/sudoers.d 2>/dev/null
+sudo visudo -c
+~~~
+
+🟨 **FIX**
+
+Inspect sudo Defaults and journal/auth logs. Remove only unauthorized logging/timestamp/environment overrides. Verify a test sudo event is logged.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+<a id="d72"></a>
+### D72 — alternatives and command resolution integrity
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+🟦 **CHECK**
+
+~~~bash
+update-alternatives --get-selections | head -80
+builtin type -a sudo apt passwd ls
+~~~
+
+🟨 **FIX**
+
+Inspect update-alternatives selections, critical command paths and symlink targets. Investigate unexpected alternatives or user-writable target directories.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+<a id="d78"></a>
+### D78 — package ownership of startup/executable files
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+🟦 **CHECK**
+
+~~~bash
+dpkg -S /path/to/suspicious-file 2>/dev/null
+stat /path/to/suspicious-file
+sha256sum /path/to/suspicious-file
+~~~
+
+🟨 **FIX**
+
+For suspicious files, check dpkg -S, stat, sha256sum and parent permissions. Reinstall a confirmed modified packaged file only after repository trust is fixed.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+## 09 · Persistence, logging and boot security
+
 <a id="d30"></a>
 
 ### D30 — Remove unauthorized cron and at jobs
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ```bash
 sudo crontab -l
@@ -1070,11 +1840,16 @@ Inspect each human/service crontab that exists, including a retained orphan from
 - If `at` is installed, inspect a listed job with `sudo at -c JOB_ID`; remove a confirmed unauthorized one with `sudo atrm JOB_ID`.
 - Correct unauthorized names in `/etc/cron.allow` or `/etc/at.allow` when scheduling is restricted. Preserve required scheduled users and jobs.
 
-**Done:** the identified task is absent, its referenced payload is handled after evidence preservation, and required jobs remain. Stopping the payload alone is insufficient if its schedule still exists.
+🟩 **VERIFY — Done:** the identified task is absent, its referenced payload is handled after evidence preservation, and required jobs remain. Stopping the payload alone is insufficient if its schedule still exists.
 
 <a id="d31"></a>
 
 ### D31 — Remove malicious systemd units, drop-ins and user timers
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ```bash
 systemd-delta systemd/system
@@ -1102,11 +1877,16 @@ Inspect `/etc/systemd/user`, `/home/USER/.config/systemd/user` and `/root/.confi
 
 Use `sudo loginctl disable-linger USER` only when that user must not retain background user services after logout.
 
-**Done:** the unwanted trigger and running payload are stopped, the effective unit no longer includes the injected command, and it does not return. Required units/drop-ins remain intact.
+🟩 **VERIFY — Done:** the unwanted trigger and running payload are stopped, the effective unit no longer includes the injected command, and it does not return. Required units/drop-ins remain intact.
 
 <a id="d32"></a>
 
 ### D32 — Remove shell and desktop startup backdoors
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ```bash
 sudo ls -la /etc/profile.d /etc/xdg/autostart
@@ -1117,11 +1897,16 @@ Read unexplained entries in those files plus `/etc/profile`, `/etc/bash.bashrc`,
 
 Remove the confirmed injected line or unauthorized startup entry. Remove `.` or an untrusted writable directory from **root's** command search path. A normal user's owned `~/.local/bin` is not automatically malicious. Do not execute a suspicious program to identify it.
 
-**Done:** a new terminal/session no longer loads the injected command, and `type -a` resolves affected commands to their intended programs. Preserve required desktop/application startup entries.
+🟩 **VERIFY — Done:** a new terminal/session no longer loads the injected command, and `type -a` resolves affected commands to their intended programs. Preserve required desktop/application startup entries.
 
 <a id="d33"></a>
 
 ### D33 — Repair name-resolution redirects
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ```bash
 cat /etc/hosts
@@ -1140,11 +1925,16 @@ Remove unauthorized redirects from `/etc/hosts`, preserving loopback, the real h
 
 Keep console access during a connection reconfiguration. Do not overwrite a managed `resolv.conf` symlink or replace required internal DNS with a public resolver.
 
-**Done:** the required hostname resolves to its intended address, internal services still work, and the legitimate package/scoring endpoints are reachable.
+🟩 **VERIFY — Done:** the required hostname resolves to its intended address, internal services still work, and the legitimate package/scoring endpoints are reachable.
 
 <a id="d34"></a>
 
 ### D34 — Repair tampered binaries, diversions and preload hooks
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 Use this task for suspicious files found earlier or unexplained command behavior:
 
@@ -1175,7 +1965,7 @@ sudo apt install --reinstall PACKAGE
 
 The first command removes the diversion record without moving either file; the authenticated reinstall restores the original binary path. Do not use this for a package-owned diversion or a configuration file. Inspect the remaining diverted file separately rather than deleting an unknown path.
 
-**Done:** the intended trusted executable is restored, the offending hook/diversion is removed, and required command/service behavior works.
+🟩 **VERIFY — Done:** the intended trusted executable is restored, the offending hook/diversion is removed, and required command/service behavior works.
 
 <a id="stage-5"></a>
 <a id="protection"></a>
@@ -1185,6 +1975,11 @@ The first command removes the diversion record without moving either file; the a
 <a id="d35"></a>
 
 ### D35 — Restore logging and audit collection
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ```bash
 systemctl is-active systemd-journald
@@ -1219,11 +2014,16 @@ Keep existing retention/evidence; do not clear or vacuum logs to make a check pa
 
 If `rsyslog` is installed/required, validate with `sudo rsyslogd -N1`, then enable/start `rsyslog` after fixing errors. If `auditd` is installed/required, enable/start it, inspect `sudo auditctl -s` and its persistent rules, and repair a confirmed disabling rule. For a reviewed `rules.d` setup, load changes with `sudo augenrules --load`, then verify `sudo auditctl -s`, `sudo auditctl -l` and a relevant fresh event. Install a missing required collector by its exact package name. Do not erase audit rules. With immutable auditing (`enabled=2`), a live rules change is blocked; queue its activation for the final reboot instead.
 
-**Done:** a fresh expected event is actually recorded, and required log/audit services collect events. No missing-log assumption is based solely on one filename.
+🟩 **VERIFY — Done:** a fresh expected event is actually recorded, and required log/audit services collect events. No missing-log assumption is based solely on one filename.
 
 <a id="d36"></a>
 
 ### D36 — Restore AppArmor protection
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ```bash
 sudo aa-status
@@ -1237,11 +2037,16 @@ Check `/etc/apparmor.d/disable/` for an unexpectedly disabled required profile. 
 
 If boot configuration explicitly disables AppArmor, remove the disabling argument from its actual source and run `sudo update-grub`; a reboot may be needed to activate the change. Put that on the single end-of-work reboot decision, not an immediate restart.
 
-**Done:** AppArmor is enabled and intended profiles enforce; `sudo journalctl -k -g 'apparmor="DENIED"'` shows no new unexplained denial breaking required functions. Do not run a blanket enforce command over every untested profile.
+🟩 **VERIFY — Done:** AppArmor is enabled and intended profiles enforce; `sudo journalctl -k -g 'apparmor="DENIED"'` shows no new unexplained denial breaking required functions. Do not run a blanket enforce command over every untested profile.
 
 <a id="d37"></a>
 
 ### D37 — Fix insecure kernel and network settings
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 Inspect existing assignments in `/etc/sysctl.conf` and `/etc/sysctl.d` before editing. Correct an insecure assignment at its source; use a single `/etc/sysctl.d/99-cp.conf` for missing settings. Remove conflicting local overrides rather than adding the same key repeatedly.
 
@@ -1296,11 +2101,16 @@ sudo sysctl --system
 sysctl kernel.randomize_va_space fs.suid_dumpable net.ipv4.tcp_syncookies net.ipv4.ip_forward
 ```
 
-**Done:** each changed key's live value—including the actual interface keys—matches its intended policy and required traffic still works. Check any reported unknown key instead of assuming it applied; later files or `/etc/sysctl.conf` can override a drop-in.
+🟩 **VERIFY — Done:** each changed key's live value—including the actual interface keys—matches its intended policy and required traffic still works. Check any reported unknown key instead of assuming it applied; later files or `/etc/sysctl.conf` can override a drop-in.
 
 <a id="d38"></a>
 
 ### D38 — Apply a required core-dump restriction to the actual mechanism
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 Use this when the image policy requires core dumps disabled. `fs.suid_dumpable=0` from D37 does not disable every ordinary process's core dump.
 
@@ -1323,156 +2133,19 @@ ProcessSizeMax=0
 
 Create the containing directory first. Inspect `systemd-analyze cat-config systemd/coredump.conf` for overrides. A service-specific policy may also require `LimitCORE=0` in that service's unit; use its actual unit and test the required service after any restart. Do not alter `kernel.core_pattern` blindly when another handler is installed.
 
-**Done:** the configured mechanism enforces the required restriction; existing evidence was preserved and required processes still work. Otherwise mark this policy-specific task N/A.
+🟩 **VERIFY — Done:** the configured mechanism enforces the required restriction; existing evidence was preserved and required processes still work. Otherwise mark this policy-specific task N/A.
 
 <a id="stage-6"></a>
 <a id="finish"></a>
 
-<a id="d39"></a>
-
-## D39 — Close the core pass and isolate remaining findings
-
-Refresh the scoring report and list only findings unresolved after D01–D38. Record the last change associated with each regression. Do not repeat completed checks or make speculative changes to a setting that already passes.
-
-**Done:** core tasks D01–D38 are verified or have a specific unresolved note; the current score and timestamp are recorded. Continue to D40 only after required services still work.
-
-# Debian 12 — 21 niche checks (D40–D59)
-
-Use this after D39 in the main Debian guide. These are targeted, low-frequency checks—not a mandate to disable every feature. Compare with the image README, installed roles, package ownership and actual clients. Preserve forensic evidence. After each applicable task: fix only a confirmed issue, verify the behavior, refresh the score, and move on.
-
-Research basis: public CyberPatriot practice-image fixtures explicitly plant examples such as a fake sudo alias, unauthorized UID-0 account, SUID find, PAM bypass, cron payload, ld.so.preload, SSH overrides, dconf/LightDM overrides, Firefox safe-browsing downgrades, weak sysctl values and package holds. Historical high-scoring competitor guidance emphasizes treating the image as incident response, not blind hardening. The tasks below expand beyond those known fixtures into Debian service and boot persistence surfaces.
-
-<a id="d40"></a>
-
-## D40 — SSH trust files, forced commands and user startup hooks
-
-~~~bash
-sudo find /root /home -type f \\( -path '*/.ssh/authorized_keys' -o -path '*/.ssh/rc' -o -name environment \\) -ls 2>/dev/null
-sudo grep -RnsE '^(command=|from=|environment=|permitopen=|permitlisten=|no-pty|no-port-forwarding|no-agent-forwarding)' /root/.ssh /home/*/.ssh 2>/dev/null
-~~~
-
-Inspect every key and its options. An approved key may intentionally restrict a backup account; an unknown key, forced command, .ssh/rc, or SSH environment file can create hidden access or execute code at login. Remove only confirmed unauthorized entries; preserve authorized keys and their restrictions. Check owner and permissions on .ssh and authorized_keys.
-
-**Done:** every accepted key maps to an approved identity and intended access; a new authorized login still works.
-
-<a id="d41"></a>
-
-## D41 — Legacy remote-login and inetd socket activation
-
-~~~bash
-sudo ss -lntup
-systemctl list-sockets --all
-systemctl list-unit-files | grep -Ei 'inetd|xinetd|telnet|rsh|rexec|rlogin'
-dpkg-query -W openbsd-inetd xinetd telnetd rsh-server 2>/dev/null
-sudo grep -RnsE 'telnet|rlogin|rsh|rexec|in\\.telnetd|in\\.rshd' /etc/inetd.conf /etc/inetd.d /etc/xinetd.conf /etc/xinetd.d 2>/dev/null
-~~~
-
-A listener can be launched by inetd/xinetd or a systemd socket even when its service is not listed as running. Disable/remove only a prohibited legacy service and its exact activation entry. Preserve required network services.
-
-**Done:** no unauthorized legacy remote-login listener or activation path remains; required remote access still works.
-
-<a id="d42"></a>
-
-## D42 — NFS exports, root mapping and RPC exposure
-
-~~~bash
-sudo exportfs -v
-sudo cat /etc/exports
-sudo find /etc/exports.d -maxdepth 1 -type f -print 2>/dev/null
-sudo ss -lntup | grep -E ':(111|2049)\\b'
-~~~
-
-If NFS is required, restrict each export to the assigned client/network, avoid wildcard clients, retain root_squash unless the scenario explicitly requires otherwise, and avoid unsafe write access. Check included exports and rpcbind exposure. Do not disable NFS or rpcbind when a required share depends on it.
-
-**Done:** only authorized clients can mount required exports; test a real mount/read/write according to the README and confirm unauthorized clients are denied.
-
-<a id="d43"></a>
-
-## D43 — CUPS and printer discovery exposure
-
-~~~bash
-systemctl status cups cups-browsed --no-pager
-sudo grep -RnsE '^(Listen|Port|Browsing|BrowseRemoteProtocols|BrowseLocalProtocols|WebInterface|Allow|Deny|Order|DefaultAuthType)' /etc/cups 2>/dev/null
-sudo ss -lntup | grep -E ':(631)\\b'
-~~~
-
-If printing is not required, disable only the unnecessary CUPS/cups-browsed services. If required, restrict remote administration and printer sharing to authorized clients; inspect CUPS access-control syntax for the installed version before editing. A local-only printer service is not the same as an Internet-facing one.
-
-**Done:** required local/remote printing works, while unapproved remote administration and browsing are unavailable.
-
-<a id="d44"></a>
-
-## D44 — Avahi/mDNS, Bluetooth and discovery daemons
-
-~~~bash
-systemctl --type=service --state=running | grep -Ei 'avahi|bluetooth|ModemManager|wsdd|minissdp'
-sudo ss -lntup | grep -E ':(5353|1900)\\b'
-dpkg-query -W avahi-daemon bluez modemmanager wsdd 2>/dev/null
-~~~
-
-Check whether .local name discovery, Bluetooth, modem support, or Windows network discovery is required. If not, disable the specific daemon; if required, scope it to the correct interfaces and preserve needed functionality. Multicast DNS on UDP 5353 and SSDP on UDP 1900 are discovery protocols, not proof of compromise by themselves.
-
-**Done:** only required discovery services remain reachable on intended interfaces.
-
-<a id="d45"></a>
-
-## D45 — Container sockets and privileged container groups
-
-~~~bash
-getent group docker lxd incus podman
-sudo ss -lxnp | grep -Ei 'docker|containerd|podman|lxd|incus'
-sudo find /run /var/run -type s \\( -name docker.sock -o -name podman.sock -o -name lxd.socket \\) -ls 2>/dev/null
-~~~
-
-Membership in docker, lxd or similar groups can effectively grant root-equivalent control. Compare every member with the README and required container workloads. Check socket owner/mode and remote API listeners. Remove only unauthorized membership or exposure; do not stop a required container runtime.
-
-**Done:** privileged container access and API sockets are limited to approved operators; required containers still run.
-
-<a id="d46"></a>
-
-## D46 — Sudo environment, plugins and command aliases
-
-~~~bash
-sudo grep -RnsE '^(Defaults|Plugin|Path|SetEnv|env_keep|secure_path|exempt_group|rootpw|targetpw|runaspw)' /etc/sudoers /etc/sudoers.d /etc/sudo.conf 2>/dev/null
-sudo find /etc/sudoers.d -maxdepth 1 -type f -printf '%m %u:%g %p\\n'
-sudo visudo -c
-~~~
-
-Inspect env_keep, SETENV, secure_path, sudo.conf plugin paths and writable included files. A user-writable plugin/config path or unsafe environment preservation can undermine sudo policy. Remove only unauthorized overrides; preserve the packaged sudoers plugin and intended environment needed by required commands.
-
-**Done:** included policy files are root-controlled, syntax passes, and effective privileges/environment match the approved policy.
-
-<a id="d47"></a>
-
-## D47 — System-wide command PATH and environment injection
-
-~~~bash
-sudo grep -RnsE '(^|:)(\\.|/tmp|/var/tmp|/dev/shm)|LD_PRELOAD|LD_LIBRARY_PATH|BASH_ENV|ENV=' /etc/environment /etc/profile /etc/profile.d /etc/bash.bashrc /etc/security /etc/sudoers /etc/sudoers.d 2>/dev/null
-sudo find /usr/local/bin /usr/local/sbin /opt -type f -perm /0022 -ls 2>/dev/null
-~~~
-
-Inspect system-wide and sudo-specific environment sources, not just a user's .bashrc. A PATH entry writable by an unprivileged user can replace a command executed by a privileged script. Remove a confirmed untrusted path/export or repair the exact owner/mode. Preserve legitimate /usr/local administration tools.
-
-**Done:** privileged command paths resolve only through trusted directories; a fresh login and sudo command behave normally.
-
-<a id="d48"></a>
-
-## D48 — Dynamic-loader configuration and library search paths
-
-~~~bash
-sudo grep -RnsE '^[[:space:]]*(include|/)' /etc/ld.so.conf /etc/ld.so.conf.d 2>/dev/null
-sudo find /etc/ld.so.conf.d /usr/local/lib /usr/local/lib64 -type f -perm /0022 -ls 2>/dev/null
-sudo cat /etc/ld.so.preload 2>/dev/null
-ldconfig -p | head -30
-~~~
-
-Inspect unexpected library directories, preload entries and writable shared libraries. A library path under a user-writable directory can affect privileged programs. Identify package ownership and dependencies before changing it. Remove only confirmed unauthorized entries, then run sudo ldconfig after a legitimate configuration change. Do not delete normal vendor libraries.
-
-**Done:** no untrusted library path/preload remains in privileged execution; required applications still launch.
-
 <a id="d49"></a>
 
 ## D49 — Logrotate scripts and permissions
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ~~~bash
 sudo grep -RnsE '^[[:space:]]*(include|prerotate|postrotate|firstaction|lastaction|su |create|compress|rotate)' /etc/logrotate.conf /etc/logrotate.d 2>/dev/null
@@ -1482,11 +2155,16 @@ sudo logrotate --debug /etc/logrotate.conf
 
 Review every prerotate, postrotate, firstaction and lastaction command: log rotation can execute scripts as root. Remove confirmed injected commands and repair writable config/script paths. --debug does not rotate logs. Preserve legitimate service rotation and ownership.
 
-**Done:** root-executed rotation hooks are expected and protected; debug validation reports no syntax errors.
+🟩 **VERIFY — Done:** root-executed rotation hooks are expected and protected; debug validation reports no syntax errors.
 
 <a id="d50"></a>
 
 ## D50 — systemd generators, tmpfiles and sysusers overrides
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ~~~bash
 systemd-delta
@@ -1496,11 +2174,16 @@ sudo grep -RnsE '(/tmp/|/dev/shm/|curl|wget|bash -c|sh -c|ExecStart=)' /etc/tmpf
 
 Generators run during manager startup; tmpfiles rules can create files/directories and permissions; sysusers rules can create accounts. Inspect unusual local files and their package ownership. Remove only confirmed injected rules, then use systemd-analyze cat-config for the relevant config and systemd-tmpfiles --cat-config/systemd-sysusers --cat-config where supported. Do not run systemd-tmpfiles --remove as a cleanup shortcut.
 
-**Done:** no unauthorized boot-time generator or file/account creation rule remains; required runtime directories and service users still exist.
+🟩 **VERIFY — Done:** no unauthorized boot-time generator or file/account creation rule remains; required runtime directories and service users still exist.
 
 <a id="d51"></a>
 
 ## D51 — Initramfs hooks and legacy boot scripts
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ~~~bash
 sudo find /etc/initramfs-tools/hooks /etc/initramfs-tools/scripts /etc/rc*.d /etc/init.d -type f -ls 2>/dev/null
@@ -1509,11 +2192,16 @@ sudo grep -RnsE '(curl|wget|nc |bash -c|sh -c|/tmp/|/dev/shm/)' /etc/initramfs-t
 
 Trace unexplained hooks to their package/owner and inspect their executable target. An initramfs hook can run before the normal root filesystem is mounted; a SysV init script may still be linked into systemd. Remove only confirmed unauthorized persistence. If a legitimate initramfs change is required, validate the hook and rebuild with sudo update-initramfs -u only after the evidence and configuration checks.
 
-**Done:** no unapproved early-boot script remains; required boot/storage/network setup still succeeds.
+🟩 **VERIFY — Done:** no unapproved early-boot script remains; required boot/storage/network setup still succeeds.
 
 <a id="d52"></a>
 
 ## D52 — GRUB boot arguments and recovery-console exposure
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ~~~bash
 cat /proc/cmdline
@@ -1523,11 +2211,16 @@ sudo grep -RnsE '^[[:space:]]*(set superusers|password_pbkdf2|linux|initrd)' /bo
 
 Investigate unauthorized init=/bin/sh, init=/bin/bash, single, rd.break, debug or altered recovery entries. Confirm whether console/VM access is physically restricted. Do not blindly add a GRUB password or disable recovery: a bootloader password can lock out authorized recovery, and a GRUB password alone does not encrypt the disk. If correcting a confirmed boot argument, edit its source in /etc/default/grub or drop-in, then run sudo update-grub and schedule a controlled reboot.
 
-**Done:** boot parameters and recovery entries are intentional; authorized recovery remains possible.
+🟩 **VERIFY — Done:** boot parameters and recovery entries are intentional; authorized recovery remains possible.
 
 <a id="d53"></a>
 
 ## D53 — Kernel module loading and modprobe overrides
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 ~~~bash
 lsmod
@@ -1537,135 +2230,15 @@ sudo find /etc/modules-load.d /usr/local/lib/modules-load.d -type f -ls 2>/dev/n
 
 Look for an unexpected install MODULE /bin/false, shell command in an install/remove directive, or module loaded from an untrusted path. Compare with required hardware, network, storage and virtualization. Do not blacklist USB, network, filesystem or virtualization modules generically. Remove only confirmed malicious overrides; rebuild initramfs if the changed module rule is embedded there.
 
-**Done:** module policy is understood, required drivers load, and no untrusted module command executes.
-
-<a id="d54"></a>
-
-## D54 — Filesystem mount options and fstab overrides
-
-~~~bash
-findmnt --verify --verbose
-findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS
-sudo grep -vE '^[[:space:]]*(#|$)' /etc/fstab
-~~~
-
-Check whether temporary or user-writable filesystems have the required nodev, nosuid, and (where compatible) noexec options. Do not add these to /, /usr, application upload paths, or service directories without testing dependencies. A separate /tmp, /var/tmp, /dev/shm or /home mount may be scored differently from a bind mount. Preserve required mount order and boot availability.
-
-**Done:** suspicious writable mounts are constrained appropriately; findmnt --verify is clean and required apps can still execute/access their data.
-
-<a id="d55"></a>
-
-## D55 — Removable-media automount and autorun policy
-
-~~~bash
-gsettings get org.gnome.desktop.media-handling automount 2>/dev/null
-gsettings get org.gnome.desktop.media-handling automount-open 2>/dev/null
-gsettings get org.gnome.desktop.media-handling autorun-never 2>/dev/null
-sudo grep -RnsE 'automount|autorun|media-handling' /etc/dconf/db /etc/udev/rules.d /etc/polkit-1/rules.d 2>/dev/null
-~~~
-
-Run GNOME gsettings as the logged-in desktop user, not root. Inspect effective dconf policy and later keyfiles; a local override can re-enable automount after a GUI setting is changed. Disable autorun/automatic opening when the policy requires it, but preserve required removable-media workflows. Check udisks/polkit rules for unauthorized mount privileges.
-
-**Done:** effective policy matches the image requirements after sudo dconf update when system dconf files changed; a test user's session reflects the intended value.
-
-<a id="d56"></a>
-
-## D56 — Login-screen and dconf overrides that defeat desktop settings
-
-~~~bash
-sudo grep -RnsE 'automount|autorun-never|lock-enabled|idle-delay|autologin|allow-guest|disable-user-list' /etc/dconf /etc/gdm3 /etc/lightdm /etc/sddm.conf* 2>/dev/null
-sudo dconf dump /org/gnome/desktop/ 2>/dev/null
-~~~
-
-Check effective display-manager configuration and dconf database order. On GNOME, inspect /etc/dconf/db/local.d/ and /etc/dconf/db/local.d/locks/; system policy may override per-user GUI settings. On LightDM, legacy SeatDefaults sections and later drop-ins may override Seat:* settings. Remove only the unauthorized override, then run sudo dconf update for changed system keyfiles and re-login to test. Do not edit generated grub.cfg or compiled dconf databases directly.
-
-**Done:** effective login/lock/automount values—not just the GUI's displayed value—match policy.
-
-<a id="d57"></a>
-
-## D57 — Firefox profile-level security overrides and managed policies
-
-~~~bash
-sudo find /home -type f \\( -name prefs.js -o -name user.js -o -name policies.json -o -name extensions.json \\) -print 2>/dev/null
-sudo grep -RnsE 'safebrowsing\\.(malware|phishing)\\.enabled|xpinstall\\.whitelist\\.required|security\\.tls|network\\.proxy|browser\\.startup\\.homepage' /home/*/.mozilla /etc/firefox-esr /usr/lib/firefox-esr/distribution 2>/dev/null
-~~~
-
-Inspect each actual Firefox ESR profile and enterprise policy source. user.js can reapply settings at every start even after a GUI change; prefs.js is profile-specific. Remove only unauthorized security downgrades, proxy/extension policies or homepage redirects. Preserve required proxy and approved extensions. Reopen Firefox and verify the effective policy page/settings.
-
-**Done:** safe-browsing protections and approved browser policy persist across a restart; required internal sites still load.
-
-<a id="d58"></a>
-
-## D58 — systemd-resolved, split DNS and resolver symlink ownership
-
-~~~bash
-readlink -f /etc/resolv.conf
-resolvectl status 2>/dev/null
-systemctl status systemd-resolved --no-pager
-sudo grep -RnsE 'DNS=|Domains=|DNSSEC=|DNSOverTLS=|FallbackDNS=' /etc/systemd/resolved.conf /etc/systemd/resolved.conf.d /etc/systemd/network /etc/NetworkManager 2>/dev/null
-~~~
-
-Check the active resolver manager, per-link DNS domains and split-DNS routing. A correct /etc/resolv.conf can still be overridden by a per-interface manager or VPN. Remove unauthorized DNS servers/domains only; preserve the required internal resolver and search domains. Do not replace a managed symlink with a static file. Verify required internal and external names separately with resolvectl query or getent hosts.
-
-**Done:** the expected DNS server answers the required names on the correct link; no unauthorized resolver or split-DNS override remains.
-
-<a id="d59"></a>
-
-## D59 — Temporary directories, sticky bits and executable payloads
-
-~~~bash
-stat -c '%a %U:%G %n' /tmp /var/tmp /dev/shm
-sudo find /tmp /var/tmp /dev/shm -xdev -type f \\( -perm /111 -o -name '*.service' -o -name '*.sh' -o -name '*.so' \\) -printf '%m %u:%g %p\\n' 2>/dev/null
-sudo find /tmp /var/tmp /dev/shm -xdev -type d -perm -0002 -printf '%m %u:%g %p\\n' 2>/dev/null
-~~~
-
-The shared temporary directories normally need the sticky bit (often mode 1777). Investigate unexpected executable scripts/libraries, hashes, timestamps, process references and launch triggers before removal. Do not delete everything in /tmp or /dev/shm; active services use them. Check noexec only when the mount and workload support it.
-
-**Done:** temp directories have correct shared-directory semantics; confirmed payloads and persistence triggers are handled; required applications remain functional.
-
-
-## Finish — unresolved items only
-
-<a id="d60"></a>
-### D60 — sudo logging and timestamp policy
-
-🟦 **CHECK**
-
-~~~bash
-sudo grep -RnsE 'log_input|log_output|timestamp_timeout|!logfile|!syslog' /etc/sudoers /etc/sudoers.d 2>/dev/null
-sudo visudo -c
-~~~
-
-🟨 **FIX**
-
-Inspect sudo Defaults and journal/auth logs. Remove only unauthorized logging/timestamp/environment overrides. Verify a test sudo event is logged.
-
-🟩 **VERIFY**
-
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
-
-
-<a id="d61"></a>
-### D61 — su access and PAM group restriction
-
-🟦 **CHECK**
-
-~~~bash
-sudo grep -Rns 'pam_wheel' /etc/pam.d/su /etc/pam.d 2>/dev/null
-getent group sudo
-~~~
-
-🟨 **FIX**
-
-Inspect /etc/pam.d/su and pam_wheel.so. Restrict su only if the image policy requires it; test an approved admin and an ordinary user separately.
-
-🟩 **VERIFY**
-
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
-
+🟩 **VERIFY — Done:** module policy is understood, required drivers load, and no untrusted module command executes.
 
 <a id="d62"></a>
 ### D62 — cron allow/deny controls
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 🟦 **CHECK**
 
@@ -1682,9 +2255,13 @@ Inspect /etc/cron.allow, /etc/cron.deny, every user crontab and cron file permis
 
 Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
 
-
 <a id="d63"></a>
 ### D63 — at job access controls
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 🟦 **CHECK**
 
@@ -1701,140 +2278,13 @@ Inspect /etc/at.allow, /etc/at.deny and atq. Remove unauthorized queued jobs and
 
 Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
 
-
-<a id="d64"></a>
-### D64 — root console and securetty policy
-
-🟦 **CHECK**
-
-~~~bash
-sudo cat /etc/securetty 2>/dev/null
-sudo grep -Rns 'pam_securetty' /etc/pam.d 2>/dev/null
-~~~
-
-🟨 **FIX**
-
-Inspect /etc/securetty and pam_securetty references. Preserve VM console recovery; this does not control SSH authentication.
-
-🟩 **VERIFY**
-
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
-
-
-<a id="d65"></a>
-### D65 — default umask and inherited ACLs
-
-🟦 **CHECK**
-
-~~~bash
-grep -RnsE 'umask|UMASK' /etc/login.defs /etc/profile /etc/profile.d /etc/bash.bashrc 2>/dev/null
-~~~
-
-🟨 **FIX**
-
-Inspect /etc/login.defs, /etc/profile, /etc/profile.d and shell rc files. Set only required default umask; test new file and directory permissions in a fresh session.
-
-🟩 **VERIFY**
-
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
-
-
-<a id="d66"></a>
-### D66 — home dotfiles, symlinks and permissions
-
-🟦 **CHECK**
-
-~~~bash
-sudo find /home -maxdepth 3 -type f \( -name '.profile' -o -name '.bashrc' -o -path '*/.config/autostart/*' -o -path '*/.ssh/*' \) -ls 2>/dev/null
-~~~
-
-🟨 **FIX**
-
-Inspect hidden home files, symlink targets, .ssh, .config/autostart, .profile and .bashrc. Remove only confirmed unauthorized startup commands or writable paths.
-
-🟩 **VERIFY**
-
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
-
-
-<a id="d67"></a>
-### D67 — X11/Xorg local display exposure
-
-🟦 **CHECK**
-
-~~~bash
-sudo grep -RnsE 'Listen|TCPListen|X11Forwarding' /etc/X11 /etc/ssh 2>/dev/null
-sudo ss -lntup
-~~~
-
-🟨 **FIX**
-
-Inspect Xorg listening options, Xauthority ownership and remote desktop services. Disable network display only if not required; test a new local desktop session.
-
-🟩 **VERIFY**
-
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
-
-
-<a id="d68"></a>
-### D68 — D-Bus service policy and activation files
-
-🟦 **CHECK**
-
-~~~bash
-sudo find /etc/dbus-1 /usr/share/dbus-1 -type f -ls 2>/dev/null
-systemctl list-unit-files | grep -i dbus
-~~~
-
-🟨 **FIX**
-
-Inspect D-Bus service files, policy XML and systemd activation units. Verify package ownership and writable parents; remove only confirmed unauthorized activation or permissive policy.
-
-🟩 **VERIFY**
-
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
-
-
-<a id="d69"></a>
-### D69 — NTP/time synchronization configuration
-
-🟦 **CHECK**
-
-~~~bash
-timedatectl
-systemctl status systemd-timesyncd chrony ntp --no-pager 2>/dev/null
-~~~
-
-🟨 **FIX**
-
-Inspect timedatectl, timesyncd, chrony/ntp units and configured servers. Remove unauthorized time sources only; preserve time sync needed for certificates and logs.
-
-🟩 **VERIFY**
-
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
-
-
-<a id="d70"></a>
-### D70 — USB/udisks authorization and automount rules
-
-🟦 **CHECK**
-
-~~~bash
-systemctl status udisks2 --no-pager
-sudo find /etc/udev/rules.d /etc/polkit-1/rules.d -type f -ls 2>/dev/null
-~~~
-
-🟨 **FIX**
-
-Inspect udisks2, polkit and udev rules. Disable autorun/automount only when required; do not block keyboard, storage or forensic media.
-
-🟩 **VERIFY**
-
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
-
-
 <a id="d71"></a>
 ### D71 — APT/dpkg maintainer scripts and package hooks
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 🟦 **CHECK**
 
@@ -1851,28 +2301,13 @@ Inspect APT hooks and locally added dpkg triggers. Correlate with package owners
 
 Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
 
-
-<a id="d72"></a>
-### D72 — alternatives and command resolution integrity
-
-🟦 **CHECK**
-
-~~~bash
-update-alternatives --get-selections | head -80
-builtin type -a sudo apt passwd ls
-~~~
-
-🟨 **FIX**
-
-Inspect update-alternatives selections, critical command paths and symlink targets. Investigate unexpected alternatives or user-writable target directories.
-
-🟩 **VERIFY**
-
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
-
-
 <a id="d73"></a>
 ### D73 — kernel Secure Boot and module-signing state
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 🟦 **CHECK**
 
@@ -1890,9 +2325,13 @@ Inspect Secure Boot state, kernel logs and module signature enforcement. Record 
 
 Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
 
-
 <a id="d74"></a>
 ### D74 — auditd rules and watch coverage
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 🟦 **CHECK**
 
@@ -1910,9 +2349,13 @@ Inspect auditctl status/rules and /etc/audit/rules.d. Restore only required rule
 
 Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
 
-
 <a id="d75"></a>
 ### D75 — remote log forwarding and journal retention
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 🟦 **CHECK**
 
@@ -1928,70 +2371,13 @@ Inspect journald storage/forwarding and rsyslog destinations. Remove unauthorize
 
 Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
 
-
-<a id="d76"></a>
-### D76 — NetworkManager autoconnect and stored secrets
-
-🟦 **CHECK**
-
-~~~bash
-nmcli -f NAME,UUID,TYPE,AUTOCONNECT,DEVICE connection show 2>/dev/null
-nmcli connection show --active 2>/dev/null
-~~~
-
-🟨 **FIX**
-
-Inspect NetworkManager profiles, autoconnect, DNS routes and secret flags without printing passwords. Remove unauthorized profiles; preserve active competition connectivity.
-
-🟩 **VERIFY**
-
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
-
-
-<a id="d77"></a>
-### D77 — IPv6 firewall parity and exposed listeners
-
-🟦 **CHECK**
-
-~~~bash
-sudo ufw status verbose
-sudo nft list ruleset
-ip -6 addr
-ip -6 route
-sudo ss -lntup
-~~~
-
-🟨 **FIX**
-
-Inspect UFW/nftables IPv6 rules, addresses, routes and IPv6 listeners. Confirm IPv6 is filtered consistently; do not disable IPv6 as a shortcut.
-
-🟩 **VERIFY**
-
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
-
-
-<a id="d78"></a>
-### D78 — package ownership of startup/executable files
-
-🟦 **CHECK**
-
-~~~bash
-dpkg -S /path/to/suspicious-file 2>/dev/null
-stat /path/to/suspicious-file
-sha256sum /path/to/suspicious-file
-~~~
-
-🟨 **FIX**
-
-For suspicious files, check dpkg -S, stat, sha256sum and parent permissions. Reinstall a confirmed modified packaged file only after repository trust is fixed.
-
-🟩 **VERIFY**
-
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
-
-
 <a id="d79"></a>
 ### D79 — final fresh-session and reboot persistence test
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
 
 🟦 **CHECK**
 
@@ -2010,12 +2396,38 @@ Open a fresh admin session; test sudo, DNS, required client transactions, system
 
 Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
 
+## 10 · Core-pass and final verification
+
+<a id="d39"></a>
+
+## D39 — Close the core pass and isolate remaining findings
+
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
+Refresh the scoring report and list only findings unresolved after D01–D38. Record the last change associated with each regression. Do not repeat completed checks or make speculative changes to a setting that already passes.
+
+🟩 **VERIFY — Done:** core tasks D01–D38 are verified or have a specific unresolved note; the current score and timestamp are recorded. Continue to D40 only after required services still work.
+
+# Debian 12 — 21 niche checks (D40–D59)
+
+Use this after D39 in the main Debian guide. These are targeted, low-frequency checks—not a mandate to disable every feature. Compare with the image README, installed roles, package ownership and actual clients. Preserve forensic evidence. After each applicable task: fix only a confirmed issue, verify the behavior, refresh the score, and move on.
+
+Research basis: public CyberPatriot practice-image fixtures explicitly plant examples such as a fake sudo alias, unauthorized UID-0 account, SUID find, PAM bypass, cron payload, ld.so.preload, SSH overrides, dconf/LightDM overrides, Firefox safe-browsing downgrades, weak sysctl values and package holds. Historical high-scoring competitor guidance emphasizes treating the image as incident response, not blind hardening. The tasks below expand beyond those known fixtures into Debian service and boot persistence surfaces.
+
 <a id="d80"></a>
 ### D80 — Final unresolved-only pass
 
+🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
+
+🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+
+
 Refresh the report and confirm timestamp, score and penalties. Work only unresolved items. Test fresh authorized login, sudo, required client transactions, DNS/network, systemctl --failed and listeners. Reboot only if necessary, permitted and enough time remains; retest affected services and scoring after reboot. Keep credentials and evidence private.
 
-**Done:** no unexplained penalty or required-service failure remains. A score below 100 is a reason to investigate, not to apply random changes.
+🟩 **VERIFY — Done:** no unexplained penalty or required-service failure remains. A score below 100 is a reason to investigate, not to apply random changes.
 <a id="sources"></a>
 
 ## Sources — open only when you need a setting reference
@@ -2085,3 +2497,4 @@ The D11 sequence is an adaptation for the stated local Debian stack, not a vendo
 </details>
 
 [Repository index](../../README.md) · [Linux forensics](../forensics.md) · [Printable tracker](Checklists/debian-checklist.pdf)
+

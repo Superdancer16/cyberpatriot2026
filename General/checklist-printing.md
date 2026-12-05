@@ -11,7 +11,7 @@ The PDFs are black-and-white-friendly, **US Letter (8.5 x 11 in), portrait**. Pr
 | Debian 12 — State Round | [Legacy 39-task PDF — superseded](../Linux/Debian/Checklists/debian-checklist.pdf) | [Track Debian completion](../Linux/Debian/Checklists/debian-checklist.md) | 80 | — |
 | Cisco Packet Tracer / dCloud VM | [Print Cisco checklist](../Cisco/Checklists/cisco-packet-tracer-checklist.pdf) | [Track Packet Tracer completion](../Cisco/Checklists/cisco-packet-tracer-checklist.md) | 96 | 4 |
 
-**Total: 677 independently numbered checkboxes.** Debian's 80-task Markdown tracker is current; the linked PDF is the superseded 39-task edition and must not be used for this version. The 80 tasks are ordered repair groups with a score-change field; use the guide's completion check for each group. They are not a count of hidden vulnerabilities or guaranteed points.
+**Total: 677 independently numbered checkboxes.** Debian's 80-check categorized tracker is current; the linked PDF is the superseded 39-task edition and must not be used for this version. The 80 checks are grouped by workflow category with a score-change field; use the guide's completion check for each group. They are not a count of hidden vulnerabilities or guaranteed points.
 
 | Linux Mint | Not yet generated | [Track Mint completion](../Linux/Mint/Checklists/linux-mint-checklist.md) | 80 | — |
 
