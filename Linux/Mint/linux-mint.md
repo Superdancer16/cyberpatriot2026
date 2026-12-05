@@ -130,7 +130,7 @@ Install libpam-pwquality only if needed. Inspect /etc/security/pwquality.conf, i
 ### D12 — Password history and PAM order
 ~~~bash
 sudo grep -nEv '^[[:space:]]*(#|$)' /etc/pam.d/common-password
-sudo grep -Rns 'pam_pwhistory|pam_unix|pam_pwquality' /etc/pam.d
+sudo grep -RnsE 'pam_pwhistory|pam_unix|pam_pwquality' /etc/pam.d
 ~~~
 Use installed pam_pwhistory and the supported pam-auth-update profile where available. Do not use obsolete pam_unix remember recipes or duplicate modules. Keep quality → history → password storage order and use_authtok semantics.
 **Done:** password history works on an ordinary test account; no PAM parse/login failure.
@@ -139,7 +139,7 @@ Use installed pam_pwhistory and the supported pam-auth-update profile where avai
 ### D13 — Failed-login lockout and empty-password bypass
 ~~~bash
 sudo grep -nEv '^[[:space:]]*(#|$)' /etc/pam.d/common-auth
-sudo grep -Rns 'pam_faillock|pam_tally|nullok|pam_permit' /etc/pam.d
+sudo grep -RnsE 'pam_faillock|pam_tally|nullok|pam_permit' /etc/pam.d
 ~~~
 Inspect the actual PAM stack. Remove nullok when empty passwords are prohibited; pam_permit can be legitimate at the end but an early sufficient/permit bypass is dangerous. Configure supported pam_faillock only with a recovery console and test; faillock.conf alone may not enable it. Do not lock the active administrator.
 **Done:** one controlled failed login is recorded and valid login still works.
@@ -354,7 +354,7 @@ Mint may use journald plus rsyslog; do not assume auth.log exists. Inspect log f
 sudo aa-status 2>/dev/null
 cat /sys/module/apparmor/parameters/enabled 2>/dev/null
 cat /proc/cmdline
-sudo grep -Rns 'apparmor=0|security=none' /etc/default/grub /etc/default/grub.d 2>/dev/null
+sudo grep -RnsE 'apparmor=0|security=none' /etc/default/grub /etc/default/grub.d 2>/dev/null
 ~~~
 Re-enable/enforce only required profiles; inspect unconfined required services and test them. Remove confirmed boot-time disabling args at source and run sudo update-grub; reboot only at finish.
 **Done:** AppArmor and boot policy match role; required applications work.
