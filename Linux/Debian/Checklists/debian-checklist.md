@@ -54,7 +54,6 @@ Keep completed copies private. Do not publish credentials, image-specific eviden
 - [ ] **D36** — [Restore required AppArmor profiles and verify affected process confinement.](../debian.md#d36) **Δ:** ____
 - [ ] **D37** — [Apply/verify intended kernel and actual interface protections.](../debian.md#d37) **Δ:** ____
 - [ ] **D38** — [If required, enforce the core-dump policy in the mechanism actually used.](../debian.md#d38) **Δ:** ____
-- [ ] **D60** — [Resolve remaining findings only; verify final functionality and score.](../debian.md#d60) **Δ:** ____
 
 ## 04. Niche Debian 12 checks
 
@@ -78,6 +77,8 @@ Keep completed copies private. Do not publish credentials, image-specific eviden
 - [ ] **D57** — [Firefox profile-level security overrides](../debian.md#d57) **Δ:** ____
 - [ ] **D58** — [systemd-resolved, split DNS and resolver symlink ownership](../debian.md#d58) **Δ:** ____
 - [ ] **D59** — [Temporary directories, sticky bits and executable payloads](../debian.md#d59) **Δ:** ____
+
+- [ ] **D60** — [Resolve remaining findings only; verify final functionality and score.](../debian.md#d60) **Δ:** ____
 
 ## Unresolved findings only
 

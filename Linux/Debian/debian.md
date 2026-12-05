@@ -1615,7 +1615,7 @@ The shared temporary directories normally need the sticky bit (often mode 1777).
 
 ## Finish — unresolved items only
 
-<a id="d39"></a>
+<a id="d60"></a>
 
 ### D60 — Resolve the remaining issues and record the final score
 
