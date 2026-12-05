@@ -1,6 +1,6 @@
 # Debian 12 State Round — progress tracker
 
-**Use with the [ordered Debian guide](../debian.md) and [printable PDF](debian-checklist.pdf).** Same 39 task IDs, same order.
+**Use with the [ordered Debian guide](../debian.md) and [printable PDF](debian-checklist.pdf).** Same 60 task IDs, same order.
 
 After each task: verify its stated result, refresh the scoring report, record the change, then continue. Mark N/A for an unneeded service/policy. Use ? for an unresolved finding. A completed inspection without a required fix is not a scored vulnerability.
 
@@ -54,7 +54,30 @@ Keep completed copies private. Do not publish credentials, image-specific eviden
 - [ ] **D36** — [Restore required AppArmor profiles and verify affected process confinement.](../debian.md#d36) **Δ:** ____
 - [ ] **D37** — [Apply/verify intended kernel and actual interface protections.](../debian.md#d37) **Δ:** ____
 - [ ] **D38** — [If required, enforce the core-dump policy in the mechanism actually used.](../debian.md#d38) **Δ:** ____
-- [ ] **D39** — [Resolve remaining findings only; verify final functionality and score.](../debian.md#d39) **Δ:** ____
+- [ ] **D60** — [Resolve remaining findings only; verify final functionality and score.](../debian.md#d60) **Δ:** ____
+
+## 04. Niche Debian 12 checks
+
+- [ ] **D40** — [SSH trust files, forced commands and user startup hooks](../debian.md#d40) **Δ:** ____
+- [ ] **D41** — [Legacy remote-login and inetd/systemd socket activation](../debian.md#d41) **Δ:** ____
+- [ ] **D42** — [NFS exports, root mapping and RPC exposure](../debian.md#d42) **Δ:** ____
+- [ ] **D43** — [CUPS and printer discovery exposure](../debian.md#d43) **Δ:** ____
+- [ ] **D44** — [Avahi/mDNS, Bluetooth and discovery daemons](../debian.md#d44) **Δ:** ____
+- [ ] **D45** — [Container sockets and privileged container groups](../debian.md#d45) **Δ:** ____
+- [ ] **D46** — [Sudo environment, plugins and command aliases](../debian.md#d46) **Δ:** ____
+- [ ] **D47** — [System-wide command PATH and environment injection](../debian.md#d47) **Δ:** ____
+- [ ] **D48** — [Dynamic-loader configuration and library search paths](../debian.md#d48) **Δ:** ____
+- [ ] **D49** — [Logrotate scripts and permissions](../debian.md#d49) **Δ:** ____
+- [ ] **D50** — [systemd generators, tmpfiles and sysusers overrides](../debian.md#d50) **Δ:** ____
+- [ ] **D51** — [Initramfs hooks and legacy boot scripts](../debian.md#d51) **Δ:** ____
+- [ ] **D52** — [GRUB boot arguments and recovery-console exposure](../debian.md#d52) **Δ:** ____
+- [ ] **D53** — [Kernel module loading and modprobe overrides](../debian.md#d53) **Δ:** ____
+- [ ] **D54** — [Filesystem mount options and fstab overrides](../debian.md#d54) **Δ:** ____
+- [ ] **D55** — [Removable-media automount and autorun policy](../debian.md#d55) **Δ:** ____
+- [ ] **D56** — [Login-screen and dconf overrides](../debian.md#d56) **Δ:** ____
+- [ ] **D57** — [Firefox profile-level security overrides](../debian.md#d57) **Δ:** ____
+- [ ] **D58** — [systemd-resolved, split DNS and resolver symlink ownership](../debian.md#d58) **Δ:** ____
+- [ ] **D59** — [Temporary directories, sticky bits and executable payloads](../debian.md#d59) **Δ:** ____
 
 ## Unresolved findings only
 

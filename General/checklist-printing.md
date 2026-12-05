@@ -8,10 +8,10 @@ The PDFs are black-and-white-friendly, **US Letter (8.5 x 11 in), portrait**. Pr
 |---|---|---|---:|---:|
 | Windows 10 / 11 | [Print Windows checklist](../Windows/Checklists/windows-10-11-checklist.pdf) | [Track Windows completion](../Windows/Checklists/windows-10-11-checklist.md) | 175 | 8 |
 | Windows Server | [Print Windows Server checklist](../Server/Checklists/windows-server-checklist.pdf) | [Track Server completion](../Server/Checklists/windows-server-checklist.md) | 246 | 10 |
-| Debian 12 — State Round | [Print Debian checklist](../Linux/Debian/Checklists/debian-checklist.pdf) | [Track Debian completion](../Linux/Debian/Checklists/debian-checklist.md) | 39 | 3 |
+| Debian 12 — State Round | [Print Debian checklist](../Linux/Debian/Checklists/debian-checklist.pdf) | [Track Debian completion](../Linux/Debian/Checklists/debian-checklist.md) | 60 | 5 |
 | Cisco Packet Tracer / dCloud VM | [Print Cisco checklist](../Cisco/Checklists/cisco-packet-tracer-checklist.pdf) | [Track Packet Tracer completion](../Cisco/Checklists/cisco-packet-tracer-checklist.md) | 96 | 4 |
 
-**Total: 556 independently numbered checkboxes.** Debian's 39 tasks are ordered repair groups with a score-change field; use the guide's completion check for each group. They are not a count of hidden vulnerabilities or guaranteed points.
+**Total: 577 independently numbered checkboxes.** Debian's 60 tasks are ordered repair groups with a score-change field; use the guide's completion check for each group. They are not a count of hidden vulnerabilities or guaranteed points.
 
 ## Print and check tasks on paper
 
