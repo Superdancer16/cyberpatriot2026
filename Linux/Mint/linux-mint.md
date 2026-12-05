@@ -178,102 +178,105 @@ Mint commonly locks direct root password login, but verify the image. If README 
 <a id="d10"></a>
 ### D10 — Password aging defaults and existing users
 
-🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
-
-🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
-
-Set README values in /etc/login.defs (PASS_MAX_DAYS, PASS_MIN_DAYS, PASS_WARN_AGE) and apply to each appropriate human account with sudo chage -M MAX -m MIN -W WARN USER. Defaults affect new accounts only; do not age service accounts indiscriminately.
-🟩 **VERIFY — Done:** grep of PASS_ settings and sudo chage -l USER agree with policy.
-
-<a id="d11"></a>
-### D11 — Password quality
-
-🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
-
-🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
-
-Install libpam-pwquality only if needed. Inspect /etc/security/pwquality.conf, its drop-ins and active /etc/pam.d/common-password. Typical fields: minlen, ucredit, lcredit, dcredit, ocredit, difok, maxrepeat, usercheck, dictcheck. Set only README-required values; -1 means at least one of that class.
-🟩 **VERIFY — Done:** a controlled weak-password test is rejected and an approved strong password change succeeds.
-
-<a id="d12"></a>
-### D12 — Password history and PAM order
-
-🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
-
-🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
+🟦 **CHECK — Find it**
 
 ~~~bash
-sudo grep -nEv '^[[:space:]]*(#|$)' /etc/pam.d/common-password
-sudo grep -RnsE 'pam_pwhistory|pam_unix|pam_pwquality' /etc/pam.d
+grep -E '^PASS_(MAX|MIN|WARN)_DAYS' /etc/login.defs
+sudo chage -l USER
 ~~~
-Use installed pam_pwhistory and the supported pam-auth-update profile where available. Do not use obsolete pam_unix remember recipes or duplicate modules. Keep quality → history → password storage order and use_authtok semantics.
-🟩 **VERIFY — Done:** password history works on an ordinary test account; no PAM parse/login failure.
 
-<a id="d13"></a>
-### D13 — Failed-login lockout and empty-password bypass
+🟨 **FIX — Exact steps**
 
-🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
-
-🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
-
-~~~bash
-sudo grep -nEv '^[[:space:]]*(#|$)' /etc/pam.d/common-auth
-sudo grep -RnsE 'pam_faillock|pam_tally|nullok|pam_permit' /etc/pam.d
-~~~
-Inspect the actual PAM stack. Remove nullok when empty passwords are prohibited; pam_permit can be legitimate at the end but an early sufficient/permit bypass is dangerous. Configure supported pam_faillock only with a recovery console and test; faillock.conf alone may not enable it. Do not lock the active administrator.
-🟩 **VERIFY — Done:** one controlled failed login is recorded and valid login still works.
-
-## 🔐 Exact password-policy procedure — Linux Mint
-
-Use the values in the competition README. If none are stated, do not assume a universal scoring threshold.
-
-### 1. Change an account password
-**GUI:** Menu → Administration → Users and Groups → Unlock → select the exact user → Password → enter the new password twice → confirm.  
-**Terminal:** `sudo passwd USER`. Passwords entered at the prompt are hidden; never place them in commands or notes.
-
-**Verify:** `sudo passwd -S USER` shows the intended account state. Test a fresh login if safe.
-
-### 2. Set password aging
-1. Open Terminal with **Ctrl+Alt+T**.
-2. Run `sudo nano /etc/login.defs`.
-3. Press **Ctrl+W** and search `PASS_MAX_DAYS`; set the README value.
-4. Repeat for `PASS_MIN_DAYS` and `PASS_WARN_AGE`.
-5. Save **Ctrl+O → Enter**, exit **Ctrl+X**.
-6. Apply to each existing human account:
+1. Open Terminal with Ctrl+Alt+T.
+2. Run sudo nano /etc/login.defs.
+3. Press Ctrl+W and search PASS_MAX_DAYS; set the README value.
+4. Repeat for PASS_MIN_DAYS and PASS_WARN_AGE.
+5. Save Ctrl+O → Enter; exit Ctrl+X.
+6. For each existing human account run:
 
 ~~~bash
 sudo chage -M MAX_DAYS -m MIN_DAYS -W WARN_DAYS USER
 sudo chage -l USER
 ~~~
 
-The file sets defaults for new accounts; chage updates existing accounts. Do not age service accounts indiscriminately.
+login.defs sets defaults for new users; chage updates existing users. Do not age service accounts.
 
-### 3. Configure password quality
-1. Open **Menu → Administration → Software Manager**.
-2. Search for **libpam-pwquality** and install it, or use `sudo apt install libpam-pwquality`.
-3. Run `sudo nano /etc/security/pwquality.conf`.
-4. Set the README-required values for minlen, ucredit, lcredit, dcredit, ocredit, difok, maxrepeat, usercheck and dictcheck. A credit of -1 requires at least one character of that class.
-5. Check whether PAM already loads it:
+🟩 **VERIFY — Done**
+
+The grep output and chage -l for each applicable account show the required values. A required user can still sign in.
+
+<a id="d11"></a>
+### D11 — Password quality
+
+🟦 **CHECK — Find it**
 
 ~~~bash
-grep -n 'pam_pwquality' /etc/pam.d/common-password
+dpkg-query -W libpam-pwquality 2>/dev/null
+sudo grep -n 'pam_pwquality' /etc/pam.d/common-password
+sudo cat /etc/security/pwquality.conf
+sudo ls -la /etc/security/pwquality.conf.d 2>/dev/null
 ~~~
 
-If absent, run `sudo pam-auth-update`, select the password-quality profile if offered, preserve other enabled profiles, Tab to <OK>, Enter. Recheck the file. Do not add a duplicate module line.
+🟨 **FIX — Exact steps**
 
-**Verify:** use a disposable ordinary account to test that a weak password is rejected and a strong one succeeds.
+1. If missing, open Menu → Administration → Software Manager, search libpam-pwquality and install. Terminal alternative: sudo apt install libpam-pwquality.
+2. Run sudo nano /etc/security/pwquality.conf.
+3. Set only README-required minlen, ucredit, lcredit, dcredit, ocredit, difok, maxrepeat, usercheck and dictcheck. A value of -1 requires at least one character of that class.
+4. Save Ctrl+O → Enter; exit Ctrl+X.
+5. Check whether PAM already loads the module. If absent, run sudo pam-auth-update, select password-quality profile if offered, preserve other enabled profiles, Tab to OK and Enter.
+6. Do not add a duplicate pam_pwquality line.
 
-### 4. Configure password history
-Inspect `/etc/pam.d/common-password`. Use the installed pam_pwhistory module once, after pwquality and before pam_unix, passing the same token with use_authtok. Do not copy obsolete pam_unix remember recipes or duplicate modules. Use pam-auth-update when the installed profile manages the stack.
+🟩 **VERIFY — Done**
 
-**Verify:** on a disposable ordinary account, attempt to reuse a prior password and confirm rejection; then confirm a new password succeeds.
+Use a disposable ordinary account to test a deliberately weak password; it must be rejected. Set a strong test password and confirm it succeeds. Do not test on the only administrator account.
 
-### 5. Configure failed-login lockout
-Keep a root-capable console open. Inspect `/etc/pam.d/common-auth` and `/etc/security/faillock.conf`; the policy file alone may not activate the module. Use the module/control-flow supported by the installed Mint/Ubuntu base. Do not paste a Debian-specific PAM stack blindly.
+<a id="d12"></a>
+### D12 — Password history and PAM order
 
-**Verify:** make one controlled failed attempt on a disposable ordinary account, inspect the tally, authenticate correctly and confirm recovery. Never deliberately lock the active administrator.
+🟦 **CHECK — Find it**
 
-> 🟥 **STOP:** PAM edits can prevent all logins. Keep the recovery console and an existing administrator session open until a second successful login is tested. If authentication fails, restore only the changed PAM file from the backup.
+~~~bash
+sudo grep -nEv '^[[:space:]]*(#|$)' /etc/pam.d/common-password
+sudo grep -RnsE 'pam_pwhistory|pam_unix|pam_pwquality' /etc/pam.d
+dpkg-query -W libpam-modules
+~~~
+
+🟨 **FIX — Exact steps**
+
+1. Keep a root-capable VM console and working administrator session open.
+2. Back up the file: sudo cp -a /etc/pam.d/common-password /etc/pam.d/common-password.cp-before.
+3. Open sudo nano /etc/pam.d/common-password.
+4. Keep one pam_pwquality.so line first, one pam_pwhistory.so line after it, and pam_unix.so after history.
+5. Use use_authtok on history so it receives the password already checked by quality. Set the README-required remember count.
+6. Do not copy obsolete pam_unix remember recipes or duplicate a module already enabled by pam-auth-update.
+
+🟩 **VERIFY — Done**
+
+On a disposable ordinary account, attempt to reuse an earlier password and confirm rejection; then set a new password and verify login. If authentication fails, restore the exact backup from the still-open root console.
+
+<a id="d13"></a>
+### D13 — Failed-login lockout and empty-password bypass
+
+🟦 **CHECK — Find it**
+
+~~~bash
+sudo grep -nEv '^[[:space:]]*(#|$)' /etc/pam.d/common-auth
+sudo grep -RnsE 'pam_faillock|nullok|pam_permit|pam_exec' /etc/pam.d
+sudo cat /etc/security/faillock.conf 2>/dev/null
+~~~
+
+🟨 **FIX — Exact steps**
+
+1. Keep the VM console and a working administrator session open. Back up /etc/pam.d/common-auth.
+2. Remove nullok from active password-authentication lines if empty passwords are prohibited.
+3. Inspect the actual Mint/Ubuntu PAM stack before enabling lockout. Set README-required deny, fail interval and unlock time in /etc/security/faillock.conf; this file alone does not activate the module.
+4. Use the installed release's supported pam_faillock profile/control flow. Do not paste a Debian-specific PAM block or add duplicate module lines.
+5. Remove only a confirmed early authentication bypass. A trailing pam_permit can be normal; do not delete it blindly.
+6. Never configure root lockout unless README explicitly requires it and recovery is proven.
+
+🟩 **VERIFY — Done**
+
+Use one controlled failed attempt on a disposable ordinary account. Confirm it is counted, then authenticate correctly and verify sudo still works in a fresh session. Restore the backup immediately if login behavior changes unexpectedly.
 
 <a id="d61"></a>
 ### D61 — su access and PAM group restriction
@@ -545,27 +548,26 @@ user.js reapplies preferences at every start. Remove only unauthorized safe-brow
 🟩 **VERIFY — Done:** effective safe-browsing and proxy policy persists after browser restart.
 
 <a id="d60"></a>
-### D60 — Timeshift snapshot schedule and target
+### D60 — Sudo logging and timestamp policy
 
-🟦 **CHECK — Find it:** Run the inspection commands and open the exact configuration paths in this task. Compare the effective setting with the README and required service role.
-
-🟨 **FIX — Do this:** Apply only the repair that matches a confirmed finding. Back up the exact file first; do not apply example settings blindly.
-
-
-🟦 **CHECK**
+🟦 **CHECK — Find it**
 
 ~~~bash
-command -v timeshift && sudo timeshift --list
-systemctl list-timers --all | grep -i timeshift
+sudo grep -RnsE 'log_input|log_output|timestamp_timeout|!logfile|!syslog' /etc/sudoers /etc/sudoers.d 2>/dev/null
+sudo visudo -c
+sudo journalctl _COMM=sudo -n 20 --no-pager
 ~~~
 
-🟨 **FIX**
+🟨 **FIX — Exact steps**
 
-Inspect sudo Defaults and journal/auth logs. Remove only unauthorized logging/timestamp/environment overrides. Verify a test sudo event is logged.
+1. Open the file containing the relevant Defaults line using sudo visudo or sudo visudo -f /etc/sudoers.d/FILE.
+2. Remove only unauthorized logging-disabling options or insecure timestamp overrides.
+3. If README requires sudo command logging, use the required logfile/syslog setting and protect its directory and file as root-owned.
+4. Preserve normal admin rules and sudoers syntax. Never edit sudoers with a plain text editor.
 
-🟩 **VERIFY**
+🟩 **VERIFY — Done**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Run one harmless sudo command, confirm the event appears in the configured log/journal, run sudo visudo -c and test a fresh admin elevation.
 
 <a id="d66"></a>
 ### D66 — home dotfiles, symlinks and permissions

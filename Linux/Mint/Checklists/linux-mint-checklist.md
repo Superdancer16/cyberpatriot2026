@@ -18,6 +18,7 @@ Use with the [field guide](../linux-mint.md). Complete each CHECK → FIX → VE
 - [ ] **D07** — [Audit powerful groups and polkit](../linux-mint.md#d07) **Δ:** ____
 - [ ] **D08** — [Empty, locked and expired password states](../linux-mint.md#d08) **Δ:** ____
 - [ ] **D09** — [Root account policy](../linux-mint.md#d09) **Δ:** ____
+- [ ] **D60** — [Sudo logging and timestamp policy](../linux-mint.md#d60) **Δ:** ____
 
 ## 03 · Password policy and authentication
 
@@ -47,7 +48,7 @@ Use with the [field guide](../linux-mint.md). Complete each CHECK → FIX → VE
 - [ ] **D55** — [Cinnamon dconf system overrides](../linux-mint.md#d55) **Δ:** ____
 - [ ] **D56** — [LightDM legacy sections and layered config](../linux-mint.md#d56) **Δ:** ____
 - [ ] **D57** — [Firefox profile user.js/prefs.js and enterprise policy](../linux-mint.md#d57) **Δ:** ____
-- [ ] **D60** — [Timeshift snapshot schedule and target](../linux-mint.md#d60) **Δ:** ____
+- [ ] **D59** — [Task 59](../linux-mint.md#d59) **Δ:** ____
 - [ ] **D66** — [home dotfiles, symlinks and permissions](../linux-mint.md#d66) **Δ:** ____
 - [ ] **D67** — [X11/Xorg local display exposure](../linux-mint.md#d67) **Δ:** ____
 - [ ] **D70** — [USB/udisks authorization and automount rules](../linux-mint.md#d70) **Δ:** ____
