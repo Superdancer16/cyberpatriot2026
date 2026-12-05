@@ -11,7 +11,9 @@ The PDFs are black-and-white-friendly, **US Letter (8.5 x 11 in), portrait**. Pr
 | Debian 12 — State Round | [Legacy 39-task PDF — superseded](../Linux/Debian/Checklists/debian-checklist.pdf) | [Track Debian completion](../Linux/Debian/Checklists/debian-checklist.md) | 60 | — |
 | Cisco Packet Tracer / dCloud VM | [Print Cisco checklist](../Cisco/Checklists/cisco-packet-tracer-checklist.pdf) | [Track Packet Tracer completion](../Cisco/Checklists/cisco-packet-tracer-checklist.md) | 96 | 4 |
 
-**Total: 577 independently numbered checkboxes.** Debian's 60-task Markdown tracker is current; the linked PDF is the superseded 39-task edition and must not be used for this version. The 60 tasks are ordered repair groups with a score-change field; use the guide's completion check for each group. They are not a count of hidden vulnerabilities or guaranteed points.
+**Total: 637 independently numbered checkboxes.** Debian's 60-task Markdown tracker is current; the linked PDF is the superseded 39-task edition and must not be used for this version. The 60 tasks are ordered repair groups with a score-change field; use the guide's completion check for each group. They are not a count of hidden vulnerabilities or guaranteed points.
+
+| Linux Mint | Not yet generated | [Track Mint completion](../Linux/Mint/Checklists/linux-mint-checklist.md) | 60 | — |
 
 ## Print and check tasks on paper
 
@@ -24,7 +26,7 @@ The PDFs are black-and-white-friendly, **US Letter (8.5 x 11 in), portrait**. Pr
 
 ## Track completion in a private copy
 
-Each PDF has a matching Markdown file with **exactly the same task IDs and order**. Copy the blank tracker to a private workspace and replace `- [ ]` with `- [x]` after verifying a task. A checkbox shown on a rendered GitHub Markdown page does not automatically save when clicked.
+Each available PDF has a matching Markdown file with **exactly the same task IDs and order**. Linux Mint currently has a Markdown tracker only; no matching PDF has been generated. Copy the blank tracker to a private workspace and replace `- [ ]` with `- [x]` after verifying a task. A checkbox shown on a rendered GitHub Markdown page does not automatically save when clicked.
 
 Keep the public repository's checklists as blank templates. Do not commit team identifiers, credentials, session links, active competition tasks, or results. Coordinate any permitted team tracking in a private copy and follow the current round's collaboration rules.
 
