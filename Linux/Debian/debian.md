@@ -1,6 +1,6 @@
 # Debian 12 — State Round runbook
 
-**Run the checks in order.** For each issue: open the named setting → make the listed change → run the verification command → refresh the Scoring Report → move on. Do not spend time reading change history or repeating completed checks.
+**Run the checks in order.** For each issue: open the named setting → make the listed change → run the verification command → refresh the Scoring Report → move on.
 
 Use the [80-check tracker](Checklists/debian-checklist.md). Complete GNOME checks only on GNOME; KDE/Xfce checks only on those desktops. Service checks apply only to roles named in the image README.
 
@@ -416,7 +416,7 @@ Inspect /etc/securetty and pam_securetty references. Preserve VM console recover
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 <a id="d65"></a>
 ### D65 — default umask and inherited ACLs
@@ -434,7 +434,7 @@ Inspect /etc/login.defs, /etc/profile, /etc/profile.d and shell rc files. Set on
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 ## 05 · Prohibited applications, games and media
 
@@ -592,7 +592,7 @@ Inspect hidden home files, symlink targets, .ssh, .config/autostart, .profile an
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 <a id="d67"></a>
 ### D67 — X11/Xorg local display exposure
@@ -611,7 +611,7 @@ Inspect Xorg listening options, Xauthority ownership and remote desktop services
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 <a id="d70"></a>
 ### D70 — USB/udisks authorization and automount rules
@@ -630,7 +630,7 @@ Inspect udisks2, polkit and udev rules. Disable autorun/automount only when requ
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 ## 07 · Required services and network roles
 
@@ -1235,7 +1235,7 @@ Inspect D-Bus service files, policy XML and systemd activation units. Verify pac
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 <a id="d69"></a>
 ### D69 — NTP/time synchronization configuration
@@ -1254,7 +1254,7 @@ Inspect timedatectl, timesyncd, chrony/ntp units and configured servers. Remove 
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 <a id="d76"></a>
 ### D76 — NetworkManager autoconnect and stored secrets
@@ -1273,7 +1273,7 @@ Inspect NetworkManager profiles, autoconnect, DNS routes and secret flags withou
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 <a id="d77"></a>
 ### D77 — IPv6 firewall parity and exposed listeners
@@ -1295,7 +1295,7 @@ Inspect UFW/nftables IPv6 rules, addresses, routes and IPv6 listeners. Confirm I
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 ## 08 · Firewall, permissions and executable integrity
 
@@ -1543,7 +1543,7 @@ Inspect sudo Defaults and journal/auth logs. Remove only unauthorized logging/ti
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 <a id="d72"></a>
 ### D72 — alternatives and command resolution integrity
@@ -1562,7 +1562,7 @@ Inspect update-alternatives selections, critical command paths and symlink targe
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 <a id="d78"></a>
 ### D78 — package ownership of startup/executable files
@@ -1582,7 +1582,7 @@ For suspicious files, check dpkg -S, stat, sha256sum and parent permissions. Rei
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 ## 09 · Persistence, logging and boot security
 
@@ -1962,7 +1962,7 @@ Inspect /etc/cron.allow, /etc/cron.deny, every user crontab and cron file permis
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 <a id="d63"></a>
 ### D63 — at job access controls
@@ -1981,7 +1981,7 @@ Inspect /etc/at.allow, /etc/at.deny and atq. Remove unauthorized queued jobs and
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 <a id="d71"></a>
 ### D71 — APT/dpkg maintainer scripts and package hooks
@@ -2000,7 +2000,7 @@ Inspect APT hooks and locally added dpkg triggers. Correlate with package owners
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 <a id="d73"></a>
 ### D73 — kernel Secure Boot and module-signing state
@@ -2020,7 +2020,7 @@ Inspect Secure Boot state, kernel logs and module signature enforcement. Record 
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 <a id="d74"></a>
 ### D74 — auditd rules and watch coverage
@@ -2040,7 +2040,7 @@ Inspect auditctl status/rules and /etc/audit/rules.d. Restore only required rule
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 <a id="d75"></a>
 ### D75 — remote log forwarding and journal retention
@@ -2058,7 +2058,7 @@ Inspect journald storage/forwarding and rsyslog destinations. Remove unauthorize
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 <a id="d79"></a>
 ### D79 — final fresh-session and reboot persistence test
@@ -2079,7 +2079,7 @@ Open a fresh admin session; test sudo, DNS, required client transactions, system
 
 🟩 **VERIFY**
 
-Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+Refresh the Scoring Report and record the point change.
 
 ## 10 · Core-pass and final verification
 
