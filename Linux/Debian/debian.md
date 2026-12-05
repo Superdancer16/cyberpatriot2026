@@ -864,6 +864,10 @@ After a successful syntax check and reload, rerun `sshd -T -C ...`. Keep the exi
 
 </details>
 
+🟩 **VERIFY — Client test**
+
+From an approved client, complete the real README-required transaction for this service (connect/authenticate, then read/write/query/resolve as required). Confirm the service remains available after the configuration reload, check its logs for new errors, and refresh the Scoring Report. Do not mark this task complete based on a syntax check alone.
+
 <a id="d19"></a>
 
 ### D19 — Websites and PHP
@@ -983,7 +987,13 @@ Read every referenced user list and applicable file in `user_config_dir`. The sy
 | Required passive FTP has no defined port range | Preserve the assigned range; if none is specified, configure a limited range such as `pasv_min_port=40000` and `pasv_max_port=40100`. Record it for D26. Preserve any required NAT/advertised-address setting. |
 | TLS is required but optional for logins/data | Verify the assigned certificate/key; set `ssl_enable=YES`, `force_local_logins_ssl=YES`, and `force_local_data_ssl=YES`. |
 
-**Apply/verify:** vsftpd has no general `-t` configuration-test option. Review the edit, then `sudo systemctl restart vsftpd` and `sudo journalctl -u vsftpd -n 30 --no-pager`. Test the required account with a real directory listing and file download, including passive data connections. If that account must write, upload and delete a disposable test file in its required writable directory. For explicit FTPS, `curl --ssl-reqd --user FTP_USER ftp://FTP_HOST/REQUIRED_FILE` prompts for the password; supply the assigned CA with `--cacert` if needed. Verify prohibited anonymous/write access fails. Do not expose all ports to repair a passive-port mismatch.
+**Apply/verify:** vsftpd has no general `-t` configuration-test option. Review the edit, then `sudo systemctl restart vsftpd` and `sudo journalctl -u vsftpd -n 30 --no-pager`. Test the required account with a real directory listing and file download, including passive data connections. If
+
+🟩 **VERIFY — Client test**
+
+From an approved client, complete the real README-required transaction for this service (connect/authenticate, then read/write/query/resolve as required). Confirm the service remains available after the configuration reload, check its logs for new errors, and refresh the Scoring Report. Do not mark this task complete based on a syntax check alone.
+
+that account must write, upload and delete a disposable test file in its required writable directory. For explicit FTPS, `curl --ssl-reqd --user FTP_USER ftp://FTP_HOST/REQUIRED_FILE` prompts for the password; supply the assigned CA with `--cacert` if needed. Verify prohibited anonymous/write access fails. Do not expose all ports to repair a passive-port mismatch.
 
 </details>
 
@@ -1095,7 +1105,13 @@ SELECT sourcefile, sourceline, name, setting, error FROM pg_file_settings WHERE 
 
 Keep this admin `psql` session open; use a second normal terminal for file edits, `sudo` commands and client checks. Enter `\q` when finished to leave `psql`.
 
-Edit the reported files. Remove unauthorized broad `trust` rules; preserve required local `peer` authentication and narrow access for application accounts. `pg_hba.conf` uses the **first matching record**, with no fallback after authentication failure. Change to `scram-sha-256` only with compatible clients and a compatible password verifier. At the admin `psql` prompt, revoke an unauthorized role's elevated attribute individually, for example `ALTER ROLE USER_NAME NOSUPERUSER;`; do not remove required app roles blindly.
+Edit the reported files. Remove unauthorized broad `trust` rules; preserve required local `peer` authentication and narrow access for application accounts. `pg_hba.conf` uses the **first matching record**, with no fallback after authentication failure. Change to `scram-sha-256` only with compatible clients and a compatible password verifier. At the admin `psql` prompt, revoke an unauthorized role's elevated attribute individually, for example `ALTER ROLE USER_NAME NOSUPERUSER;`; do no
+
+🟩 **VERIFY — Client test**
+
+From an approved client, complete the real README-required transaction for this service (connect/authenticate, then read/write/query/resolve as required). Confirm the service remains available after the configuration reload, check its logs for new errors, and refresh the Scoring Report. Do not mark this task complete based on a syntax check alone.
+
+t remove required app roles blindly.
 
 **Check/apply:** Requery both views for non-null `error` values; correct those before `SELECT pg_reload_conf();`. Its `true` result only confirms the reload signal was sent. Inspect the PostgreSQL log and the effective settings afterward. `listen_addresses` changes need a cluster restart, not just a reload; use the version/name reported by `pg_lsclusters` with `sudo pg_ctlcluster VERSION CLUSTER restart` when necessary.
 
@@ -1176,7 +1192,13 @@ Read included files and the intended interfaces, subnets, pools, reservations, r
 | Wrong gateway or DNS | Correct `option routers` and `option domain-name-servers` in the applicable subnet/pool; preserve intended DNS rather than substituting a public resolver. |
 | Unauthorized reservation or command handler | Remove only that confirmed unwanted declaration/handler. Keep required reservations, failover, and DDNS. |
 
-**Check/apply:** repeat `sudo dhcpd -4 -t -cf /etc/dhcp/dhcpd.conf`; after success run `sudo systemctl restart isc-dhcp-server` and inspect `sudo journalctl -u isc-dhcp-server -n 30 --no-pager`. Syntax success does not prove the selected interface/subnet is correct. Do not delete the lease database or start a competing DHCP server.
+**Check/apply:** repeat `sudo dhcpd -
+
+🟩 **VERIFY — Client test**
+
+From an approved client, complete the real README-required transaction for this service (connect/authenticate, then read/write/query/resolve as required). Confirm the service remains available after the configuration reload, check its logs for new errors, and refresh the Scoring Report. Do not mark this task complete based on a syntax check alone.
+
+4 -t -cf /etc/dhcp/dhcpd.conf`; after success run `sudo systemctl restart isc-dhcp-server` and inspect `sudo journalctl -u isc-dhcp-server -n 30 --no-pager`. Syntax success does not prove the selected interface/subnet is correct. Do not delete the lease database or start a competing DHCP server.
 
 **Client check:** renew an authorized test client's lease through its existing network manager, then check its address, prefix, gateway, DNS, and connectivity. Confirm the server log shows an ACK for that client's MAC. On a Windows test client use `ipconfig /renew` followed by `ipconfig /all`; do not launch a second DHCP client on the server's management interface.
 
