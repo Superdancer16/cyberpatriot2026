@@ -636,7 +636,7 @@ Timeshift is a legitimate Mint recovery feature. Do not remove it or restore a s
 **Done:** recovery schedule is understood; required snapshots/data remain intact.
 
 <a id="d60"></a>
-### D60 — sudo logging and timestamp policy
+### D60 — Timeshift snapshot schedule and target
 
 🟦 **CHECK**
 
@@ -1025,11 +1025,6 @@ Test the relevant fresh login, scheduled task, service, client or policy. Refres
 Refresh the report; revisit only unresolved findings; test fresh authorized login, sudo, DNS/network, every README-required service and its real client transaction. Check systemctl --failed and unexpected listeners. Reboot only if required and permitted, then retest affected controls. Save forensic answers and keep credentials private.
 
 **Done:** no unexplained penalty or required-service failure remains. A score below 100 means investigate remaining evidence, not random hardening.
-<a id="d60"></a>
-### D60 — Final unresolved-only pass
-Refresh report. Revisit only unresolved findings, confirm required client transactions, fresh admin login, update state and forensic answers. Reboot once only if a verified change requires it and there is time to retest. Record final score/time.
-**Done:** no unexplained regression or required-service failure remains.
-
 ## Research sources
 
 - [Public CyberPatriot Linux practice-image fixture](https://github.com/Ripper1004/CyberPatriot-Toolkit/blob/main/tests/linux/plant-vulns.sh) — explicitly plants a second UID-0 account, unauthorized sudo, SUID find, readable shadow, hosts redirect, cron persistence, sudo alias, SSH key, ld.so.preload, early PAM permit, sysctl overrides, LightDM/dconf, core dump and Firefox profile changes.

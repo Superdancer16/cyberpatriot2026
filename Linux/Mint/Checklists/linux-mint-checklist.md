@@ -63,7 +63,7 @@ Use with the [detailed guide](../linux-mint.md). Same D01–D80 order. Complete 
 - [ ] **D57** — [Firefox profile overrides and policies](../linux-mint.md#d57) **Δ:** ____
 - [ ] **D58** — [NetworkManager profiles and resolver symlink](../linux-mint.md#d58) **Δ:** ____
 - [ ] **D59** — [Timeshift snapshots and recovery integrity](../linux-mint.md#d59) **Δ:** ____
-- [ ] **D60** — [Sudo logging and timestamp policy](../linux-mint.md#d60) **Δ:** ____
+- [ ] **D60** — [Timeshift snapshot schedule and target](../linux-mint.md#d60) **Δ:** ____
 - [ ] **D61** — [su access and PAM group restriction](../linux-mint.md#d61) **Δ:** ____
 - [ ] **D62** — [cron allow/deny controls](../linux-mint.md#d62) **Δ:** ____
 - [ ] **D63** — [at job access controls](../linux-mint.md#d63) **Δ:** ____
