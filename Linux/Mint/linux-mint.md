@@ -4,9 +4,13 @@
 
 **No guide can promise 100 points.** The image README, scoring report, forensic questions and required services are authoritative. Public practice fixtures show recurring planted issues, but hidden scoring checks vary. Do not blindly apply every hardening setting.
 
-Use the [60-task tracker](Checklists/linux-mint-checklist.md). For each applicable task: **fix one confirmed issue → verify → refresh score → record change → move on**. Mark N/A only when genuinely absent/unrequired. If score or functionality drops, reverse the last change rather than rerunning completed sections.
+Use the [80-task tracker](Checklists/linux-mint-checklist.md). For each applicable task: **fix one confirmed issue → verify → refresh score → record change → move on**. Mark N/A only when genuinely absent/unrequired. If score or functionality drops, reverse the last change rather than rerunning completed sections.
 
 ## Start here
+
+> 🟦 **CHECK** = inspect · 🟨 **FIX** = smallest confirmed change · 🟩 **VERIFY** = test actual behavior · 🟥 **STOP** = protect recovery and evidence.
+
+
 
 - Read the README; record exact authorized users/admins, required apps/services/ports, prohibited software/media and protected credentials.
 - Answer forensic questions before deleting accounts/files, rotating passwords, upgrading packages or clearing logs. Use [Linux forensics](../forensics.md).
@@ -143,6 +147,58 @@ sudo grep -RnsE 'pam_faillock|pam_tally|nullok|pam_permit' /etc/pam.d
 ~~~
 Inspect the actual PAM stack. Remove nullok when empty passwords are prohibited; pam_permit can be legitimate at the end but an early sufficient/permit bypass is dangerous. Configure supported pam_faillock only with a recovery console and test; faillock.conf alone may not enable it. Do not lock the active administrator.
 **Done:** one controlled failed login is recorded and valid login still works.
+
+## 🔐 Exact password-policy procedure — Linux Mint
+
+Use the values in the competition README. If none are stated, do not assume a universal scoring threshold.
+
+### 1. Change an account password
+**GUI:** Menu → Administration → Users and Groups → Unlock → select the exact user → Password → enter the new password twice → confirm.  
+**Terminal:** `sudo passwd USER`. Passwords entered at the prompt are hidden; never place them in commands or notes.
+
+**Verify:** `sudo passwd -S USER` shows the intended account state. Test a fresh login if safe.
+
+### 2. Set password aging
+1. Open Terminal with **Ctrl+Alt+T**.
+2. Run `sudo nano /etc/login.defs`.
+3. Press **Ctrl+W** and search `PASS_MAX_DAYS`; set the README value.
+4. Repeat for `PASS_MIN_DAYS` and `PASS_WARN_AGE`.
+5. Save **Ctrl+O → Enter**, exit **Ctrl+X**.
+6. Apply to each existing human account:
+
+~~~bash
+sudo chage -M MAX_DAYS -m MIN_DAYS -W WARN_DAYS USER
+sudo chage -l USER
+~~~
+
+The file sets defaults for new accounts; chage updates existing accounts. Do not age service accounts indiscriminately.
+
+### 3. Configure password quality
+1. Open **Menu → Administration → Software Manager**.
+2. Search for **libpam-pwquality** and install it, or use `sudo apt install libpam-pwquality`.
+3. Run `sudo nano /etc/security/pwquality.conf`.
+4. Set the README-required values for minlen, ucredit, lcredit, dcredit, ocredit, difok, maxrepeat, usercheck and dictcheck. A credit of -1 requires at least one character of that class.
+5. Check whether PAM already loads it:
+
+~~~bash
+grep -n 'pam_pwquality' /etc/pam.d/common-password
+~~~
+
+If absent, run `sudo pam-auth-update`, select the password-quality profile if offered, preserve other enabled profiles, Tab to <OK>, Enter. Recheck the file. Do not add a duplicate module line.
+
+**Verify:** use a disposable ordinary account to test that a weak password is rejected and a strong one succeeds.
+
+### 4. Configure password history
+Inspect `/etc/pam.d/common-password`. Use the installed pam_pwhistory module once, after pwquality and before pam_unix, passing the same token with use_authtok. Do not copy obsolete pam_unix remember recipes or duplicate modules. Use pam-auth-update when the installed profile manages the stack.
+
+**Verify:** on a disposable ordinary account, attempt to reuse a prior password and confirm rejection; then confirm a new password succeeds.
+
+### 5. Configure failed-login lockout
+Keep a root-capable console open. Inspect `/etc/pam.d/common-auth` and `/etc/security/faillock.conf`; the policy file alone may not activate the module. Use the module/control-flow supported by the installed Mint/Ubuntu base. Do not paste a Debian-specific PAM stack blindly.
+
+**Verify:** make one controlled failed attempt on a disposable ordinary account, inspect the tally, authenticate correctly and confirm recovery. Never deliberately lock the active administrator.
+
+> 🟥 **STOP:** PAM edits can prevent all logins. Keep the recovery console and an existing administrator session open until a second successful login is tested. If authentication fails, restore only the changed PAM file from the backup.
 
 <a id="d14"></a>
 ### D14 — Signed APT sources and repository trust
@@ -579,6 +635,396 @@ sudo find /etc/timeshift /etc/cron.d /etc/cron.daily -iname '*timeshift*' -ls 2>
 Timeshift is a legitimate Mint recovery feature. Do not remove it or restore a snapshot mid-round without permission. Inspect unauthorized scheduled jobs or writable snapshot hooks.
 **Done:** recovery schedule is understood; required snapshots/data remain intact.
 
+<a id="d60"></a>
+### D60 — sudo logging and timestamp policy
+
+🟦 **CHECK**
+
+~~~bash
+command -v timeshift && sudo timeshift --list
+systemctl list-timers --all | grep -i timeshift
+~~~
+
+🟨 **FIX**
+
+Inspect sudo Defaults and journal/auth logs. Remove only unauthorized logging/timestamp/environment overrides. Verify a test sudo event is logged.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d61"></a>
+### D61 — su access and PAM group restriction
+
+🟦 **CHECK**
+
+~~~bash
+sudo grep -Rns 'pam_wheel' /etc/pam.d/su /etc/pam.d 2>/dev/null
+getent group sudo
+~~~
+
+🟨 **FIX**
+
+Inspect /etc/pam.d/su and pam_wheel.so. Restrict su only if the image policy requires it; test an approved admin and an ordinary user separately.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d62"></a>
+### D62 — cron allow/deny controls
+
+🟦 **CHECK**
+
+~~~bash
+sudo ls -la /etc/cron.allow /etc/cron.deny /etc/cron.d 2>/dev/null
+sudo crontab -l
+~~~
+
+🟨 **FIX**
+
+Inspect /etc/cron.allow, /etc/cron.deny, every user crontab and cron file permissions. Remove unauthorized jobs; preserve required maintenance.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d63"></a>
+### D63 — at job access controls
+
+🟦 **CHECK**
+
+~~~bash
+sudo ls -la /etc/at.allow /etc/at.deny 2>/dev/null
+sudo atq
+~~~
+
+🟨 **FIX**
+
+Inspect /etc/at.allow, /etc/at.deny and atq. Remove unauthorized queued jobs and verify approved scheduling remains possible.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d64"></a>
+### D64 — root console and securetty policy
+
+🟦 **CHECK**
+
+~~~bash
+sudo cat /etc/securetty 2>/dev/null
+sudo grep -Rns 'pam_securetty' /etc/pam.d 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect /etc/securetty and pam_securetty references. Preserve VM console recovery; this does not control SSH authentication.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d65"></a>
+### D65 — default umask and inherited ACLs
+
+🟦 **CHECK**
+
+~~~bash
+grep -RnsE 'umask|UMASK' /etc/login.defs /etc/profile /etc/profile.d /etc/bash.bashrc 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect /etc/login.defs, /etc/profile, /etc/profile.d and shell rc files. Set only required default umask; test new file and directory permissions in a fresh session.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d66"></a>
+### D66 — home dotfiles, symlinks and permissions
+
+🟦 **CHECK**
+
+~~~bash
+sudo find /home -maxdepth 3 -type f \( -name '.profile' -o -name '.bashrc' -o -path '*/.config/autostart/*' -o -path '*/.ssh/*' \) -ls 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect hidden home files, symlink targets, .ssh, .config/autostart, .profile and .bashrc. Remove only confirmed unauthorized startup commands or writable paths.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d67"></a>
+### D67 — X11/Xorg local display exposure
+
+🟦 **CHECK**
+
+~~~bash
+sudo grep -RnsE 'Listen|TCPListen|X11Forwarding' /etc/X11 /etc/ssh 2>/dev/null
+sudo ss -lntup
+~~~
+
+🟨 **FIX**
+
+Inspect Xorg listening options, Xauthority ownership and remote desktop services. Disable network display only if not required; test a new local desktop session.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d68"></a>
+### D68 — D-Bus service policy and activation files
+
+🟦 **CHECK**
+
+~~~bash
+sudo find /etc/dbus-1 /usr/share/dbus-1 -type f -ls 2>/dev/null
+systemctl list-unit-files | grep -i dbus
+~~~
+
+🟨 **FIX**
+
+Inspect D-Bus service files, policy XML and systemd activation units. Verify package ownership and writable parents; remove only confirmed unauthorized activation or permissive policy.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d69"></a>
+### D69 — NTP/time synchronization configuration
+
+🟦 **CHECK**
+
+~~~bash
+timedatectl
+systemctl status systemd-timesyncd chrony ntp --no-pager 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect timedatectl, timesyncd, chrony/ntp units and configured servers. Remove unauthorized time sources only; preserve time sync needed for certificates and logs.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d70"></a>
+### D70 — USB/udisks authorization and automount rules
+
+🟦 **CHECK**
+
+~~~bash
+systemctl status udisks2 --no-pager
+sudo find /etc/udev/rules.d /etc/polkit-1/rules.d -type f -ls 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect udisks2, polkit and udev rules. Disable autorun/automount only when required; do not block keyboard, storage or forensic media.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d71"></a>
+### D71 — APT/dpkg maintainer scripts and package hooks
+
+🟦 **CHECK**
+
+~~~bash
+sudo grep -RnsE 'Pre-Invoke|Post-Invoke|DPkg::|APT::' /etc/apt/apt.conf /etc/apt/apt.conf.d 2>/dev/null
+dpkg-divert --list
+~~~
+
+🟨 **FIX**
+
+Inspect APT hooks and locally added dpkg triggers. Correlate with package ownership and logs; do not edit vendor maintainer scripts without evidence.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d72"></a>
+### D72 — alternatives and command resolution integrity
+
+🟦 **CHECK**
+
+~~~bash
+update-alternatives --get-selections | head -80
+builtin type -a sudo apt passwd ls
+~~~
+
+🟨 **FIX**
+
+Inspect update-alternatives selections, critical command paths and symlink targets. Investigate unexpected alternatives or user-writable target directories.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d73"></a>
+### D73 — kernel Secure Boot and module-signing state
+
+🟦 **CHECK**
+
+~~~bash
+mokutil --sb-state 2>/dev/null
+cat /sys/kernel/security/lockdown 2>/dev/null
+journalctl -k -b | grep -i 'module verification' | tail -20
+~~~
+
+🟨 **FIX**
+
+Inspect Secure Boot state, kernel logs and module signature enforcement. Record VM/firmware capability; do not toggle Secure Boot or remove drivers during the round.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d74"></a>
+### D74 — auditd rules and watch coverage
+
+🟦 **CHECK**
+
+~~~bash
+sudo auditctl -s 2>/dev/null
+sudo auditctl -l 2>/dev/null
+sudo ls -la /etc/audit/rules.d 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect auditctl status/rules and /etc/audit/rules.d. Restore only required rules, validate with augenrules --check, load and verify a test event.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d75"></a>
+### D75 — remote log forwarding and journal retention
+
+🟦 **CHECK**
+
+~~~bash
+sudo grep -RnsE 'Storage=|ForwardToSyslog|omfwd|@@|@' /etc/systemd/journald.conf* /etc/rsyslog.conf /etc/rsyslog.d 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect journald storage/forwarding and rsyslog destinations. Remove unauthorized forwarding destinations but preserve required central logging; verify fresh events remain.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d76"></a>
+### D76 — NetworkManager autoconnect and stored secrets
+
+🟦 **CHECK**
+
+~~~bash
+nmcli -f NAME,UUID,TYPE,AUTOCONNECT,DEVICE connection show 2>/dev/null
+nmcli connection show --active 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect NetworkManager profiles, autoconnect, DNS routes and secret flags without printing passwords. Remove unauthorized profiles; preserve active competition connectivity.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d77"></a>
+### D77 — IPv6 firewall parity and exposed listeners
+
+🟦 **CHECK**
+
+~~~bash
+sudo ufw status verbose
+sudo nft list ruleset
+ip -6 addr
+ip -6 route
+sudo ss -lntup
+~~~
+
+🟨 **FIX**
+
+Inspect UFW/nftables IPv6 rules, addresses, routes and IPv6 listeners. Confirm IPv6 is filtered consistently; do not disable IPv6 as a shortcut.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d78"></a>
+### D78 — package ownership of startup/executable files
+
+🟦 **CHECK**
+
+~~~bash
+dpkg -S /path/to/suspicious-file 2>/dev/null
+stat /path/to/suspicious-file
+sha256sum /path/to/suspicious-file
+~~~
+
+🟨 **FIX**
+
+For suspicious files, check dpkg -S, stat, sha256sum and parent permissions. Reinstall a confirmed modified packaged file only after repository trust is fixed.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d79"></a>
+### D79 — final fresh-session and reboot persistence test
+
+🟦 **CHECK**
+
+~~~bash
+systemctl --failed
+sudo ss -lntup
+getent hosts deb.debian.org 2>/dev/null
+sudo -v
+~~~
+
+🟨 **FIX**
+
+Open a fresh admin session; test sudo, DNS, required client transactions, systemctl --failed, listeners and score. Reboot only if required and permitted.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+<a id="d80"></a>
+### D80 — Final unresolved-only pass
+
+Refresh the report; revisit only unresolved findings; test fresh authorized login, sudo, DNS/network, every README-required service and its real client transaction. Check systemctl --failed and unexpected listeners. Reboot only if required and permitted, then retest affected controls. Save forensic answers and keep credentials private.
+
+**Done:** no unexplained penalty or required-service failure remains. A score below 100 means investigate remaining evidence, not random hardening.
 <a id="d60"></a>
 ### D60 — Final unresolved-only pass
 Refresh report. Revisit only unresolved findings, confirm required client transactions, fresh admin login, update state and forensic answers. Reboot once only if a verified change requires it and there is time to retest. Record final score/time.

@@ -24,6 +24,9 @@ The image README controls required users, passwords, applications, services and 
 
 ## Start
 
+> 🟦 **CHECK** = inspect · 🟨 **FIX** = smallest confirmed change · 🟩 **VERIFY** = test actual behavior · 🟥 **STOP** = protect recovery and evidence.
+
+
 <a id="d01"></a>
 
 ### D01 — Read the README and protect evidence
@@ -1624,28 +1627,395 @@ The shared temporary directories normally need the sticky bit (often mode 1777).
 ## Finish — unresolved items only
 
 <a id="d60"></a>
+### D60 — sudo logging and timestamp policy
 
-### D60 — Resolve the remaining issues and record the final score
+🟦 **CHECK**
 
-1. Refresh the report and confirm its timestamp is current. Record the final score and any penalties. If reporting is stale, check communication/time/connectivity; do not alter scoring software.
-2. Work only the **unresolved** entries and uncompleted applicable service cards. Do not repeat completed user/password/firewall sweeps hoping for a second score increase.
-3. Check `systemctl --failed`; investigate a newly failed required service. Perform a final authorized login and the required application transactions affected by your last changes.
-4. Reboot only if needed for a completed fix and permitted, with sufficient time to recover. After that single restart, verify affected protection/services and the current score.
-5. Confirm forensic answers were saved, then keep completed notes/credentials private.
+~~~bash
+sudo grep -RnsE 'log_input|log_output|timestamp_timeout|!logfile|!syslog' /etc/sudoers /etc/sudoers.d 2>/dev/null
+sudo visudo -c
+~~~
 
-| Remaining symptom | Go directly to |
-|---|---|
-| User is still an administrator after group removal | [D05 effective sudo/polkit access](#d05) |
-| A changed setting has no effect | The task's **effective** configuration check; look for an include, `Match`, per-user or per-service override |
-| Password-policy text exists but authentication ignores it | [D09–D11 active PAM path](#d09), then the actual login/password-change test |
-| Updates are blocked or a package remains old | [D06 source/hold/pin/hook](#d06), then that package's candidate version |
-| Permission returns after a package operation | [D29 statoverride](#d29) or [D34 diversion](#d34) |
-| Process or listener returns | Its recorded [D30 cron](#d30), [D31 systemd](#d31) or [D32 login](#d32) trigger |
-| Service is active but clients fail | Its [service card](#services): required account, exact hostname/path, client permissions, actual transaction |
-| Score/function dropped after your last edit | Restore only that edit and retest its required behavior before proceeding |
+🟨 **FIX**
 
-**Done:** no new required-service failure or penalty remains unexplained, and every applicable task is complete or has a specific unresolved finding. A score below 100 is a reason to investigate remaining evidence, not to apply random hardening changes.
+Inspect sudo Defaults and journal/auth logs. Remove only unauthorized logging/timestamp/environment overrides. Verify a test sudo event is logged.
 
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d61"></a>
+### D61 — su access and PAM group restriction
+
+🟦 **CHECK**
+
+~~~bash
+sudo grep -Rns 'pam_wheel' /etc/pam.d/su /etc/pam.d 2>/dev/null
+getent group sudo
+~~~
+
+🟨 **FIX**
+
+Inspect /etc/pam.d/su and pam_wheel.so. Restrict su only if the image policy requires it; test an approved admin and an ordinary user separately.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d62"></a>
+### D62 — cron allow/deny controls
+
+🟦 **CHECK**
+
+~~~bash
+sudo ls -la /etc/cron.allow /etc/cron.deny /etc/cron.d 2>/dev/null
+sudo crontab -l
+~~~
+
+🟨 **FIX**
+
+Inspect /etc/cron.allow, /etc/cron.deny, every user crontab and cron file permissions. Remove unauthorized jobs; preserve required maintenance.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d63"></a>
+### D63 — at job access controls
+
+🟦 **CHECK**
+
+~~~bash
+sudo ls -la /etc/at.allow /etc/at.deny 2>/dev/null
+sudo atq
+~~~
+
+🟨 **FIX**
+
+Inspect /etc/at.allow, /etc/at.deny and atq. Remove unauthorized queued jobs and verify approved scheduling remains possible.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d64"></a>
+### D64 — root console and securetty policy
+
+🟦 **CHECK**
+
+~~~bash
+sudo cat /etc/securetty 2>/dev/null
+sudo grep -Rns 'pam_securetty' /etc/pam.d 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect /etc/securetty and pam_securetty references. Preserve VM console recovery; this does not control SSH authentication.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d65"></a>
+### D65 — default umask and inherited ACLs
+
+🟦 **CHECK**
+
+~~~bash
+grep -RnsE 'umask|UMASK' /etc/login.defs /etc/profile /etc/profile.d /etc/bash.bashrc 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect /etc/login.defs, /etc/profile, /etc/profile.d and shell rc files. Set only required default umask; test new file and directory permissions in a fresh session.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d66"></a>
+### D66 — home dotfiles, symlinks and permissions
+
+🟦 **CHECK**
+
+~~~bash
+sudo find /home -maxdepth 3 -type f \( -name '.profile' -o -name '.bashrc' -o -path '*/.config/autostart/*' -o -path '*/.ssh/*' \) -ls 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect hidden home files, symlink targets, .ssh, .config/autostart, .profile and .bashrc. Remove only confirmed unauthorized startup commands or writable paths.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d67"></a>
+### D67 — X11/Xorg local display exposure
+
+🟦 **CHECK**
+
+~~~bash
+sudo grep -RnsE 'Listen|TCPListen|X11Forwarding' /etc/X11 /etc/ssh 2>/dev/null
+sudo ss -lntup
+~~~
+
+🟨 **FIX**
+
+Inspect Xorg listening options, Xauthority ownership and remote desktop services. Disable network display only if not required; test a new local desktop session.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d68"></a>
+### D68 — D-Bus service policy and activation files
+
+🟦 **CHECK**
+
+~~~bash
+sudo find /etc/dbus-1 /usr/share/dbus-1 -type f -ls 2>/dev/null
+systemctl list-unit-files | grep -i dbus
+~~~
+
+🟨 **FIX**
+
+Inspect D-Bus service files, policy XML and systemd activation units. Verify package ownership and writable parents; remove only confirmed unauthorized activation or permissive policy.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d69"></a>
+### D69 — NTP/time synchronization configuration
+
+🟦 **CHECK**
+
+~~~bash
+timedatectl
+systemctl status systemd-timesyncd chrony ntp --no-pager 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect timedatectl, timesyncd, chrony/ntp units and configured servers. Remove unauthorized time sources only; preserve time sync needed for certificates and logs.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d70"></a>
+### D70 — USB/udisks authorization and automount rules
+
+🟦 **CHECK**
+
+~~~bash
+systemctl status udisks2 --no-pager
+sudo find /etc/udev/rules.d /etc/polkit-1/rules.d -type f -ls 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect udisks2, polkit and udev rules. Disable autorun/automount only when required; do not block keyboard, storage or forensic media.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d71"></a>
+### D71 — APT/dpkg maintainer scripts and package hooks
+
+🟦 **CHECK**
+
+~~~bash
+sudo grep -RnsE 'Pre-Invoke|Post-Invoke|DPkg::|APT::' /etc/apt/apt.conf /etc/apt/apt.conf.d 2>/dev/null
+dpkg-divert --list
+~~~
+
+🟨 **FIX**
+
+Inspect APT hooks and locally added dpkg triggers. Correlate with package ownership and logs; do not edit vendor maintainer scripts without evidence.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d72"></a>
+### D72 — alternatives and command resolution integrity
+
+🟦 **CHECK**
+
+~~~bash
+update-alternatives --get-selections | head -80
+builtin type -a sudo apt passwd ls
+~~~
+
+🟨 **FIX**
+
+Inspect update-alternatives selections, critical command paths and symlink targets. Investigate unexpected alternatives or user-writable target directories.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d73"></a>
+### D73 — kernel Secure Boot and module-signing state
+
+🟦 **CHECK**
+
+~~~bash
+mokutil --sb-state 2>/dev/null
+cat /sys/kernel/security/lockdown 2>/dev/null
+journalctl -k -b | grep -i 'module verification' | tail -20
+~~~
+
+🟨 **FIX**
+
+Inspect Secure Boot state, kernel logs and module signature enforcement. Record VM/firmware capability; do not toggle Secure Boot or remove drivers during the round.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d74"></a>
+### D74 — auditd rules and watch coverage
+
+🟦 **CHECK**
+
+~~~bash
+sudo auditctl -s 2>/dev/null
+sudo auditctl -l 2>/dev/null
+sudo ls -la /etc/audit/rules.d 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect auditctl status/rules and /etc/audit/rules.d. Restore only required rules, validate with augenrules --check, load and verify a test event.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d75"></a>
+### D75 — remote log forwarding and journal retention
+
+🟦 **CHECK**
+
+~~~bash
+sudo grep -RnsE 'Storage=|ForwardToSyslog|omfwd|@@|@' /etc/systemd/journald.conf* /etc/rsyslog.conf /etc/rsyslog.d 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect journald storage/forwarding and rsyslog destinations. Remove unauthorized forwarding destinations but preserve required central logging; verify fresh events remain.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d76"></a>
+### D76 — NetworkManager autoconnect and stored secrets
+
+🟦 **CHECK**
+
+~~~bash
+nmcli -f NAME,UUID,TYPE,AUTOCONNECT,DEVICE connection show 2>/dev/null
+nmcli connection show --active 2>/dev/null
+~~~
+
+🟨 **FIX**
+
+Inspect NetworkManager profiles, autoconnect, DNS routes and secret flags without printing passwords. Remove unauthorized profiles; preserve active competition connectivity.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d77"></a>
+### D77 — IPv6 firewall parity and exposed listeners
+
+🟦 **CHECK**
+
+~~~bash
+sudo ufw status verbose
+sudo nft list ruleset
+ip -6 addr
+ip -6 route
+sudo ss -lntup
+~~~
+
+🟨 **FIX**
+
+Inspect UFW/nftables IPv6 rules, addresses, routes and IPv6 listeners. Confirm IPv6 is filtered consistently; do not disable IPv6 as a shortcut.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d78"></a>
+### D78 — package ownership of startup/executable files
+
+🟦 **CHECK**
+
+~~~bash
+dpkg -S /path/to/suspicious-file 2>/dev/null
+stat /path/to/suspicious-file
+sha256sum /path/to/suspicious-file
+~~~
+
+🟨 **FIX**
+
+For suspicious files, check dpkg -S, stat, sha256sum and parent permissions. Reinstall a confirmed modified packaged file only after repository trust is fixed.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+
+<a id="d79"></a>
+### D79 — final fresh-session and reboot persistence test
+
+🟦 **CHECK**
+
+~~~bash
+systemctl --failed
+sudo ss -lntup
+getent hosts deb.debian.org 2>/dev/null
+sudo -v
+~~~
+
+🟨 **FIX**
+
+Open a fresh admin session; test sudo, DNS, required client transactions, systemctl --failed, listeners and score. Reboot only if required and permitted.
+
+🟩 **VERIFY**
+
+Test the relevant fresh login, scheduled task, service, client or policy. Refresh the Scoring Report and record the score delta. Preserve required functionality; mark N/A only when the feature is genuinely absent or not required.
+
+<a id="d80"></a>
+### D80 — Final unresolved-only pass
+
+Refresh the report and confirm timestamp, score and penalties. Work only unresolved items. Test fresh authorized login, sudo, required client transactions, DNS/network, systemctl --failed and listeners. Reboot only if necessary, permitted and enough time remains; retest affected services and scoring after reboot. Keep credentials and evidence private.
+
+**Done:** no unexplained penalty or required-service failure remains. A score below 100 is a reason to investigate, not to apply random changes.
 <a id="sources"></a>
 
 ## Sources — open only when you need a setting reference
