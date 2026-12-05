@@ -1,1074 +1,657 @@
 %PDF-1.4
+%“Œ‹ ReportLab Generated PDF document (opensource)
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<<
+/F1 2 0 R /F2+0 48 0 R /F3+0 52 0 R
+>>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R] /Count 9 >>
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
 endobj
 3 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d01)
+>> /Border [ 0 0 0 ] /Rect [ 107 567.2 504 581 ] /Subtype /Link /Type /Annot
+>>
 endobj
 4 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d02)
+>> /Border [ 0 0 0 ] /Rect [ 107 522.4 504 550 ] /Subtype /Link /Type /Annot
+>>
 endobj
 5 0 obj
-<< /Length 5312 >>
-stream
-0.08 0.20 0.32 rg 0 760 612 32 re f 1 1 1 rg BT /B 11 Tf 1 0 0 1 45 771 Tm (DEBIAN CHECKLIST) Tj ET 0 g
-BT /B 14 Tf 1 0 0 1 48 714.0 Tm (DEBIAN - PRINTABLE TASK CHECKLIST) Tj ET
-BT /R 9.5 Tf 1 0 0 1 49 685.0 Tm (223 separate tasks  |  Tick a square for each completed inspection, fix or verification) Tj ET
-BT /R 9 Tf 1 0 0 1 49 661.0 Tm (Round/date: ___________________________   Team: ___________________________) Tj ET
-BT /R 9 Tf 1 0 0 1 49 640.0 Tm (Image: __________________________   Starting score: ______   Final: ______) Tj ET
-BT /R 8 Tf 1 0 0 1 49 617.0 Tm (Write N/A beside items that do not apply. See full platform guide before changes.) Tj ET
-0.92 g 44 562.0 520 32 re f 0 g
-BT /B 10 Tf 1 0 0 1 50 578.0 Tm (01. Identify Debian and establish recovery) Tj ET
-0.8 w 49 533.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 541.0 Tm (D001) Tj ET
-BT /R 9 Tf 1 0 0 1 100 541.0 Tm (Read the actual README and any special competition constraints) Tj ET
-BT /R 7 Tf 1 0 0 1 535 541.0 Tm (N/A) Tj ET
-0.8 w 49 513.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 521.0 Tm (D002) Tj ET
-BT /R 9 Tf 1 0 0 1 100 521.0 Tm (Check Debian version and codename in /etc/os-release) Tj ET
-BT /R 7 Tf 1 0 0 1 535 521.0 Tm (N/A) Tj ET
-0.8 w 49 493.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 501.0 Tm (D003) Tj ET
-BT /R 9 Tf 1 0 0 1 100 501.0 Tm (Record whether the system uses GNOME, another desktop, or no GUI) Tj ET
-BT /R 7 Tf 1 0 0 1 535 501.0 Tm (N/A) Tj ET
-0.8 w 49 473.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 481.0 Tm (D004) Tj ET
-BT /R 9 Tf 1 0 0 1 100 481.0 Tm (Confirm current user and UID/GID with id) Tj ET
-BT /R 7 Tf 1 0 0 1 535 481.0 Tm (N/A) Tj ET
-0.8 w 49 453.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 461.0 Tm (D005) Tj ET
-BT /R 9 Tf 1 0 0 1 100 461.0 Tm (Check whether sudo is installed and authorized) Tj ET
-BT /R 7 Tf 1 0 0 1 535 461.0 Tm (N/A) Tj ET
-0.8 w 49 433.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 441.0 Tm (D006) Tj ET
-BT /R 9 Tf 1 0 0 1 100 441.0 Tm (Confirm a working root or authorized sudo recovery path) Tj ET
-BT /R 7 Tf 1 0 0 1 535 441.0 Tm (N/A) Tj ET
-0.8 w 49 413.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 421.0 Tm (D007) Tj ET
-BT /R 9 Tf 1 0 0 1 100 421.0 Tm (Record system hostname and network interface addresses) Tj ET
-BT /R 7 Tf 1 0 0 1 535 421.0 Tm (N/A) Tj ET
-0.8 w 49 393.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 401.0 Tm (D008) Tj ET
-BT /R 9 Tf 1 0 0 1 100 401.0 Tm (Record default route and DNS behavior) Tj ET
-BT /R 7 Tf 1 0 0 1 535 401.0 Tm (N/A) Tj ET
-0.8 w 49 373.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 381.0 Tm (D009) Tj ET
-BT /R 9 Tf 1 0 0 1 100 381.0 Tm (Record starting scoring-report value and timestamp) Tj ET
-BT /R 7 Tf 1 0 0 1 535 381.0 Tm (N/A) Tj ET
-0.8 w 49 353.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 361.0 Tm (D010) Tj ET
-BT /R 9 Tf 1 0 0 1 100 361.0 Tm (List required human accounts and authorized administrators) Tj ET
-BT /R 7 Tf 1 0 0 1 535 361.0 Tm (N/A) Tj ET
-0.8 w 49 333.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 341.0 Tm (D011) Tj ET
-BT /R 9 Tf 1 0 0 1 100 341.0 Tm (List required services, server roles, shares and listening ports) Tj ET
-BT /R 7 Tf 1 0 0 1 535 341.0 Tm (N/A) Tj ET
-0.8 w 49 313.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 321.0 Tm (D012) Tj ET
-BT /R 9 Tf 1 0 0 1 100 321.0 Tm (Identify prohibited software and files listed by the README) Tj ET
-BT /R 7 Tf 1 0 0 1 535 321.0 Tm (N/A) Tj ET
-0.8 w 49 293.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 301.0 Tm (D013) Tj ET
-BT /R 9 Tf 1 0 0 1 100 301.0 Tm (Take an approved VM snapshot if allowed) Tj ET
-BT /R 7 Tf 1 0 0 1 535 301.0 Tm (N/A) Tj ET
-0.8 w 49 273.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 281.0 Tm (D014) Tj ET
-BT /R 9 Tf 1 0 0 1 100 281.0 Tm (Create private change notes and record original values) Tj ET
-BT /R 7 Tf 1 0 0 1 535 281.0 Tm (N/A) Tj ET
-BT /R 8 Tf 1 0 0 1 51 247.0 Tm (Notes / exceptions: ______________________________________________________) Tj ET
-0.92 g 44 199.0 520 32 re f 0 g
-BT /B 10 Tf 1 0 0 1 50 215.0 Tm (02. Forensic evidence before remediation) Tj ET
-0.8 w 49 170.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 178.0 Tm (D015) Tj ET
-BT /R 9 Tf 1 0 0 1 100 178.0 Tm (Open every forensic question and note the exact answer format) Tj ET
-BT /R 7 Tf 1 0 0 1 535 178.0 Tm (N/A) Tj ET
-0.8 w 49 150.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 158.0 Tm (D016) Tj ET
-BT /R 9 Tf 1 0 0 1 100 158.0 Tm (Locate requested files before deleting or updating anything) Tj ET
-BT /R 7 Tf 1 0 0 1 535 158.0 Tm (N/A) Tj ET
-0.8 w 49 130.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 138.0 Tm (D017) Tj ET
-BT /R 9 Tf 1 0 0 1 100 138.0 Tm (Inspect file metadata with stat where relevant) Tj ET
-BT /R 7 Tf 1 0 0 1 535 138.0 Tm (N/A) Tj ET
-0.8 w 49 110.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 118.0 Tm (D018) Tj ET
-BT /R 9 Tf 1 0 0 1 100 118.0 Tm (Identify actual file type with file when relevant) Tj ET
-BT /R 7 Tf 1 0 0 1 535 118.0 Tm (N/A) Tj ET
-0.8 w 49 90.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 98.0 Tm (D019) Tj ET
-BT /R 9 Tf 1 0 0 1 100 98.0 Tm (Calculate requested SHA-256 hash with sha256sum) Tj ET
-BT /R 7 Tf 1 0 0 1 535 98.0 Tm (N/A) Tj ET
-0.8 w 49 70.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 78.0 Tm (D020) Tj ET
-BT /R 9 Tf 1 0 0 1 100 78.0 Tm (Investigate suspicious service, task or process paths) Tj ET
-BT /R 7 Tf 1 0 0 1 535 78.0 Tm (N/A) Tj ET
-0.7 G 0.5 w 46 48 m 565 48 l S 0 g BT /R 8 Tf 1 0 0 1 49 34 Tm (CyberPatriot printable checklist - original guide unchanged) Tj ET BT /R 8 Tf 1 0 0 1 535 34 Tm (1/9) Tj ET
-endstream
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d03)
+>> /Border [ 0 0 0 ] /Rect [ 107 482.8 504 510.4 ] /Subtype /Link /Type /Annot
+>>
 endobj
 6 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 5 0 R >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d04)
+>> /Border [ 0 0 0 ] /Rect [ 107 457 504 470.8 ] /Subtype /Link /Type /Annot
+>>
 endobj
 7 0 obj
-<< /Length 5826 >>
-stream
-0.08 0.20 0.32 rg 0 760 612 32 re f 1 1 1 rg BT /B 11 Tf 1 0 0 1 45 771 Tm (DEBIAN CHECKLIST) Tj ET 0 g
-0.8 w 49 718.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 726.0 Tm (D021) Tj ET
-BT /R 9 Tf 1 0 0 1 100 726.0 Tm (Inspect current system journal without clearing it) Tj ET
-BT /R 7 Tf 1 0 0 1 535 726.0 Tm (N/A) Tj ET
-0.8 w 49 698.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 706.0 Tm (D022) Tj ET
-BT /R 9 Tf 1 0 0 1 100 706.0 Tm (Review relevant ssh, sudo and cron journal entries) Tj ET
-BT /R 7 Tf 1 0 0 1 535 706.0 Tm (N/A) Tj ET
-0.8 w 49 678.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 686.0 Tm (D023) Tj ET
-BT /R 9 Tf 1 0 0 1 100 686.0 Tm (Check login history when the question involves user activity) Tj ET
-BT /R 7 Tf 1 0 0 1 535 686.0 Tm (N/A) Tj ET
-0.8 w 49 658.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 666.0 Tm (D024) Tj ET
-BT /R 9 Tf 1 0 0 1 100 666.0 Tm (Decode requested encoded text only as data) Tj ET
-BT /R 7 Tf 1 0 0 1 535 666.0 Tm (N/A) Tj ET
-0.8 w 49 638.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 646.0 Tm (D025) Tj ET
-BT /R 9 Tf 1 0 0 1 100 646.0 Tm (Save every forensic answer in the original supplied file) Tj ET
-BT /R 7 Tf 1 0 0 1 535 646.0 Tm (N/A) Tj ET
-0.8 w 49 618.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 626.0 Tm (D026) Tj ET
-BT /R 9 Tf 1 0 0 1 100 626.0 Tm (Confirm evidence was preserved and unanswered questions are noted) Tj ET
-BT /R 7 Tf 1 0 0 1 535 626.0 Tm (N/A) Tj ET
-BT /R 8 Tf 1 0 0 1 51 592.0 Tm (Notes / exceptions: ______________________________________________________) Tj ET
-0.92 g 44 544.0 520 32 re f 0 g
-BT /B 10 Tf 1 0 0 1 50 560.0 Tm (03. Human accounts, root, and administrator groups) Tj ET
-0.8 w 49 515.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 523.0 Tm (D027) Tj ET
-BT /R 9 Tf 1 0 0 1 100 523.0 Tm (Inventory /etc/passwd entries and likely human users) Tj ET
-BT /R 7 Tf 1 0 0 1 535 523.0 Tm (N/A) Tj ET
-0.8 w 49 495.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 503.0 Tm (D028) Tj ET
-BT /R 9 Tf 1 0 0 1 100 503.0 Tm (Compare local human accounts with the README) Tj ET
-BT /R 7 Tf 1 0 0 1 535 503.0 Tm (N/A) Tj ET
-0.8 w 49 475.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 483.0 Tm (D029) Tj ET
-BT /R 9 Tf 1 0 0 1 100 483.0 Tm (Identify any additional UID 0 account) Tj ET
-BT /R 7 Tf 1 0 0 1 535 483.0 Tm (N/A) Tj ET
-0.8 w 49 455.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 463.0 Tm (D030) Tj ET
-BT /R 9 Tf 1 0 0 1 100 463.0 Tm (Inspect root account password-lock status) Tj ET
-BT /R 7 Tf 1 0 0 1 535 463.0 Tm (N/A) Tj ET
-0.8 w 49 435.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 443.0 Tm (D031) Tj ET
-BT /R 9 Tf 1 0 0 1 100 443.0 Tm (Confirm the system's root-versus-sudo administration design) Tj ET
-BT /R 7 Tf 1 0 0 1 535 443.0 Tm (N/A) Tj ET
-0.8 w 49 415.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 423.0 Tm (D032) Tj ET
-BT /R 9 Tf 1 0 0 1 100 423.0 Tm (Inspect sudo group members) Tj ET
-BT /R 7 Tf 1 0 0 1 535 423.0 Tm (N/A) Tj ET
-0.8 w 49 395.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 403.0 Tm (D033) Tj ET
-BT /R 9 Tf 1 0 0 1 100 403.0 Tm (Inspect adm group members) Tj ET
-BT /R 7 Tf 1 0 0 1 535 403.0 Tm (N/A) Tj ET
-0.8 w 49 375.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 383.0 Tm (D034) Tj ET
-BT /R 9 Tf 1 0 0 1 100 383.0 Tm (Inspect disk, shadow, docker, lxd and libvirt group members if present) Tj ET
-BT /R 7 Tf 1 0 0 1 535 383.0 Tm (N/A) Tj ET
-0.8 w 49 355.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 363.0 Tm (D035) Tj ET
-BT /R 9 Tf 1 0 0 1 100 363.0 Tm (Inspect sudoers and sudoers.d authorization rules) Tj ET
-BT /R 7 Tf 1 0 0 1 535 363.0 Tm (N/A) Tj ET
-0.8 w 49 335.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 343.0 Tm (D036) Tj ET
-BT /R 9 Tf 1 0 0 1 100 343.0 Tm (Check for NOPASSWD or unsafe wildcard sudo grants) Tj ET
-BT /R 7 Tf 1 0 0 1 535 343.0 Tm (N/A) Tj ET
-0.8 w 49 315.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 323.0 Tm (D037) Tj ET
-BT /R 9 Tf 1 0 0 1 100 323.0 Tm (Validate sudo policy syntax with visudo -c) Tj ET
-BT /R 7 Tf 1 0 0 1 535 323.0 Tm (N/A) Tj ET
-0.8 w 49 295.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 303.0 Tm (D038) Tj ET
-BT /R 9 Tf 1 0 0 1 100 303.0 Tm (Review each normal user's login shell) Tj ET
-BT /R 7 Tf 1 0 0 1 535 303.0 Tm (N/A) Tj ET
-0.8 w 49 275.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 283.0 Tm (D039) Tj ET
-BT /R 9 Tf 1 0 0 1 100 283.0 Tm (Identify unexpected human accounts with a service-like UID) Tj ET
-BT /R 7 Tf 1 0 0 1 535 283.0 Tm (N/A) Tj ET
-0.8 w 49 255.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 263.0 Tm (D040) Tj ET
-BT /R 9 Tf 1 0 0 1 100 263.0 Tm (Check missing README-authorized users) Tj ET
-BT /R 7 Tf 1 0 0 1 535 263.0 Tm (N/A) Tj ET
-0.8 w 49 235.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 243.0 Tm (D041) Tj ET
-BT /R 9 Tf 1 0 0 1 100 243.0 Tm (Lock only a confirmed unauthorized login after evidence is saved) Tj ET
-BT /R 7 Tf 1 0 0 1 535 243.0 Tm (N/A) Tj ET
-0.8 w 49 215.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 223.0 Tm (D042) Tj ET
-BT /R 9 Tf 1 0 0 1 100 223.0 Tm (Remove only confirmed unauthorized privileged membership) Tj ET
-BT /R 7 Tf 1 0 0 1 535 223.0 Tm (N/A) Tj ET
-0.8 w 49 195.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 203.0 Tm (D043) Tj ET
-BT /R 9 Tf 1 0 0 1 100 203.0 Tm (Verify authorized sudo/root administration still works) Tj ET
-BT /R 7 Tf 1 0 0 1 535 203.0 Tm (N/A) Tj ET
-0.8 w 49 175.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 183.0 Tm (D044) Tj ET
-BT /R 9 Tf 1 0 0 1 100 183.0 Tm (Open a second authorized login after privilege changes) Tj ET
-BT /R 7 Tf 1 0 0 1 535 183.0 Tm (N/A) Tj ET
-BT /R 8 Tf 1 0 0 1 51 149.0 Tm (Notes / exceptions: ______________________________________________________) Tj ET
-0.92 g 44 101.0 520 32 re f 0 g
-BT /B 10 Tf 1 0 0 1 50 117.0 Tm (04. Password aging, quality, and PAM) Tj ET
-0.8 w 49 72.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 80.0 Tm (D045) Tj ET
-BT /R 9 Tf 1 0 0 1 100 80.0 Tm (Inspect login.defs password-aging defaults) Tj ET
-BT /R 7 Tf 1 0 0 1 535 80.0 Tm (N/A) Tj ET
-0.7 G 0.5 w 46 48 m 565 48 l S 0 g BT /R 8 Tf 1 0 0 1 49 34 Tm (CyberPatriot printable checklist - original guide unchanged) Tj ET BT /R 8 Tf 1 0 0 1 535 34 Tm (2/9) Tj ET
-endstream
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d05)
+>> /Border [ 0 0 0 ] /Rect [ 107 426 504 439.8 ] /Subtype /Link /Type /Annot
+>>
 endobj
 8 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 7 0 R >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d06)
+>> /Border [ 0 0 0 ] /Rect [ 107 395 504 408.8 ] /Subtype /Link /Type /Annot
+>>
 endobj
 9 0 obj
-<< /Length 6440 >>
-stream
-0.08 0.20 0.32 rg 0 760 612 32 re f 1 1 1 rg BT /B 11 Tf 1 0 0 1 45 771 Tm (DEBIAN CHECKLIST) Tj ET 0 g
-0.8 w 49 718.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 726.0 Tm (D046) Tj ET
-BT /R 9 Tf 1 0 0 1 100 726.0 Tm (Inspect each authorized user's actual aging with chage -l) Tj ET
-BT /R 7 Tf 1 0 0 1 535 726.0 Tm (N/A) Tj ET
-0.8 w 49 698.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 706.0 Tm (D047) Tj ET
-BT /R 9 Tf 1 0 0 1 100 706.0 Tm (Check password-required/empty-password status when applicable) Tj ET
-BT /R 7 Tf 1 0 0 1 535 706.0 Tm (N/A) Tj ET
-0.8 w 49 678.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 686.0 Tm (D048) Tj ET
-BT /R 9 Tf 1 0 0 1 100 686.0 Tm (Inspect common-auth PAM lines) Tj ET
-BT /R 7 Tf 1 0 0 1 535 686.0 Tm (N/A) Tj ET
-0.8 w 49 658.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 666.0 Tm (D049) Tj ET
-BT /R 9 Tf 1 0 0 1 100 666.0 Tm (Inspect common-password PAM lines) Tj ET
-BT /R 7 Tf 1 0 0 1 535 666.0 Tm (N/A) Tj ET
-0.8 w 49 638.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 646.0 Tm (D050) Tj ET
-BT /R 9 Tf 1 0 0 1 100 646.0 Tm (Check which PAM modules and auth profiles are actually installed) Tj ET
-BT /R 7 Tf 1 0 0 1 535 646.0 Tm (N/A) Tj ET
-0.8 w 49 618.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 626.0 Tm (D051) Tj ET
-BT /R 9 Tf 1 0 0 1 100 626.0 Tm (Inspect pam_pwquality usage and settings) Tj ET
-BT /R 7 Tf 1 0 0 1 535 626.0 Tm (N/A) Tj ET
-0.8 w 49 598.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 606.0 Tm (D052) Tj ET
-BT /R 9 Tf 1 0 0 1 100 606.0 Tm (Inspect password history integration if required) Tj ET
-BT /R 7 Tf 1 0 0 1 535 606.0 Tm (N/A) Tj ET
-0.8 w 49 578.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 586.0 Tm (D053) Tj ET
-BT /R 9 Tf 1 0 0 1 100 586.0 Tm (Inspect failed-login/lockout module integration if required) Tj ET
-BT /R 7 Tf 1 0 0 1 535 586.0 Tm (N/A) Tj ET
-0.8 w 49 558.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 566.0 Tm (D054) Tj ET
-BT /R 9 Tf 1 0 0 1 100 566.0 Tm (Check for unexpected pam_exec or pam_permit entries) Tj ET
-BT /R 7 Tf 1 0 0 1 535 566.0 Tm (N/A) Tj ET
-0.8 w 49 538.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 546.0 Tm (D055) Tj ET
-BT /R 9 Tf 1 0 0 1 100 546.0 Tm (Check packaged PAM file integrity with dpkg -V when appropriate) Tj ET
-BT /R 7 Tf 1 0 0 1 535 546.0 Tm (N/A) Tj ET
-0.8 w 49 518.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 526.0 Tm (D056) Tj ET
-BT /R 9 Tf 1 0 0 1 100 526.0 Tm (Preserve original common-auth before changes) Tj ET
-BT /R 7 Tf 1 0 0 1 535 526.0 Tm (N/A) Tj ET
-0.8 w 49 498.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 506.0 Tm (D057) Tj ET
-BT /R 9 Tf 1 0 0 1 100 506.0 Tm (Preserve original common-password before changes) Tj ET
-BT /R 7 Tf 1 0 0 1 535 506.0 Tm (N/A) Tj ET
-0.8 w 49 478.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 486.0 Tm (D058) Tj ET
-BT /R 9 Tf 1 0 0 1 100 486.0 Tm (Set user password aging only to README-required values) Tj ET
-BT /R 7 Tf 1 0 0 1 535 486.0 Tm (N/A) Tj ET
-0.8 w 49 458.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 466.0 Tm (D059) Tj ET
-BT /R 9 Tf 1 0 0 1 100 466.0 Tm (Set an authorized user's password interactively if required) Tj ET
-BT /R 7 Tf 1 0 0 1 535 466.0 Tm (N/A) Tj ET
-0.8 w 49 438.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 446.0 Tm (D060) Tj ET
-BT /R 9 Tf 1 0 0 1 100 446.0 Tm (Validate PAM integration before ending the current root session) Tj ET
-BT /R 7 Tf 1 0 0 1 535 446.0 Tm (N/A) Tj ET
-0.8 w 49 418.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 426.0 Tm (D061) Tj ET
-BT /R 9 Tf 1 0 0 1 100 426.0 Tm (Test a new authorized normal-user login) Tj ET
-BT /R 7 Tf 1 0 0 1 535 426.0 Tm (N/A) Tj ET
-0.8 w 49 398.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 406.0 Tm (D062) Tj ET
-BT /R 9 Tf 1 0 0 1 100 406.0 Tm (Test sudo elevation in a second session) Tj ET
-BT /R 7 Tf 1 0 0 1 535 406.0 Tm (N/A) Tj ET
-0.8 w 49 378.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 386.0 Tm (D063) Tj ET
-BT /R 9 Tf 1 0 0 1 100 386.0 Tm (Verify final chage and PAM settings against the requirement) Tj ET
-BT /R 7 Tf 1 0 0 1 535 386.0 Tm (N/A) Tj ET
-0.8 w 49 358.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 366.0 Tm (D064) Tj ET
-BT /R 9 Tf 1 0 0 1 100 366.0 Tm (Restore the exact PAM backup if authentication fails) Tj ET
-BT /R 7 Tf 1 0 0 1 535 366.0 Tm (N/A) Tj ET
-BT /R 8 Tf 1 0 0 1 51 332.0 Tm (Notes / exceptions: ______________________________________________________) Tj ET
-0.92 g 44 284.0 520 32 re f 0 g
-BT /B 10 Tf 1 0 0 1 50 300.0 Tm (05. Signed APT sources, packages and updates) Tj ET
-0.8 w 49 255.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 263.0 Tm (D065) Tj ET
-BT /R 9 Tf 1 0 0 1 100 263.0 Tm (Record the installed Debian release codename) Tj ET
-BT /R 7 Tf 1 0 0 1 535 263.0 Tm (N/A) Tj ET
-0.8 w 49 235.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 243.0 Tm (D066) Tj ET
-BT /R 9 Tf 1 0 0 1 100 243.0 Tm (Inspect active .list and deb822 .sources entries) Tj ET
-BT /R 7 Tf 1 0 0 1 535 243.0 Tm (N/A) Tj ET
-0.8 w 49 215.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 223.0 Tm (D067) Tj ET
-BT /R 9 Tf 1 0 0 1 100 223.0 Tm (Check configured Debian security suite for the installed release) Tj ET
-BT /R 7 Tf 1 0 0 1 535 223.0 Tm (N/A) Tj ET
-0.8 w 49 195.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 203.0 Tm (D068) Tj ET
-BT /R 9 Tf 1 0 0 1 100 203.0 Tm (Check apt repository signatures and any Trusted=yes bypass) Tj ET
-BT /R 7 Tf 1 0 0 1 535 203.0 Tm (N/A) Tj ET
-0.8 w 49 175.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 183.0 Tm (D069) Tj ET
-BT /R 9 Tf 1 0 0 1 100 183.0 Tm (Check for mixed Ubuntu/Mint/testing/unstable sources) Tj ET
-BT /R 7 Tf 1 0 0 1 535 183.0 Tm (N/A) Tj ET
-0.8 w 49 155.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 163.0 Tm (D070) Tj ET
-BT /R 9 Tf 1 0 0 1 100 163.0 Tm (Identify unknown repositories and their owner/purpose) Tj ET
-BT /R 7 Tf 1 0 0 1 535 163.0 Tm (N/A) Tj ET
-0.8 w 49 135.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 143.0 Tm (D071) Tj ET
-BT /R 9 Tf 1 0 0 1 100 143.0 Tm (Inspect held packages using apt-mark showhold) Tj ET
-BT /R 7 Tf 1 0 0 1 535 143.0 Tm (N/A) Tj ET
-0.8 w 49 115.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 123.0 Tm (D072) Tj ET
-BT /R 9 Tf 1 0 0 1 100 123.0 Tm (Check incomplete packages with dpkg --audit) Tj ET
-BT /R 7 Tf 1 0 0 1 535 123.0 Tm (N/A) Tj ET
-0.8 w 49 95.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 103.0 Tm (D073) Tj ET
-BT /R 9 Tf 1 0 0 1 100 103.0 Tm (Run apt update and investigate errors) Tj ET
-BT /R 7 Tf 1 0 0 1 535 103.0 Tm (N/A) Tj ET
-0.8 w 49 75.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 83.0 Tm (D074) Tj ET
-BT /R 9 Tf 1 0 0 1 100 83.0 Tm (Preview upgrades before applying them) Tj ET
-BT /R 7 Tf 1 0 0 1 535 83.0 Tm (N/A) Tj ET
-0.7 G 0.5 w 46 48 m 565 48 l S 0 g BT /R 8 Tf 1 0 0 1 49 34 Tm (CyberPatriot printable checklist - original guide unchanged) Tj ET BT /R 8 Tf 1 0 0 1 535 34 Tm (3/9) Tj ET
-endstream
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d07)
+>> /Border [ 0 0 0 ] /Rect [ 107 364 504 377.8 ] /Subtype /Link /Type /Annot
+>>
 endobj
 10 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 9 0 R >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d08)
+>> /Border [ 0 0 0 ] /Rect [ 107 333 504 346.8 ] /Subtype /Link /Type /Annot
+>>
 endobj
 11 0 obj
-<< /Length 5824 >>
-stream
-0.08 0.20 0.32 rg 0 760 612 32 re f 1 1 1 rg BT /B 11 Tf 1 0 0 1 45 771 Tm (DEBIAN CHECKLIST) Tj ET 0 g
-0.8 w 49 718.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 726.0 Tm (D075) Tj ET
-BT /R 9 Tf 1 0 0 1 100 726.0 Tm (Check if approved security updates are outstanding) Tj ET
-BT /R 7 Tf 1 0 0 1 535 726.0 Tm (N/A) Tj ET
-0.8 w 49 698.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 706.0 Tm (D076) Tj ET
-BT /R 9 Tf 1 0 0 1 100 706.0 Tm (Check unattended-upgrades package if the image requires it) Tj ET
-BT /R 7 Tf 1 0 0 1 535 706.0 Tm (N/A) Tj ET
-0.8 w 49 678.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 686.0 Tm (D077) Tj ET
-BT /R 9 Tf 1 0 0 1 100 686.0 Tm (Inspect automatic update timer and periodic configuration) Tj ET
-BT /R 7 Tf 1 0 0 1 535 686.0 Tm (N/A) Tj ET
-0.8 w 49 658.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 666.0 Tm (D078) Tj ET
-BT /R 9 Tf 1 0 0 1 100 666.0 Tm (Inspect supported Debian LTS coverage for relevant packages) Tj ET
-BT /R 7 Tf 1 0 0 1 535 666.0 Tm (N/A) Tj ET
-0.8 w 49 638.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 646.0 Tm (D079) Tj ET
-BT /R 9 Tf 1 0 0 1 100 646.0 Tm (Apply approved updates without performing a release upgrade) Tj ET
-BT /R 7 Tf 1 0 0 1 535 646.0 Tm (N/A) Tj ET
-0.8 w 49 618.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 626.0 Tm (D080) Tj ET
-BT /R 9 Tf 1 0 0 1 100 626.0 Tm (Recheck package state and required application functionality) Tj ET
-BT /R 7 Tf 1 0 0 1 535 626.0 Tm (N/A) Tj ET
-BT /R 8 Tf 1 0 0 1 51 592.0 Tm (Notes / exceptions: ______________________________________________________) Tj ET
-0.92 g 44 544.0 520 32 re f 0 g
-BT /B 10 Tf 1 0 0 1 50 560.0 Tm (06. Firewall and exposed network services) Tj ET
-0.8 w 49 515.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 523.0 Tm (D081) Tj ET
-BT /R 9 Tf 1 0 0 1 100 523.0 Tm (Inventory listening TCP services with ss) Tj ET
-BT /R 7 Tf 1 0 0 1 535 523.0 Tm (N/A) Tj ET
-0.8 w 49 495.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 503.0 Tm (D082) Tj ET
-BT /R 9 Tf 1 0 0 1 100 503.0 Tm (Inventory listening UDP services with ss) Tj ET
-BT /R 7 Tf 1 0 0 1 535 503.0 Tm (N/A) Tj ET
-0.8 w 49 475.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 483.0 Tm (D083) Tj ET
-BT /R 9 Tf 1 0 0 1 100 483.0 Tm (Inspect native nftables ruleset) Tj ET
-BT /R 7 Tf 1 0 0 1 535 483.0 Tm (N/A) Tj ET
-0.8 w 49 455.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 463.0 Tm (D084) Tj ET
-BT /R 9 Tf 1 0 0 1 100 463.0 Tm (Check whether nftables.service controls the firewall) Tj ET
-BT /R 7 Tf 1 0 0 1 535 463.0 Tm (N/A) Tj ET
-0.8 w 49 435.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 443.0 Tm (D085) Tj ET
-BT /R 9 Tf 1 0 0 1 100 443.0 Tm (Check whether UFW is installed and active) Tj ET
-BT /R 7 Tf 1 0 0 1 535 443.0 Tm (N/A) Tj ET
-0.8 w 49 415.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 423.0 Tm (D086) Tj ET
-BT /R 9 Tf 1 0 0 1 100 423.0 Tm (Identify any other firewall manager already in use) Tj ET
-BT /R 7 Tf 1 0 0 1 535 423.0 Tm (N/A) Tj ET
-0.8 w 49 395.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 403.0 Tm (D087) Tj ET
-BT /R 9 Tf 1 0 0 1 100 403.0 Tm (List README-required inbound service ports) Tj ET
-BT /R 7 Tf 1 0 0 1 535 403.0 Tm (N/A) Tj ET
-0.8 w 49 375.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 383.0 Tm (D088) Tj ET
-BT /R 9 Tf 1 0 0 1 100 383.0 Tm (Identify required management source addresses) Tj ET
-BT /R 7 Tf 1 0 0 1 535 383.0 Tm (N/A) Tj ET
-0.8 w 49 355.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 363.0 Tm (D089) Tj ET
-BT /R 9 Tf 1 0 0 1 100 363.0 Tm (Back up the actual firewall configuration before edits) Tj ET
-BT /R 7 Tf 1 0 0 1 535 363.0 Tm (N/A) Tj ET
-0.8 w 49 335.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 343.0 Tm (D090) Tj ET
-BT /R 9 Tf 1 0 0 1 100 343.0 Tm (Validate nftables config syntax when applicable) Tj ET
-BT /R 7 Tf 1 0 0 1 535 343.0 Tm (N/A) Tj ET
-0.8 w 49 315.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 323.0 Tm (D091) Tj ET
-BT /R 9 Tf 1 0 0 1 100 323.0 Tm (Ensure required SSH access remains possible before deny rules) Tj ET
-BT /R 7 Tf 1 0 0 1 535 323.0 Tm (N/A) Tj ET
-0.8 w 49 295.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 303.0 Tm (D092) Tj ET
-BT /R 9 Tf 1 0 0 1 100 303.0 Tm (Add only necessary service exceptions) Tj ET
-BT /R 7 Tf 1 0 0 1 535 303.0 Tm (N/A) Tj ET
-0.8 w 49 275.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 283.0 Tm (D093) Tj ET
-BT /R 9 Tf 1 0 0 1 100 283.0 Tm (Apply reviewed firewall policy only with recovery access) Tj ET
-BT /R 7 Tf 1 0 0 1 535 283.0 Tm (N/A) Tj ET
-0.8 w 49 255.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 263.0 Tm (D094) Tj ET
-BT /R 9 Tf 1 0 0 1 100 263.0 Tm (Verify effective rules after changes) Tj ET
-BT /R 7 Tf 1 0 0 1 535 263.0 Tm (N/A) Tj ET
-0.8 w 49 235.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 243.0 Tm (D095) Tj ET
-BT /R 9 Tf 1 0 0 1 100 243.0 Tm (Test required service connections from an authorized client) Tj ET
-BT /R 7 Tf 1 0 0 1 535 243.0 Tm (N/A) Tj ET
-0.8 w 49 215.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 223.0 Tm (D096) Tj ET
-BT /R 9 Tf 1 0 0 1 100 223.0 Tm (Restore the old specific rule/config if access breaks) Tj ET
-BT /R 7 Tf 1 0 0 1 535 223.0 Tm (N/A) Tj ET
-BT /R 8 Tf 1 0 0 1 51 189.0 Tm (Notes / exceptions: ______________________________________________________) Tj ET
-0.92 g 44 141.0 520 32 re f 0 g
-BT /B 10 Tf 1 0 0 1 50 157.0 Tm (07. SSH authentication, ports and authorized keys) Tj ET
-0.8 w 49 112.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 120.0 Tm (D097) Tj ET
-BT /R 9 Tf 1 0 0 1 100 120.0 Tm (Check whether openssh-server is installed and required) Tj ET
-BT /R 7 Tf 1 0 0 1 535 120.0 Tm (N/A) Tj ET
-0.8 w 49 92.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 100.0 Tm (D098) Tj ET
-BT /R 9 Tf 1 0 0 1 100 100.0 Tm (Check ssh service status and startup state) Tj ET
-BT /R 7 Tf 1 0 0 1 535 100.0 Tm (N/A) Tj ET
-0.8 w 49 72.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 80.0 Tm (D099) Tj ET
-BT /R 9 Tf 1 0 0 1 100 80.0 Tm (Check ssh.socket status if used) Tj ET
-BT /R 7 Tf 1 0 0 1 535 80.0 Tm (N/A) Tj ET
-0.7 G 0.5 w 46 48 m 565 48 l S 0 g BT /R 8 Tf 1 0 0 1 49 34 Tm (CyberPatriot printable checklist - original guide unchanged) Tj ET BT /R 8 Tf 1 0 0 1 535 34 Tm (4/9) Tj ET
-endstream
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d09)
+>> /Border [ 0 0 0 ] /Rect [ 107 302 504 315.8 ] /Subtype /Link /Type /Annot
+>>
 endobj
 12 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 11 0 R >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d10)
+>> /Border [ 0 0 0 ] /Rect [ 107 271 504 284.8 ] /Subtype /Link /Type /Annot
+>>
 endobj
 13 0 obj
-<< /Length 6335 >>
-stream
-0.08 0.20 0.32 rg 0 760 612 32 re f 1 1 1 rg BT /B 11 Tf 1 0 0 1 45 771 Tm (DEBIAN CHECKLIST) Tj ET 0 g
-0.8 w 49 718.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 726.0 Tm (D100) Tj ET
-BT /R 9 Tf 1 0 0 1 100 726.0 Tm (Record actual SSH listening interface and port) Tj ET
-BT /R 7 Tf 1 0 0 1 535 726.0 Tm (N/A) Tj ET
-0.8 w 49 698.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 706.0 Tm (D101) Tj ET
-BT /R 9 Tf 1 0 0 1 100 706.0 Tm (Inspect sshd_config and included snippets) Tj ET
-BT /R 7 Tf 1 0 0 1 535 706.0 Tm (N/A) Tj ET
-0.8 w 49 678.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 686.0 Tm (D102) Tj ET
-BT /R 9 Tf 1 0 0 1 100 686.0 Tm (Check PermitRootLogin effective value) Tj ET
-BT /R 7 Tf 1 0 0 1 535 686.0 Tm (N/A) Tj ET
-0.8 w 49 658.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 666.0 Tm (D103) Tj ET
-BT /R 9 Tf 1 0 0 1 100 666.0 Tm (Check PermitEmptyPasswords effective value) Tj ET
-BT /R 7 Tf 1 0 0 1 535 666.0 Tm (N/A) Tj ET
-0.8 w 49 638.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 646.0 Tm (D104) Tj ET
-BT /R 9 Tf 1 0 0 1 100 646.0 Tm (Check PasswordAuthentication effective value) Tj ET
-BT /R 7 Tf 1 0 0 1 535 646.0 Tm (N/A) Tj ET
-0.8 w 49 618.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 626.0 Tm (D105) Tj ET
-BT /R 9 Tf 1 0 0 1 100 626.0 Tm (Check PubkeyAuthentication and authorized client need) Tj ET
-BT /R 7 Tf 1 0 0 1 535 626.0 Tm (N/A) Tj ET
-0.8 w 49 598.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 606.0 Tm (D106) Tj ET
-BT /R 9 Tf 1 0 0 1 100 606.0 Tm (Check Match blocks that change settings by user or host) Tj ET
-BT /R 7 Tf 1 0 0 1 535 606.0 Tm (N/A) Tj ET
-0.8 w 49 578.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 586.0 Tm (D107) Tj ET
-BT /R 9 Tf 1 0 0 1 100 586.0 Tm (Search authorized_keys files for unexpected entries) Tj ET
-BT /R 7 Tf 1 0 0 1 535 586.0 Tm (N/A) Tj ET
-0.8 w 49 558.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 566.0 Tm (D108) Tj ET
-BT /R 9 Tf 1 0 0 1 100 566.0 Tm (Check ownership and permissions of relevant SSH keys) Tj ET
-BT /R 7 Tf 1 0 0 1 535 566.0 Tm (N/A) Tj ET
-0.8 w 49 538.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 546.0 Tm (D109) Tj ET
-BT /R 9 Tf 1 0 0 1 100 546.0 Tm (Back up the specific config before a change) Tj ET
-BT /R 7 Tf 1 0 0 1 535 546.0 Tm (N/A) Tj ET
-0.8 w 49 518.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 526.0 Tm (D110) Tj ET
-BT /R 9 Tf 1 0 0 1 100 526.0 Tm (Validate config syntax with sshd -t) Tj ET
-BT /R 7 Tf 1 0 0 1 535 526.0 Tm (N/A) Tj ET
-0.8 w 49 498.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 506.0 Tm (D111) Tj ET
-BT /R 9 Tf 1 0 0 1 100 506.0 Tm (Reload only the applicable SSH service after approved edits) Tj ET
-BT /R 7 Tf 1 0 0 1 535 506.0 Tm (N/A) Tj ET
-0.8 w 49 478.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 486.0 Tm (D112) Tj ET
-BT /R 9 Tf 1 0 0 1 100 486.0 Tm (Test a second SSH login before closing the first) Tj ET
-BT /R 7 Tf 1 0 0 1 535 486.0 Tm (N/A) Tj ET
-0.8 w 49 458.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 466.0 Tm (D113) Tj ET
-BT /R 9 Tf 1 0 0 1 100 466.0 Tm (Verify final effective settings and port listener) Tj ET
-BT /R 7 Tf 1 0 0 1 535 466.0 Tm (N/A) Tj ET
-0.8 w 49 438.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 446.0 Tm (D114) Tj ET
-BT /R 9 Tf 1 0 0 1 100 446.0 Tm (Restore backup from VM console if SSH access breaks) Tj ET
-BT /R 7 Tf 1 0 0 1 535 446.0 Tm (N/A) Tj ET
-BT /R 8 Tf 1 0 0 1 51 412.0 Tm (Notes / exceptions: ______________________________________________________) Tj ET
-0.92 g 44 364.0 520 32 re f 0 g
-BT /B 10 Tf 1 0 0 1 50 380.0 Tm (08. Required and unnecessary services) Tj ET
-0.8 w 49 335.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 343.0 Tm (D115) Tj ET
-BT /R 9 Tf 1 0 0 1 100 343.0 Tm (Inventory running systemd services) Tj ET
-BT /R 7 Tf 1 0 0 1 535 343.0 Tm (N/A) Tj ET
-0.8 w 49 315.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 323.0 Tm (D116) Tj ET
-BT /R 9 Tf 1 0 0 1 100 323.0 Tm (Inventory enabled service units) Tj ET
-BT /R 7 Tf 1 0 0 1 535 323.0 Tm (N/A) Tj ET
-0.8 w 49 295.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 303.0 Tm (D117) Tj ET
-BT /R 9 Tf 1 0 0 1 100 303.0 Tm (Inspect failed systemd units) Tj ET
-BT /R 7 Tf 1 0 0 1 535 303.0 Tm (N/A) Tj ET
-0.8 w 49 275.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 283.0 Tm (D118) Tj ET
-BT /R 9 Tf 1 0 0 1 100 283.0 Tm (Inspect active socket units and activation paths) Tj ET
-BT /R 7 Tf 1 0 0 1 535 283.0 Tm (N/A) Tj ET
-0.8 w 49 255.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 263.0 Tm (D119) Tj ET
-BT /R 9 Tf 1 0 0 1 100 263.0 Tm (Identify service dependencies and required client operations) Tj ET
-BT /R 7 Tf 1 0 0 1 535 263.0 Tm (N/A) Tj ET
-0.8 w 49 235.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 243.0 Tm (D120) Tj ET
-BT /R 9 Tf 1 0 0 1 100 243.0 Tm (Check Apache or Nginx if README-required) Tj ET
-BT /R 7 Tf 1 0 0 1 535 243.0 Tm (N/A) Tj ET
-0.8 w 49 215.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 223.0 Tm (D121) Tj ET
-BT /R 9 Tf 1 0 0 1 100 223.0 Tm (Check MariaDB/MySQL or PostgreSQL if README-required) Tj ET
-BT /R 7 Tf 1 0 0 1 535 223.0 Tm (N/A) Tj ET
-0.8 w 49 195.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 203.0 Tm (D122) Tj ET
-BT /R 9 Tf 1 0 0 1 100 203.0 Tm (Check Samba sharing if README-required) Tj ET
-BT /R 7 Tf 1 0 0 1 535 203.0 Tm (N/A) Tj ET
-0.8 w 49 175.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 183.0 Tm (D123) Tj ET
-BT /R 9 Tf 1 0 0 1 100 183.0 Tm (Check DNS or DHCP servers if README-required) Tj ET
-BT /R 7 Tf 1 0 0 1 535 183.0 Tm (N/A) Tj ET
-0.8 w 49 155.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 163.0 Tm (D124) Tj ET
-BT /R 9 Tf 1 0 0 1 100 163.0 Tm (Check FTP, mail or printing if README-required) Tj ET
-BT /R 7 Tf 1 0 0 1 535 163.0 Tm (N/A) Tj ET
-0.8 w 49 135.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 143.0 Tm (D125) Tj ET
-BT /R 9 Tf 1 0 0 1 100 143.0 Tm (Check listening ports against required services) Tj ET
-BT /R 7 Tf 1 0 0 1 535 143.0 Tm (N/A) Tj ET
-0.8 w 49 115.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 123.0 Tm (D126) Tj ET
-BT /R 9 Tf 1 0 0 1 100 123.0 Tm (Inspect unwanted legacy Telnet/TFTP/VNC services if installed) Tj ET
-BT /R 7 Tf 1 0 0 1 535 123.0 Tm (N/A) Tj ET
-0.8 w 49 95.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 103.0 Tm (D127) Tj ET
-BT /R 9 Tf 1 0 0 1 100 103.0 Tm (Inspect suspicious service ExecStart and User fields) Tj ET
-BT /R 7 Tf 1 0 0 1 535 103.0 Tm (N/A) Tj ET
-0.8 w 49 75.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 83.0 Tm (D128) Tj ET
-BT /R 9 Tf 1 0 0 1 100 83.0 Tm (Preserve configuration and evidence before service changes) Tj ET
-BT /R 7 Tf 1 0 0 1 535 83.0 Tm (N/A) Tj ET
-0.7 G 0.5 w 46 48 m 565 48 l S 0 g BT /R 8 Tf 1 0 0 1 49 34 Tm (CyberPatriot printable checklist - original guide unchanged) Tj ET BT /R 8 Tf 1 0 0 1 535 34 Tm (5/9) Tj ET
-endstream
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d11)
+>> /Border [ 0 0 0 ] /Rect [ 107 240 504 253.8 ] /Subtype /Link /Type /Annot
+>>
 endobj
 14 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 13 0 R >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d12)
+>> /Border [ 0 0 0 ] /Rect [ 107 209 504 222.8 ] /Subtype /Link /Type /Annot
+>>
 endobj
 15 0 obj
-<< /Length 5968 >>
-stream
-0.08 0.20 0.32 rg 0 760 612 32 re f 1 1 1 rg BT /B 11 Tf 1 0 0 1 45 771 Tm (DEBIAN CHECKLIST) Tj ET 0 g
-0.8 w 49 718.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 726.0 Tm (D129) Tj ET
-BT /R 9 Tf 1 0 0 1 100 726.0 Tm (Disable only confirmed unauthorized services) Tj ET
-BT /R 7 Tf 1 0 0 1 535 726.0 Tm (N/A) Tj ET
-0.8 w 49 698.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 706.0 Tm (D130) Tj ET
-BT /R 9 Tf 1 0 0 1 100 706.0 Tm (Verify every README-required role still performs its function) Tj ET
-BT /R 7 Tf 1 0 0 1 535 706.0 Tm (N/A) Tj ET
-0.8 w 49 678.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 686.0 Tm (D131) Tj ET
-BT /R 9 Tf 1 0 0 1 100 686.0 Tm (Restore the original startup/running state if needed) Tj ET
-BT /R 7 Tf 1 0 0 1 535 686.0 Tm (N/A) Tj ET
-BT /R 8 Tf 1 0 0 1 51 652.0 Tm (Notes / exceptions: ______________________________________________________) Tj ET
-0.92 g 44 604.0 520 32 re f 0 g
-BT /B 10 Tf 1 0 0 1 50 620.0 Tm (09. Software, games, media and installed applications) Tj ET
-0.8 w 49 575.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 583.0 Tm (D132) Tj ET
-BT /R 9 Tf 1 0 0 1 100 583.0 Tm (Inventory installed packages for explicitly prohibited software) Tj ET
-BT /R 7 Tf 1 0 0 1 535 583.0 Tm (N/A) Tj ET
-0.8 w 49 555.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 563.0 Tm (D133) Tj ET
-BT /R 9 Tf 1 0 0 1 100 563.0 Tm (Inspect games installed as GNOME packages if present) Tj ET
-BT /R 7 Tf 1 0 0 1 535 563.0 Tm (N/A) Tj ET
-0.8 w 49 535.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 543.0 Tm (D134) Tj ET
-BT /R 9 Tf 1 0 0 1 100 543.0 Tm (Inspect unauthorized network, password-cracking or remote tools) Tj ET
-BT /R 7 Tf 1 0 0 1 535 543.0 Tm (N/A) Tj ET
-0.8 w 49 515.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 523.0 Tm (D135) Tj ET
-BT /R 9 Tf 1 0 0 1 100 523.0 Tm (Check Firefox ESR or other README-required browsers) Tj ET
-BT /R 7 Tf 1 0 0 1 535 523.0 Tm (N/A) Tj ET
-0.8 w 49 495.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 503.0 Tm (D136) Tj ET
-BT /R 9 Tf 1 0 0 1 100 503.0 Tm (Inspect portable executables outside APT package inventory) Tj ET
-BT /R 7 Tf 1 0 0 1 535 503.0 Tm (N/A) Tj ET
-0.8 w 49 475.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 483.0 Tm (D137) Tj ET
-BT /R 9 Tf 1 0 0 1 100 483.0 Tm (Check relevant files in home, tmp and var/tmp) Tj ET
-BT /R 7 Tf 1 0 0 1 535 483.0 Tm (N/A) Tj ET
-0.8 w 49 455.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 463.0 Tm (D138) Tj ET
-BT /R 9 Tf 1 0 0 1 100 463.0 Tm (Find potentially prohibited media files without mass deletion) Tj ET
-BT /R 7 Tf 1 0 0 1 535 463.0 Tm (N/A) Tj ET
-0.8 w 49 435.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 443.0 Tm (D139) Tj ET
-BT /R 9 Tf 1 0 0 1 100 443.0 Tm (Preserve user or forensic files associated with a question) Tj ET
-BT /R 7 Tf 1 0 0 1 535 443.0 Tm (N/A) Tj ET
-0.8 w 49 415.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 423.0 Tm (D140) Tj ET
-BT /R 9 Tf 1 0 0 1 100 423.0 Tm (Preview APT purge dependencies before removing a package) Tj ET
-BT /R 7 Tf 1 0 0 1 535 423.0 Tm (N/A) Tj ET
-0.8 w 49 395.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 403.0 Tm (D141) Tj ET
-BT /R 9 Tf 1 0 0 1 100 403.0 Tm (Remove only a confirmed prohibited package or file) Tj ET
-BT /R 7 Tf 1 0 0 1 535 403.0 Tm (N/A) Tj ET
-0.8 w 49 375.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 383.0 Tm (D142) Tj ET
-BT /R 9 Tf 1 0 0 1 100 383.0 Tm (Verify package state and required applications afterward) Tj ET
-BT /R 7 Tf 1 0 0 1 535 383.0 Tm (N/A) Tj ET
-0.8 w 49 355.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 363.0 Tm (D143) Tj ET
-BT /R 9 Tf 1 0 0 1 100 363.0 Tm (Restore a mistakenly removed app with its configuration) Tj ET
-BT /R 7 Tf 1 0 0 1 535 363.0 Tm (N/A) Tj ET
-BT /R 8 Tf 1 0 0 1 51 329.0 Tm (Notes / exceptions: ______________________________________________________) Tj ET
-0.92 g 44 281.0 520 32 re f 0 g
-BT /B 10 Tf 1 0 0 1 50 297.0 Tm (10. File ownership, permissions and capabilities) Tj ET
-0.8 w 49 252.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 260.0 Tm (D144) Tj ET
-BT /R 9 Tf 1 0 0 1 100 260.0 Tm (Inspect /etc/passwd owner/group and file permissions) Tj ET
-BT /R 7 Tf 1 0 0 1 535 260.0 Tm (N/A) Tj ET
-0.8 w 49 232.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 240.0 Tm (D145) Tj ET
-BT /R 9 Tf 1 0 0 1 100 240.0 Tm (Inspect /etc/group owner/group and file permissions) Tj ET
-BT /R 7 Tf 1 0 0 1 535 240.0 Tm (N/A) Tj ET
-0.8 w 49 212.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 220.0 Tm (D146) Tj ET
-BT /R 9 Tf 1 0 0 1 100 220.0 Tm (Inspect /etc/shadow and /etc/gshadow access restrictions) Tj ET
-BT /R 7 Tf 1 0 0 1 535 220.0 Tm (N/A) Tj ET
-0.8 w 49 192.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 200.0 Tm (D147) Tj ET
-BT /R 9 Tf 1 0 0 1 100 200.0 Tm (Inspect /etc/sudoers and sudoers.d permissions) Tj ET
-BT /R 7 Tf 1 0 0 1 535 200.0 Tm (N/A) Tj ET
-0.8 w 49 172.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 180.0 Tm (D148) Tj ET
-BT /R 9 Tf 1 0 0 1 100 180.0 Tm (Search for world-writable files in /etc) Tj ET
-BT /R 7 Tf 1 0 0 1 535 180.0 Tm (N/A) Tj ET
-0.8 w 49 152.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 160.0 Tm (D149) Tj ET
-BT /R 9 Tf 1 0 0 1 100 160.0 Tm (Search for suspicious writable files in /usr/local or /opt) Tj ET
-BT /R 7 Tf 1 0 0 1 535 160.0 Tm (N/A) Tj ET
-0.8 w 49 132.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 140.0 Tm (D150) Tj ET
-BT /R 9 Tf 1 0 0 1 100 140.0 Tm (Inventory unusual SUID executables in relevant directories) Tj ET
-BT /R 7 Tf 1 0 0 1 535 140.0 Tm (N/A) Tj ET
-0.8 w 49 112.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 120.0 Tm (D151) Tj ET
-BT /R 9 Tf 1 0 0 1 100 120.0 Tm (Inventory unusual SGID executables in relevant directories) Tj ET
-BT /R 7 Tf 1 0 0 1 535 120.0 Tm (N/A) Tj ET
-0.8 w 49 92.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 100.0 Tm (D152) Tj ET
-BT /R 9 Tf 1 0 0 1 100 100.0 Tm (Check capability-bearing binaries if getcap is installed) Tj ET
-BT /R 7 Tf 1 0 0 1 535 100.0 Tm (N/A) Tj ET
-0.8 w 49 72.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 80.0 Tm (D153) Tj ET
-BT /R 9 Tf 1 0 0 1 100 80.0 Tm (Check home directory exposure for required users) Tj ET
-BT /R 7 Tf 1 0 0 1 535 80.0 Tm (N/A) Tj ET
-0.7 G 0.5 w 46 48 m 565 48 l S 0 g BT /R 8 Tf 1 0 0 1 49 34 Tm (CyberPatriot printable checklist - original guide unchanged) Tj ET BT /R 8 Tf 1 0 0 1 535 34 Tm (6/9) Tj ET
-endstream
+<<
+/Annots [ 3 0 R 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 
+  13 0 R 14 0 R ] /Contents 56 0 R /MediaBox [ 0 0 612 792 ] /Parent 55 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
 endobj
 16 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 15 0 R >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d13)
+>> /Border [ 0 0 0 ] /Rect [ 107 567.2 504 581 ] /Subtype /Link /Type /Annot
+>>
 endobj
 17 0 obj
-<< /Length 5689 >>
-stream
-0.08 0.20 0.32 rg 0 760 612 32 re f 1 1 1 rg BT /B 11 Tf 1 0 0 1 45 771 Tm (DEBIAN CHECKLIST) Tj ET 0 g
-0.8 w 49 718.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 726.0 Tm (D154) Tj ET
-BT /R 9 Tf 1 0 0 1 100 726.0 Tm (Compare suspicious binary ownership with dpkg package records) Tj ET
-BT /R 7 Tf 1 0 0 1 535 726.0 Tm (N/A) Tj ET
-0.8 w 49 698.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 706.0 Tm (D155) Tj ET
-BT /R 9 Tf 1 0 0 1 100 706.0 Tm (Record original owner/mode before any adjustment) Tj ET
-BT /R 7 Tf 1 0 0 1 535 706.0 Tm (N/A) Tj ET
-0.8 w 49 678.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 686.0 Tm (D156) Tj ET
-BT /R 9 Tf 1 0 0 1 100 686.0 Tm (Fix only a verified incorrect sensitive-file permission) Tj ET
-BT /R 7 Tf 1 0 0 1 535 686.0 Tm (N/A) Tj ET
-0.8 w 49 658.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 666.0 Tm (D157) Tj ET
-BT /R 9 Tf 1 0 0 1 100 666.0 Tm (Verify needed programs and normal login still work) Tj ET
-BT /R 7 Tf 1 0 0 1 535 666.0 Tm (N/A) Tj ET
-BT /R 8 Tf 1 0 0 1 51 632.0 Tm (Notes / exceptions: ______________________________________________________) Tj ET
-0.92 g 44 584.0 520 32 re f 0 g
-BT /B 10 Tf 1 0 0 1 50 600.0 Tm (11. Scheduled tasks, startup and persistence) Tj ET
-0.8 w 49 555.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 563.0 Tm (D158) Tj ET
-BT /R 9 Tf 1 0 0 1 100 563.0 Tm (Inspect root crontab) Tj ET
-BT /R 7 Tf 1 0 0 1 535 563.0 Tm (N/A) Tj ET
-0.8 w 49 535.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 543.0 Tm (D159) Tj ET
-BT /R 9 Tf 1 0 0 1 100 543.0 Tm (Inspect system crontab) Tj ET
-BT /R 7 Tf 1 0 0 1 535 543.0 Tm (N/A) Tj ET
-0.8 w 49 515.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 523.0 Tm (D160) Tj ET
-BT /R 9 Tf 1 0 0 1 100 523.0 Tm (Inspect scheduled entries in cron.d) Tj ET
-BT /R 7 Tf 1 0 0 1 535 523.0 Tm (N/A) Tj ET
-0.8 w 49 495.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 503.0 Tm (D161) Tj ET
-BT /R 9 Tf 1 0 0 1 100 503.0 Tm (Inspect user crontabs relevant to the question) Tj ET
-BT /R 7 Tf 1 0 0 1 535 503.0 Tm (N/A) Tj ET
-0.8 w 49 475.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 483.0 Tm (D162) Tj ET
-BT /R 9 Tf 1 0 0 1 100 483.0 Tm (Inspect enabled systemd units) Tj ET
-BT /R 7 Tf 1 0 0 1 535 483.0 Tm (N/A) Tj ET
-0.8 w 49 455.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 463.0 Tm (D163) Tj ET
-BT /R 9 Tf 1 0 0 1 100 463.0 Tm (Inspect systemd timers) Tj ET
-BT /R 7 Tf 1 0 0 1 535 463.0 Tm (N/A) Tj ET
-0.8 w 49 435.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 443.0 Tm (D164) Tj ET
-BT /R 9 Tf 1 0 0 1 100 443.0 Tm (Inspect suspicious unit file and ExecStart command) Tj ET
-BT /R 7 Tf 1 0 0 1 535 443.0 Tm (N/A) Tj ET
-0.8 w 49 415.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 423.0 Tm (D165) Tj ET
-BT /R 9 Tf 1 0 0 1 100 423.0 Tm (Check service logs and execution times) Tj ET
-BT /R 7 Tf 1 0 0 1 535 423.0 Tm (N/A) Tj ET
-0.8 w 49 395.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 403.0 Tm (D166) Tj ET
-BT /R 9 Tf 1 0 0 1 100 403.0 Tm (Inspect shell profile and profile.d startup entries) Tj ET
-BT /R 7 Tf 1 0 0 1 535 403.0 Tm (N/A) Tj ET
-0.8 w 49 375.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 383.0 Tm (D167) Tj ET
-BT /R 9 Tf 1 0 0 1 100 383.0 Tm (Inspect suspicious PATH modifications and aliases) Tj ET
-BT /R 7 Tf 1 0 0 1 535 383.0 Tm (N/A) Tj ET
-0.8 w 49 355.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 363.0 Tm (D168) Tj ET
-BT /R 9 Tf 1 0 0 1 100 363.0 Tm (Inspect /etc/hosts for unexpected redirects) Tj ET
-BT /R 7 Tf 1 0 0 1 535 363.0 Tm (N/A) Tj ET
-0.8 w 49 335.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 343.0 Tm (D169) Tj ET
-BT /R 9 Tf 1 0 0 1 100 343.0 Tm (Map unexpected network listeners to processes) Tj ET
-BT /R 7 Tf 1 0 0 1 535 343.0 Tm (N/A) Tj ET
-0.8 w 49 315.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 323.0 Tm (D170) Tj ET
-BT /R 9 Tf 1 0 0 1 100 323.0 Tm (Preserve task/unit configuration and forensic evidence) Tj ET
-BT /R 7 Tf 1 0 0 1 535 323.0 Tm (N/A) Tj ET
-0.8 w 49 295.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 303.0 Tm (D171) Tj ET
-BT /R 9 Tf 1 0 0 1 100 303.0 Tm (Disable only a confirmed malicious scheduled entry) Tj ET
-BT /R 7 Tf 1 0 0 1 535 303.0 Tm (N/A) Tj ET
-0.8 w 49 275.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 283.0 Tm (D172) Tj ET
-BT /R 9 Tf 1 0 0 1 100 283.0 Tm (Verify unwanted persistence no longer activates) Tj ET
-BT /R 7 Tf 1 0 0 1 535 283.0 Tm (N/A) Tj ET
-0.8 w 49 255.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 263.0 Tm (D173) Tj ET
-BT /R 9 Tf 1 0 0 1 100 263.0 Tm (Restore any required job or service mistakenly disabled) Tj ET
-BT /R 7 Tf 1 0 0 1 535 263.0 Tm (N/A) Tj ET
-BT /R 8 Tf 1 0 0 1 51 229.0 Tm (Notes / exceptions: ______________________________________________________) Tj ET
-0.92 g 44 181.0 520 32 re f 0 g
-BT /B 10 Tf 1 0 0 1 50 197.0 Tm (12. Logging, AppArmor and kernel security) Tj ET
-0.8 w 49 152.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 160.0 Tm (D174) Tj ET
-BT /R 9 Tf 1 0 0 1 100 160.0 Tm (Inspect journald boot history and log retention) Tj ET
-BT /R 7 Tf 1 0 0 1 535 160.0 Tm (N/A) Tj ET
-0.8 w 49 132.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 140.0 Tm (D175) Tj ET
-BT /R 9 Tf 1 0 0 1 100 140.0 Tm (Check relevant authentication events) Tj ET
-BT /R 7 Tf 1 0 0 1 535 140.0 Tm (N/A) Tj ET
-0.8 w 49 112.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 120.0 Tm (D176) Tj ET
-BT /R 9 Tf 1 0 0 1 100 120.0 Tm (Check journal error and warning events) Tj ET
-BT /R 7 Tf 1 0 0 1 535 120.0 Tm (N/A) Tj ET
-0.8 w 49 92.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 100.0 Tm (D177) Tj ET
-BT /R 9 Tf 1 0 0 1 100 100.0 Tm (Check whether rsyslog is installed and required) Tj ET
-BT /R 7 Tf 1 0 0 1 535 100.0 Tm (N/A) Tj ET
-0.8 w 49 72.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 80.0 Tm (D178) Tj ET
-BT /R 9 Tf 1 0 0 1 100 80.0 Tm (Check whether auditd is installed and required) Tj ET
-BT /R 7 Tf 1 0 0 1 535 80.0 Tm (N/A) Tj ET
-0.7 G 0.5 w 46 48 m 565 48 l S 0 g BT /R 8 Tf 1 0 0 1 49 34 Tm (CyberPatriot printable checklist - original guide unchanged) Tj ET BT /R 8 Tf 1 0 0 1 535 34 Tm (7/9) Tj ET
-endstream
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d14)
+>> /Border [ 0 0 0 ] /Rect [ 107 536.2 504 550 ] /Subtype /Link /Type /Annot
+>>
 endobj
 18 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 17 0 R >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d15)
+>> /Border [ 0 0 0 ] /Rect [ 107 505.2 504 519 ] /Subtype /Link /Type /Annot
+>>
 endobj
 19 0 obj
-<< /Length 6384 >>
-stream
-0.08 0.20 0.32 rg 0 760 612 32 re f 1 1 1 rg BT /B 11 Tf 1 0 0 1 45 771 Tm (DEBIAN CHECKLIST) Tj ET 0 g
-0.8 w 49 718.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 726.0 Tm (D179) Tj ET
-BT /R 9 Tf 1 0 0 1 100 726.0 Tm (Check audit rules and disk/log volume before new rules) Tj ET
-BT /R 7 Tf 1 0 0 1 535 726.0 Tm (N/A) Tj ET
-0.8 w 49 698.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 706.0 Tm (D180) Tj ET
-BT /R 9 Tf 1 0 0 1 100 706.0 Tm (Check AppArmor service and module status) Tj ET
-BT /R 7 Tf 1 0 0 1 535 706.0 Tm (N/A) Tj ET
-0.8 w 49 678.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 686.0 Tm (D181) Tj ET
-BT /R 9 Tf 1 0 0 1 100 686.0 Tm (Inspect AppArmor enforcing/complain profiles) Tj ET
-BT /R 7 Tf 1 0 0 1 535 686.0 Tm (N/A) Tj ET
-0.8 w 49 658.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 666.0 Tm (D182) Tj ET
-BT /R 9 Tf 1 0 0 1 100 666.0 Tm (Investigate relevant AppArmor DENIED events) Tj ET
-BT /R 7 Tf 1 0 0 1 535 666.0 Tm (N/A) Tj ET
-0.8 w 49 638.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 646.0 Tm (D183) Tj ET
-BT /R 9 Tf 1 0 0 1 100 646.0 Tm (Check kernel ASLR setting) Tj ET
-BT /R 7 Tf 1 0 0 1 535 646.0 Tm (N/A) Tj ET
-0.8 w 49 618.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 626.0 Tm (D184) Tj ET
-BT /R 9 Tf 1 0 0 1 100 626.0 Tm (Check forwarding policy when the machine is not a router) Tj ET
-BT /R 7 Tf 1 0 0 1 535 626.0 Tm (N/A) Tj ET
-0.8 w 49 598.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 606.0 Tm (D185) Tj ET
-BT /R 9 Tf 1 0 0 1 100 606.0 Tm (Check redirects/source-routing settings if required) Tj ET
-BT /R 7 Tf 1 0 0 1 535 606.0 Tm (N/A) Tj ET
-0.8 w 49 578.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 586.0 Tm (D186) Tj ET
-BT /R 9 Tf 1 0 0 1 100 586.0 Tm (Check IPv6 role before changing IPv6 sysctl) Tj ET
-BT /R 7 Tf 1 0 0 1 535 586.0 Tm (N/A) Tj ET
-0.8 w 49 558.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 566.0 Tm (D187) Tj ET
-BT /R 9 Tf 1 0 0 1 100 566.0 Tm (Back up actual sysctl/profile files before changes) Tj ET
-BT /R 7 Tf 1 0 0 1 535 566.0 Tm (N/A) Tj ET
-0.8 w 49 538.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 546.0 Tm (D188) Tj ET
-BT /R 9 Tf 1 0 0 1 100 546.0 Tm (Verify required services after AppArmor/sysctl changes) Tj ET
-BT /R 7 Tf 1 0 0 1 535 546.0 Tm (N/A) Tj ET
-BT /R 8 Tf 1 0 0 1 51 512.0 Tm (Notes / exceptions: ______________________________________________________) Tj ET
-0.92 g 44 464.0 520 32 re f 0 g
-BT /B 10 Tf 1 0 0 1 50 480.0 Tm (13. Critical-server role checks \(when required\)) Tj ET
-0.8 w 49 435.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 443.0 Tm (D189) Tj ET
-BT /R 9 Tf 1 0 0 1 100 443.0 Tm (Record required server roles before changing their configurations) Tj ET
-BT /R 7 Tf 1 0 0 1 535 443.0 Tm (N/A) Tj ET
-0.8 w 49 415.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 423.0 Tm (D190) Tj ET
-BT /R 9 Tf 1 0 0 1 100 423.0 Tm (Back up actual configuration for each required role) Tj ET
-BT /R 7 Tf 1 0 0 1 535 423.0 Tm (N/A) Tj ET
-0.8 w 49 395.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 403.0 Tm (D191) Tj ET
-BT /R 9 Tf 1 0 0 1 100 403.0 Tm (Check Apache site and directory browsing policy) Tj ET
-BT /R 7 Tf 1 0 0 1 535 403.0 Tm (N/A) Tj ET
-0.8 w 49 375.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 383.0 Tm (D192) Tj ET
-BT /R 9 Tf 1 0 0 1 100 383.0 Tm (Validate Apache syntax before reload) Tj ET
-BT /R 7 Tf 1 0 0 1 535 383.0 Tm (N/A) Tj ET
-0.8 w 49 355.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 363.0 Tm (D193) Tj ET
-BT /R 9 Tf 1 0 0 1 100 363.0 Tm (Test required Apache site from an authorized client) Tj ET
-BT /R 7 Tf 1 0 0 1 535 363.0 Tm (N/A) Tj ET
-0.8 w 49 335.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 343.0 Tm (D194) Tj ET
-BT /R 9 Tf 1 0 0 1 100 343.0 Tm (Check Nginx server_tokens and autoindex if installed) Tj ET
-BT /R 7 Tf 1 0 0 1 535 343.0 Tm (N/A) Tj ET
-0.8 w 49 315.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 323.0 Tm (D195) Tj ET
-BT /R 9 Tf 1 0 0 1 100 323.0 Tm (Validate Nginx syntax before reload) Tj ET
-BT /R 7 Tf 1 0 0 1 535 323.0 Tm (N/A) Tj ET
-0.8 w 49 295.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 303.0 Tm (D196) Tj ET
-BT /R 9 Tf 1 0 0 1 100 303.0 Tm (Test required Nginx site and hostname) Tj ET
-BT /R 7 Tf 1 0 0 1 535 303.0 Tm (N/A) Tj ET
-0.8 w 49 275.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 283.0 Tm (D197) Tj ET
-BT /R 9 Tf 1 0 0 1 100 283.0 Tm (Check PHP web SAPI settings if applicable) Tj ET
-BT /R 7 Tf 1 0 0 1 535 283.0 Tm (N/A) Tj ET
-0.8 w 49 255.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 263.0 Tm (D198) Tj ET
-BT /R 9 Tf 1 0 0 1 100 263.0 Tm (Check MariaDB authentication and database privileges if required) Tj ET
-BT /R 7 Tf 1 0 0 1 535 263.0 Tm (N/A) Tj ET
-0.8 w 49 235.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 243.0 Tm (D199) Tj ET
-BT /R 9 Tf 1 0 0 1 100 243.0 Tm (Test required database query/application operation) Tj ET
-BT /R 7 Tf 1 0 0 1 535 243.0 Tm (N/A) Tj ET
-0.8 w 49 215.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 223.0 Tm (D200) Tj ET
-BT /R 9 Tf 1 0 0 1 100 223.0 Tm (Check vsftpd anonymous access if FTP is required) Tj ET
-BT /R 7 Tf 1 0 0 1 535 223.0 Tm (N/A) Tj ET
-0.8 w 49 195.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 203.0 Tm (D201) Tj ET
-BT /R 9 Tf 1 0 0 1 100 203.0 Tm (Test authorized FTP login and data transfer) Tj ET
-BT /R 7 Tf 1 0 0 1 535 203.0 Tm (N/A) Tj ET
-0.8 w 49 175.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 183.0 Tm (D202) Tj ET
-BT /R 9 Tf 1 0 0 1 100 183.0 Tm (Check Samba share definitions and filesystem permissions) Tj ET
-BT /R 7 Tf 1 0 0 1 535 183.0 Tm (N/A) Tj ET
-0.8 w 49 155.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 163.0 Tm (D203) Tj ET
-BT /R 9 Tf 1 0 0 1 100 163.0 Tm (Validate Samba config with testparm if installed) Tj ET
-BT /R 7 Tf 1 0 0 1 535 163.0 Tm (N/A) Tj ET
-0.8 w 49 135.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 143.0 Tm (D204) Tj ET
-BT /R 9 Tf 1 0 0 1 100 143.0 Tm (Test authorized Samba client read/write) Tj ET
-BT /R 7 Tf 1 0 0 1 535 143.0 Tm (N/A) Tj ET
-0.8 w 49 115.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 123.0 Tm (D205) Tj ET
-BT /R 9 Tf 1 0 0 1 100 123.0 Tm (Check required DNS zone/records and query behavior) Tj ET
-BT /R 7 Tf 1 0 0 1 535 123.0 Tm (N/A) Tj ET
-0.8 w 49 95.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 103.0 Tm (D206) Tj ET
-BT /R 9 Tf 1 0 0 1 100 103.0 Tm (Check required DHCP pool and client leases) Tj ET
-BT /R 7 Tf 1 0 0 1 535 103.0 Tm (N/A) Tj ET
-0.8 w 49 75.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 83.0 Tm (D207) Tj ET
-BT /R 9 Tf 1 0 0 1 100 83.0 Tm (Check mail server authentication and relay restrictions if required) Tj ET
-BT /R 7 Tf 1 0 0 1 535 83.0 Tm (N/A) Tj ET
-0.7 G 0.5 w 46 48 m 565 48 l S 0 g BT /R 8 Tf 1 0 0 1 49 34 Tm (CyberPatriot printable checklist - original guide unchanged) Tj ET BT /R 8 Tf 1 0 0 1 535 34 Tm (8/9) Tj ET
-endstream
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d16)
+>> /Border [ 0 0 0 ] /Rect [ 107 474.2 504 488 ] /Subtype /Link /Type /Annot
+>>
 endobj
 20 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 19 0 R >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d17)
+>> /Border [ 0 0 0 ] /Rect [ 107 443.2 504 457 ] /Subtype /Link /Type /Annot
+>>
 endobj
 21 0 obj
-<< /Length 4073 >>
-stream
-0.08 0.20 0.32 rg 0 760 612 32 re f 1 1 1 rg BT /B 11 Tf 1 0 0 1 45 771 Tm (DEBIAN CHECKLIST) Tj ET 0 g
-0.8 w 49 718.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 726.0 Tm (D208) Tj ET
-BT /R 9 Tf 1 0 0 1 100 726.0 Tm (Restore only a changed service config if a client test fails) Tj ET
-BT /R 7 Tf 1 0 0 1 535 726.0 Tm (N/A) Tj ET
-BT /R 8 Tf 1 0 0 1 51 692.0 Tm (Notes / exceptions: ______________________________________________________) Tj ET
-0.92 g 44 644.0 520 32 re f 0 g
-BT /B 10 Tf 1 0 0 1 50 660.0 Tm (14. Desktop and final verification) Tj ET
-0.8 w 49 615.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 623.0 Tm (D209) Tj ET
-BT /R 9 Tf 1 0 0 1 100 623.0 Tm (Identify current display manager and desktop environment) Tj ET
-BT /R 7 Tf 1 0 0 1 535 623.0 Tm (N/A) Tj ET
-0.8 w 49 595.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 603.0 Tm (D210) Tj ET
-BT /R 9 Tf 1 0 0 1 100 603.0 Tm (Check GNOME or actual desktop automatic login setting) Tj ET
-BT /R 7 Tf 1 0 0 1 535 603.0 Tm (N/A) Tj ET
-0.8 w 49 575.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 583.0 Tm (D211) Tj ET
-BT /R 9 Tf 1 0 0 1 100 583.0 Tm (Check screen lock after inactivity) Tj ET
-BT /R 7 Tf 1 0 0 1 535 583.0 Tm (N/A) Tj ET
-0.8 w 49 555.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 563.0 Tm (D212) Tj ET
-BT /R 9 Tf 1 0 0 1 100 563.0 Tm (Check lock on resume if the desktop provides it) Tj ET
-BT /R 7 Tf 1 0 0 1 535 563.0 Tm (N/A) Tj ET
-0.8 w 49 535.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 543.0 Tm (D213) Tj ET
-BT /R 9 Tf 1 0 0 1 100 543.0 Tm (Check unauthorized remote desktop or sharing) Tj ET
-BT /R 7 Tf 1 0 0 1 535 543.0 Tm (N/A) Tj ET
-0.8 w 49 515.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 523.0 Tm (D214) Tj ET
-BT /R 9 Tf 1 0 0 1 100 523.0 Tm (Check normal user login and sudo elevation) Tj ET
-BT /R 7 Tf 1 0 0 1 535 523.0 Tm (N/A) Tj ET
-0.8 w 49 495.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 503.0 Tm (D215) Tj ET
-BT /R 9 Tf 1 0 0 1 100 503.0 Tm (Reopen every forensic question and verify saved answers) Tj ET
-BT /R 7 Tf 1 0 0 1 535 503.0 Tm (N/A) Tj ET
-0.8 w 49 475.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 483.0 Tm (D216) Tj ET
-BT /R 9 Tf 1 0 0 1 100 483.0 Tm (Recheck users and privileged groups against README) Tj ET
-BT /R 7 Tf 1 0 0 1 535 483.0 Tm (N/A) Tj ET
-0.8 w 49 455.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 463.0 Tm (D217) Tj ET
-BT /R 9 Tf 1 0 0 1 100 463.0 Tm (Recheck firewall and required service clients) Tj ET
-BT /R 7 Tf 1 0 0 1 535 463.0 Tm (N/A) Tj ET
-0.8 w 49 435.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 443.0 Tm (D218) Tj ET
-BT /R 9 Tf 1 0 0 1 100 443.0 Tm (Recheck failed services and security logs) Tj ET
-BT /R 7 Tf 1 0 0 1 535 443.0 Tm (N/A) Tj ET
-0.8 w 49 415.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 423.0 Tm (D219) Tj ET
-BT /R 9 Tf 1 0 0 1 100 423.0 Tm (Recheck installed updates and held packages) Tj ET
-BT /R 7 Tf 1 0 0 1 535 423.0 Tm (N/A) Tj ET
-0.8 w 49 395.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 403.0 Tm (D220) Tj ET
-BT /R 9 Tf 1 0 0 1 100 403.0 Tm (Confirm unauthorized programs and persistence were addressed) Tj ET
-BT /R 7 Tf 1 0 0 1 535 403.0 Tm (N/A) Tj ET
-0.8 w 49 375.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 383.0 Tm (D221) Tj ET
-BT /R 9 Tf 1 0 0 1 100 383.0 Tm (Refresh scoring report and record final value) Tj ET
-BT /R 7 Tf 1 0 0 1 535 383.0 Tm (N/A) Tj ET
-0.8 w 49 355.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 363.0 Tm (D222) Tj ET
-BT /R 9 Tf 1 0 0 1 100 363.0 Tm (Record N/A items and reasons) Tj ET
-BT /R 7 Tf 1 0 0 1 535 363.0 Tm (N/A) Tj ET
-0.8 w 49 335.0 10 10 re S
-BT /B 8 Tf 1 0 0 1 67 343.0 Tm (D223) Tj ET
-BT /R 9 Tf 1 0 0 1 100 343.0 Tm (Save rollback notes and finish without unsafe reboot) Tj ET
-BT /R 7 Tf 1 0 0 1 535 343.0 Tm (N/A) Tj ET
-BT /R 8 Tf 1 0 0 1 51 309.0 Tm (Notes / exceptions: ______________________________________________________) Tj ET
-BT /B 9 Tf 1 0 0 1 50 287.0 Tm (FINAL REVIEW  -  required services tested / exceptions / reviewer:) Tj ET
-BT /R 8 Tf 1 0 0 1 50 262.0 Tm (_________________________________________________________________________________) Tj ET
-0.7 G 0.5 w 46 48 m 565 48 l S 0 g BT /R 8 Tf 1 0 0 1 49 34 Tm (CyberPatriot printable checklist - original guide unchanged) Tj ET BT /R 8 Tf 1 0 0 1 535 34 Tm (9/9) Tj ET
-endstream
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d18)
+>> /Border [ 0 0 0 ] /Rect [ 107 412.2 504 426 ] /Subtype /Link /Type /Annot
+>>
 endobj
 22 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents 21 0 R >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d19)
+>> /Border [ 0 0 0 ] /Rect [ 107 381.2 504 395 ] /Subtype /Link /Type /Annot
+>>
+endobj
+23 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d20)
+>> /Border [ 0 0 0 ] /Rect [ 107 350.2 504 364 ] /Subtype /Link /Type /Annot
+>>
+endobj
+24 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d21)
+>> /Border [ 0 0 0 ] /Rect [ 107 319.2 504 333 ] /Subtype /Link /Type /Annot
+>>
+endobj
+25 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d22)
+>> /Border [ 0 0 0 ] /Rect [ 107 288.2 504 302 ] /Subtype /Link /Type /Annot
+>>
+endobj
+26 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d23)
+>> /Border [ 0 0 0 ] /Rect [ 107 257.2 504 271 ] /Subtype /Link /Type /Annot
+>>
+endobj
+27 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d24)
+>> /Border [ 0 0 0 ] /Rect [ 107 226.2 504 240 ] /Subtype /Link /Type /Annot
+>>
+endobj
+28 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d25)
+>> /Border [ 0 0 0 ] /Rect [ 107 195.2 504 209 ] /Subtype /Link /Type /Annot
+>>
+endobj
+29 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d26)
+>> /Border [ 0 0 0 ] /Rect [ 107 164.2 504 178 ] /Subtype /Link /Type /Annot
+>>
+endobj
+30 0 obj
+<<
+/Annots [ 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 
+  26 0 R 27 0 R 28 0 R 29 0 R ] /Contents 57 0 R /MediaBox [ 0 0 612 792 ] /Parent 55 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+31 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d27)
+>> /Border [ 0 0 0 ] /Rect [ 107 567.2 504 581 ] /Subtype /Link /Type /Annot
+>>
+endobj
+32 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d28)
+>> /Border [ 0 0 0 ] /Rect [ 107 536.2 504 550 ] /Subtype /Link /Type /Annot
+>>
+endobj
+33 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d29)
+>> /Border [ 0 0 0 ] /Rect [ 107 505.2 504 519 ] /Subtype /Link /Type /Annot
+>>
+endobj
+34 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d30)
+>> /Border [ 0 0 0 ] /Rect [ 107 474.2 504 488 ] /Subtype /Link /Type /Annot
+>>
+endobj
+35 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d31)
+>> /Border [ 0 0 0 ] /Rect [ 107 443.2 504 457 ] /Subtype /Link /Type /Annot
+>>
+endobj
+36 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d32)
+>> /Border [ 0 0 0 ] /Rect [ 107 412.2 504 426 ] /Subtype /Link /Type /Annot
+>>
+endobj
+37 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d33)
+>> /Border [ 0 0 0 ] /Rect [ 107 381.2 504 395 ] /Subtype /Link /Type /Annot
+>>
+endobj
+38 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d34)
+>> /Border [ 0 0 0 ] /Rect [ 107 350.2 504 364 ] /Subtype /Link /Type /Annot
+>>
+endobj
+39 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d35)
+>> /Border [ 0 0 0 ] /Rect [ 107 319.2 504 333 ] /Subtype /Link /Type /Annot
+>>
+endobj
+40 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d36)
+>> /Border [ 0 0 0 ] /Rect [ 107 274.4 504 302 ] /Subtype /Link /Type /Annot
+>>
+endobj
+41 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d37)
+>> /Border [ 0 0 0 ] /Rect [ 107 248.6 504 262.4 ] /Subtype /Link /Type /Annot
+>>
+endobj
+42 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d38)
+>> /Border [ 0 0 0 ] /Rect [ 107 217.6 504 231.4 ] /Subtype /Link /Type /Annot
+>>
+endobj
+43 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Superdancer16/cyberpatriot2026/blob/main/Linux/Debian/debian.md#d39)
+>> /Border [ 0 0 0 ] /Rect [ 107 186.6 504 200.4 ] /Subtype /Link /Type /Annot
+>>
+endobj
+44 0 obj
+<<
+/Annots [ 31 0 R 32 0 R 33 0 R 34 0 R 35 0 R 36 0 R 37 0 R 38 0 R 39 0 R 40 0 R 
+  41 0 R 42 0 R 43 0 R ] /Contents 58 0 R /MediaBox [ 0 0 612 792 ] /Parent 55 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+45 0 obj
+<<
+/Filter [ /FlateDecode ] /Length 677
+>>
+stream
+xœ}ÕËjÛP…á¹ŸBÃ–Rœã}KÁri ƒ^hJç}’ºÄ²íAŞ¾{y…ôPJöş…tĞ7ÛÓ«ÛëÛ~sè¦_Çİê®º‡M¿ë~wWµ»¯›~Rfİz³:¼ÜşWÛå0™æá»çı¡noû‡İd>ï¦ßòáş0>wo.N×»ëúkùãx·ì÷ï/wOë·“é—q]ÇMÿøŸWîÃğT·µ?tg“Å¢[×‡üØ§åğy¹­İôßçş¼õıy¨İìt_ˆ^íÖu?,Wu\öu2?;[tó¸YLj¿şëY™óÌıÃêçr|y÷,¯EvizÖ´4­M[ÓŞt4}Şô‡¦/š¾lúªéë¦?6}ó§Kã/¿4şÒøKã/¿4şÒøKã/¿4şÒøKã/¿4şÒøgôÏNMlúsdÓŸ#›şÙôçÈ¦?G6ı9²éÏ‘MlúsdÓŸ#›şÙôçÈ¦?G6ı9&s¡_àú~¡_àú~¡_àú~¡_àú~¡_àú~¡_àú~¡_àú~¡_àú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~§ßáwú~§ßáwú~§ßáwú~§ßáwú~§ßáwú~§ßáwú~§ßáwú~§ßáwúş ?àúş ?àúş ?àúş ?àúş ?àúş ?àúş ?àúş ?àú_6ÄË&À®ÀÚ{]D«ã8æ:íÆÓâÁÊÙôõu}»§ğû"‘£©endstream
+endobj
+46 0 obj
+<<
+/Filter [ /FlateDecode ] /Length 18175 /Length1 35128
+>>
+stream
+xœí½\U8~Îœ™¹3sßÀ½pyàQDÑğ‘E$Äg>@¸
+\â¡™š¶½feššå#33×Hİ2S³¢¶‡nµi­™™›nm‘µıìE0ş¾çÌ½<ÌÚ¶ÚÇÿÿù1ÎÌ™™s¾çûş~ÏwD!dFËAã'¤¤M›¼æ^¸óì“J«KjåÉJ(Bx ìÎÒùêåO÷“âò`/*¯S}%7ï„øĞÇœª…å«~¿ín„x>4©Â[RÖknŞP„2¯†ç+à†åqÃ›pİ×=*ª®şî@j\øËª|¥%—İ7¡‘Eğüùê’«kÅ‡Å¾e…ÁµZSRí­‹»ÿc¸¾¡aéµ¾ú†'Ğ4„®«¥Ïkë¼µ‹K6×w!dxa~·	€Oa-Ì­ŸÉ;¨œ
+Œ!"ÏqüG¨æÂŸQû¥Gq"TSAyvR‘zá‚¢…àu†jüa1Â.\@úF˜MHÄ
+k-C¿ö#¤À¾"2 	ÉHAF˜ÁŒ,ÈŠlÈ‚P0
+AäD¡(¹P8Š@‘(
+E£À6Å¡xÔ¹QO”€z¡DÔõAI¨/JF)(õCi¨?€ÒÑ@4]†2Ğ`4EÃĞåh8ò L4DY(å Qh4ÊEcĞX”‡Æ¡|4 +P!š€ŠĞD4	MFSĞTàü•h:šf¢YŒ€rÜ—£ıèïĞ†6£V4q¨îÒó\„Zàùlèy#.‚s5¿qğ|)@p¸?š®‚–›ß‚÷£}è,Œ¾/FÓhoÆ)
+ëkáü…Áe )|5?ŒßÅ_Çï‚|9j‚c÷&¿_Ä¿Î/BS(f8î´Áñh·gaÎâ çşÃñ:<DxMxCÇpôÜp
+ş#ş§à)xŒú}cà*KÇçğG€ñô&™"(hZƒàj?:xŸE_¢z ¢Â1®p½€N£wà>Bs1Ç(ÒW8Ûhšœ99á˜bˆåË¹oQ¾ÛÊ}‹ã1[nÎ$Gøbşü­ğ¸ƒ9ÒŸÄpœN{Çğ:Àâ´XB?º-‚yZ¸¸½@ãAtè‚Ù¹éÜ"n:‰wâ}€1B7â|±a6Ö‰ëø)èåz“;ü(`ü¸İ.öC_ó"ú‚äáb~årÏ)ÄÆˆAh5c¸(AdZzŠĞ+	Ïéô’Ä(´šO î·$À7¼á2Èl´m+ñ^´íEõ@OD'FIª­‰sç–5y®˜¢¾<5¶oÒE—ªÍ 6¡‚&óBuï…Søaj“ÙDÜRï?ıcO÷M[0Eİ‹{egùÁfgÁÍ	S I¯à6ÜÏÎbÏè¬M‚şå7©¥êm¶ÛâßfóîK5][Í—[À(f?âqO`ƒˆ{>‰%áVG)ÍG[ú!ÛÑ–£-©ÁöX»;Ö[Î£¶zÑvV[m°|ûe˜ÈtÇÀáfĞ<AŒÇJîoGË%0'"ÅvthKZFF?”r¦­%ÇÚI,€± šı5­?®ĞÖÇÚ_ĞfâÍí‡µõºİ¼@¶“
+€Iñ‹öX|'0Ïñ¼H$[[Û{½ó :ÛãÙF*>{í3€*LwÎí@U¢püOëéçğ=‘¡†`«ñh‡LĞ
+»9&:*2"<,Ôd·Y-f“"Kº$ÃÅÕvôp(Å}è™´£Ca6ÿ1“Øàş$ÖËöø`¶§Ç²ÃM²¢K%'K°C{2GjMÅ'‹µo‹OkÇ£s´³¸°hßæ »jKñuÚÒcÚ¹w´ëğRº¿ƒƒáëÚ·kç@IÑFí-ACÀgößXï©ˆîˆ0{hHcT>L”“â9aµ¸*)tuØªˆ•A!I+!fôÂQ)H°ˆ½zØe‚}"‚	JCÕ4ÛÑæ¶£¡CÛB‡mk¶eÀ? °¹nŸo±}uÎ[Ph†ş((##Ç“dœ`Æ¡ö„dœ>`àpÜßWz74;BD±[àì¶_z’ˆÍxÉ'¾úOÆ~şÊWâÍe/{áŸª9ÿÍæQó¿˜<¹@{÷’±8d8‰½÷<ºûù£¥¸­wŠ {=óÔŞ-døìô!#µ'´OğˆY#AÓF\øĞğø##D˜ˆ"ıQ©'=ÂîrÃÂ"ÜèSòqk{=.>`Z´&2|ı W¿>2‘²,YûI1rÉê`{¯¹È>÷5¥›rÂv&íüĞ3ìí\*X—Á&|F÷©q8Nû§
+Òœ@v|\O`¸¾ş±]®C»ôûÊ7ztŞ¸QûŞ~{ß¾wŞiwŸ$¿ÿıò}Çí£ûèüüÑ£Çås‹êê-ª¯[´í/œ8q`ÿñ¶·DóñŞ}÷ÀãÛ×Õ/YR_·X×ëE>· ı=Q*è™jÂf£U–«$KI}“Sø>©VŒQ/œ˜`…xíNM0ÏûÊ!ˆ¾;ªï&Kì†¨Ã×[ÖğrBoÔGÎS{D…ôîa
+å± ‡ö6ÛMılm-ÍG¶Ø^:Ç”AW{Ó˜—Î|ı7`‘Çt%4Cç–å3hvœ€wmMÛ%%`4Ãsƒˆ¬ÄÊË²U±åcªAÄà]r”eŒLu£%Åèî9\nôÆ*ccSÆ¦NÃÓ¸‰†iÊ4ãÄ^Ó“§§NI›•V†*¹9†bC¥Ri,ë¹,-I6*	.cxBoc†1=25*5:=ÆÃ1æ&äöšŒ'sÓW&Ì!UFÇ<CÆ—ãA±"gÀ±	¯"Ü ¦İıÓœ¡ödÏ¤H˜Zƒ,‘¼6}€Y}¥Ø­M™]ùñï´ï´gVlîİK{ëÊçÍÜV0nb¿û2Gl_0²!œÒ.ÏÙYó¤vfv°:';NÜsznúÜÁ5GEiŸ¤&7Y{+eÁ¨úÍ‰‰ %ğy¸‰ù<‡GÁw¢å<ø;Âƒ¨«ka7ù]ôoÒ¾$<Ä33õºh‹á!‹ó2Úy›<dsZu»6æu{ré‚(µ Âkï¬½gåœ¸lÙRíËo0h~î«Ï´!'Ojƒõo‹ö%÷-ƒé1£-âC³A±‹ˆXÀ{¤µ JÀ%Ä:ƒ!œaË2øÁ‰kVŞ³Vûò~éäIüâg_iÃOœĞF~£ÃMä2xôÖr<½lf£"xpµŠI"ÂÃv“e}dRˆ,Ú	&²òFÙ,AiN{öPæ—(7šÓàÕ8lÆ70FHè‹	öşv7/jOâ1yÚîíÚ®<œÏÛñ8ş¹ßï\¾WÛ†§ì]¾ó÷ËŸÄS´mO2œCŞ}BàÁ—ÄylÈ@‘ñVAâQ§ˆ&:wÛĞfP÷óCáB ‡ó£·“79¥ıësí_sŠÀ·Ÿoi?Ï™Z8…Y­ä2ğõà©\ym	©T°\;zØÏ<€ü&®øæX¾^{]»7Ò±>¼Ÿû;zô÷ÚÎcÄ×u%€A±>®¡ıî”vRç)¬SØ\ÙŸBÛ8:®4)z÷7iˆ…	–ĞµÀ…\Ó±à§8Ğ0a’ÒÌÄyşp*$Ÿñœåıöœ}WMıÌì
+)~?ï	–wXÉÇzëš0ä4…ŠÎ 0˜‰)èêDS±­'˜İFÛP¬ŠììHvV.^<wîâEs!ÖÒŞÕk‡°'àØÃµà°³gµµ³ŒÃ´åZ5^‰ëq^©USú`$ğ€³‚zyd'Ïí–ĞNY
+Ã	
+°¸ÓÒ¬Sœv¥,±vå,öØ/p‘ö¾×à¢ï[°B^ÅÑß§k_3Şm†5á) /İîIDQ¼À‡bgX” ğn!Yî²w­çÑã\˜C@ÉéÀâ²½7¶É\4åiD.ºl*DÓê3:æ‡«n®ÅOO.´·³w(!È*„…†††Å¡¸Ğ¸°t”š6rBsÂ¬3ĞL1Ç,7Rû«<²\>w÷÷/p±¹9Ë§½}Íï´k°	'^û*€”"ŸqmVå²qyxtŸ¾-o]óÖŒÆ[/|ÈŸ{¡<OäØ,¯V0ïÕÕ1ODînŠ_/®It»BÍåìis’˜UN´µ¦mÑ=?ñš!h_ÏË£qŸëI=ÖõÁéz£Ödß}h;´}õ]UulÎÚ‡yhİæ»ï¼íÚgÖ}P±3ö6âNxnÕû¹İ8qà ¹¥å•ß^9cÒÌŞ‰8\UŸ=tı#,æMgëãcĞ2£‘Çš‰Åbv#b4ì0Y.c“y›Ä›BÀ‚é¶¤1±œ¡Ih_(¼?šË4QOÕÄÎ}©MÃ[=xÇ±cÚ½ísù5í+ÈÎ¶BíïÚØ†Ç [€u¬c‡yâxCÔªğÛjûª†]fîq´Ü¼&šÄ!êTb-¶s~Ûøe›v 6é ÌAÔ”mÇÉöùISÁÑàTíÚ»K¿[tÍ‰’;6mºcÂş*á˜vö#“Yûüü—Ú¹~i8%'çÖÆù·ôéKù³ğ‹Î­ö@ƒ<1Áh‡SÜiZm^eÛ·>rÛ$‡»ˆ;8ÜÓÃMíöŒí\3CŠõÜÛT¨]2¬Ç@ šÆPÕ9ÍÉõÂO¹×‹çÏÚV°ãmÄº+Ïb—ö’ö­vR{7âì9Ïs§¯÷ÿpG´–¾}İß¯ŸvşøÚ)|+®Äuø•ê&Øß9à©ˆ²=¡‚‹#ï"„sÀNi8ÁÈ`{OÏÁÁûuËÆvÆ3<F	z’t’C„Á±‹coå½íû´[¹„ö~Â±ãßóü>ğxK€?AÌ—Å£4ÊÓ+Ì”°‰;¢QS_°òè5©aÙDz„[{‡;zÊá	$ÜÚ3¶G*ø8Ê¢ @Šx¾åÍ|2ºsÌMÓ‡±º­êæ¡ö€„"8ĞØÉ½RÕĞP5¯®N[|Ëm8ÄlÅá·ß²æ~p‰ïûŞ¹ÿËÒéÓfÏ6½”[?¿¦¦±±Æ×¸4qûÒ/½xpéöÄŞîzÿÃß¿ë 8µ¸xêÔYÅTös6È>L—½ÁµCuî*~èâÛzçw¤ÛŠâÂÍLöÍmmgtBš=H×ÃAÅA2w\OÀ=2}[áCö¬uÓÎjálÀ=°G»MÛWy/õ–ƒR”—Çâ> ï´4l|÷8N›¯­ÑîÔ¦Æpç®¿şw7Üğ»ë¯gö|ù|1[ãEz,Ü6´›ß&
+–ŸÁ°Ä‹¥ÕóèvWj÷Ñ/Ö–h[! 18×A¬¥pèúÓí	– ÖÒ€»[!<[‚+‹ °…(¥G^?Èo!úR¸şÌ[t¸4/&œàÿºã±	4MÈÄ= ñš±¨ÙIˆÌ9p:N´%Í­šÀ‘#ÚíÉVüz~]Çñ8NN~ZÍèîIñ^0$–Ş°Å6K
+l;.pR«FN|úŞg?ÄG ?ø?à=f @:ğ	NÇ!ƒ¼H´jıZ´~­àÅ(.ËÁæbÀ¢P,íIˆ
+8^tYÑÑ¶»­«L›‚—Gß®Š‚ŒÃ]HæœÖÄEã8¶?J£?€h¨Ûø‚ÍÃbÙ²°[ÌJ£v`Å@ÀjîEí¾s=éÅ“®Ø_¾ğåç1ÊŸéÉê­ËÛ¯péìÁ¦'çŒ9îİëÏÎ¾jÆåcû>G«ºY[oğ	Á~Ç¡*Ï`“•HÍ×ßæ’#È^kÿTy¯Ë‘º×úÔ {O\‘ß@^¸fêzE'†÷ÊêÕ;qÀ°|š.@\M°iC_
+b‘Çn5Ÿ³ÏN³û—;ô˜Š»˜/¦ÖÑÓ¿HHï¯¯vzö 4³ì:ÔÉS#
+ùø¸	zŞ=°ğ‚®“ÁœâÉğÊiSçÎ›6¥¯‹¾qêwşòØÔ£ß\|çà!³´·6vïÃó¼e˜¬¼¶mê¼%Úñ5Ok{—-»é–k¯Åã÷|€k§íÓŞIà"İ¹âš…Ë—kÓFÿîå—[F]ß>6ø•ÊÏ½æ†aCfk¯üa•ö}Ùì936—Ì¹~Éœ{ Rã%‹oylÓì³×jÿĞR¾*‰	àƒĞÒ<%
+†(Q”(I@h›‹â	†]Š"<Q¢d…ç‰[áÑN‰_.rŠ,˜È"dlWÁ3šıuª1ºß–>ó¯ºïr‡¦GËÂ”e’R®,EKñRi©Ü Ü¦lP…íuØN)¶ )R1¹¥Ş²jÊås„QÒhy
+™ÊO&‹¤’/æˆÅ¦´_Ã7
+‹¤ùVş&á&éVy-¿ZX%­“Ÿ”–_C/â¹×ÏKGäãèmü6wÜpLzWNa‰‰Ål#|NûÖYÚ.¿Æ%jKÚ·áµ‡±MûB8ÖÚ‡ss…Ô®	Ú9É­À;	V4**ğ¸ƒĞÓÖƒâÓáËå§ÃDXLE›¬rXo Îh“Óa38]$üo-­ÙEİœ`ËHõÈ(Î—WÇãØŸVÙƒ=ëJ„eˆ[]9sæ•ÇşÚĞØĞøWnôâ[´÷´·Û¯ãFàA8´œ¬,Èw…ÖÜ^?»´¤D[È¹z<¿ü/G…cû_¯^Ë|J9Äéà\hˆ'Üd“‘“˜!ÜIl;åõdMxp_û„Û`5HòµfÛ‹:Ö©{R"fEpx†›­Ÿõä@_9SK f LŸû·%ÚíZŞƒ—ümî¼7êÿÔÒò§ú7æºoÂ^\7]6H{-7Kûöã´o³r™¾ŠŒ¯¡(Ùã@‡äåøSâœ
+úÚ’‘S&úÊ¼O€{©»
+\`»ßX1°(T_™ŠÀ1nØm-ß}ûYûWx5.ÂãT–—W^­5Á6—ßÕvÕ'§ŞÿÇ—4xµoyTûÆÛPBùxğ§#Jõ„ğ‡ÄƒÜ!´\:¤`A‰"bb¢lnÈ/õI›¹À\kD-ºíç­íuÜœöµÜ–ïO@wRûöít§ÏñÌ!£>{Çf(ú,ıaàÆZc7ğÀµ¥Ğí7ûeÛÊüüXÛîˆ7üéÈGFG¸ú™ú£”à¾bŸh˜R|'›Ùr6¿¨©´wÍŠöºÁ±ùeÍw—5M¤…Ö»´Wfß·
+Û.ùfñß¾ûâäĞ9‰ŸrS|99Lè•øA*ôQ9Ú…Ï?Ó4«ÇÑŒÂ×Œß—{‚¹CÒA-WDà„£v³Ä`èù¡ÀƒÖ’¬‚U´¬R¹x¿Á¬\Ä}|w­±¶¿LYÔşG.lx!0	ùçä†±5qÒSè9Îëç±MÖ¢±M¶¢+a™‡ç²©ú‚?i<B@Øû)Tê Î…åZ9ƒcD™`#‡‡„çÑr“ ‰Ø)2Ü ³¹Å¿²bŠL›= ?8L•é$ojGò‡^½¦Ú+’Óï¸‹W±µñuù@æAĞs2äP¼(Q:Œºö°5„oˆÓINÁ)ÚLCÉCk¸’Lf|dõb…¡Ø´”\mXj¨5İÈß$n7„&piÜi7V*â¦
+S¤YR1W.TKµÜÕàb—J·	Ë¥Ç¤àŒå8UXçxül{?âÒ¢Ûw2®ŸâbÛ‡µãòÚ÷tğÙ–€B=Fªó<vDDp6”×g‰ÆÌæû|06Î@}ƒ	ıÉÓŸ4Hn æ$z"œ¬Èx ¢ÈnÅÀ$;Œ‚,ŠØWú!0€6İõê<iî¨["’X_XÙú¢\æ¬’Uá†)Fv(}¸áÜhn<—gÈS&sSS•
+Îgğ)«¸»¤»äG¹&C“ÎcÖùNì"6Koì&ƒq:=d”4Iš*X*ğâ•æÊÅ–¥Ûäû¤0ˆ>Á”{tåÏXø	¸©IøïÚ½Ú¶óÚ6m¥p¬í4‰iíÃgµ îï÷wµ-öDÒ7p!qSâŸ“¸~¼¡ŸîGXaB§:£ËZ˜g´hmv€""£K¼ÂcÄIxªX`œƒ+Äbã>ü¤hqqá†Ë¹ş†\ Şc˜ÈM3”s•#=fït(Ú;¹\­¶Ÿf#Æ¨Íÿ>|’Xî¯'¥y‚ÅAh§i}Ğš0¹¯uéëèsQ=ÉcD®Ğ`›+Å5Ü%€o÷;Zu$ÚIyÓóÏ7=ñüóOà
+¼F«€ÇZm^Ë×ÚZ>ÕÚ0ÿiæq¨V¦­ÒVkex=‹çáõXÃb¸‚‚Q?Ó´Ó`Ü‰–ËÁf–l}y£†¢;@´aE¦]È)é4ó`«±‘g?·Gá~° øP£owÕ^sM-˜À'Ÿ¶··òµYÕeeU:?´cŒVf{ÂÍÎÈ¶Ó°­±DZlvõU÷åûD‚ËUuïÆœ$™P”Ëd‹J@)Q“LÌå¦bóÓğ‚fƒiªqªyjÈ”°¹ÆJóÕ&	ä$Äw0-„¾?~~®ˆÖVhåx-¬YõÎ«¸¯v·öaÓó÷ c#ğ\EYÌ½»M»wºÖ$òÀÜ/.è¼õÇlÄbv$ºÙ“ÎEº¢œ¡Î°¨ĞP§ÛåT‚ÑNYÜiZª8ƒÃˆ-Ò%"Ş¾=Ô&œF¥;+ 24Ão”ÏìT—…¿ş.!,’ÚfLDX„+<<""<r c 3Û‘íœä˜ä,ˆö:¼ÎâhkGåâbíëòĞàX‹;µ°²ráfm)—‡pğŠ»Æ/ñ¼©•?9èª™dø´9åS´ë´¯Û!2¿ôö½û-½N›‚ëk™ïZ	±µ/È-=âéÜ|H˜]1FÇğüïx!l§ßé^o_Ó+Z1ÆDP„ËbpÅõ²½×Ò|´…¾tËğWÔ Ÿ:k;Û‘¦zŠjqFTFtFL†:&zLÌuŠ2#jzôÌ˜™ê´Ø¹‘¾(_´/¦Bõ©5±ÆSƒyqÌbuqìjã}¦û£×Å¬W×Ån5n5m5oÚ½=f»º=¶×šŞhÄ*w=ìl±JÁzé"ç_[ôIÅm7LmÜòİŸµÚ[wj]±_{Ó•·¬úàu¬bË"Ì[µæA—å›vxÿ7ÿ˜³óÆåçäEÇ¦şy×©/ÜŒO°¶æ²µEEÔüe×\&À²wl“áĞÂÂ¡ÀB,«á§/uwyäÎ ®Åš][ªÙh~ó}>¿K ƒ ¶`‡Ú,ƒ…C–52Z$9•ÿ‚:¼IÚyêòSŸô×oÖó'}Ygõ[Ä™…·Ş¶¢íó°¾zF{Ü×uOoØğ4YÚvö‚ö*ˆ‡é4±õ’ˆ®÷$Z3æ¢0'ĞâD$â(èà¦X «t,°åùÒşe8àKÇìIBœS¹&÷CBq	ãC…I•F¡Qx4ÍgcÄÉx
+Y!ÙAÇ*øz|¾_ßş–¡rŸßÚG³Ã’VÒx‰«=cÄ(ˆ— ñRhT {y ànÈN(+„p\áLĞè0¹H*DF%“ÖyúWF2SùÉET†Wm2Òƒ©3±9¯i—®—¢ü0Q@{ˆ`lŠ[Qa¡v°0\è¯¤ÂæaÛLn¦P¢ìåPš`8¼,FÑääÂH(ïRˆn7%p½HßK€%£)Å2òƒ4>MHS©Rš< ènÉ%9üh![c¤ë¿iÜ42‘Ÿ(Š…†Biš<Ñ8ÃäC>ìãjH_ağJò<¥ÆXiò™ÒÕò|ãÕ¦[7J·šâö‘'ù½ÂÒAÓØ€d˜pà0_ÁázØ9\£mÔ²`ı}^ËY½À£;ÄIß÷wë2K âX.ù…'›¢Šr ‹r#2ÊQ’ŒèI‘!ØKQƒzHè—YQ¹axÅğYË`ÄÁ07+•”½ÓæšßkîÈ…ü²ê²4ï&²NQM‘ˆ•ˆ2’cˆMN!=eUJúË³H¼‚,“Ÿ%M²]æDÈBe%‚áC¤¥‚u3ßCtK}@®é|º4X)0{Ñ\Ñg~šûÿiŸlÓ™¦ÿ#mœ¨ù´‡´­Z5´,øÈLrğ½\k»ˆ5ãZ¹Z>Myv¡|Í)Vyzu·KÂIH¢ú,1»9?Xp¢Á9 ÅfÊ+c‹ÁïŠ‚~¥ºA½R9WÀƒÕ*°@…(NÜ¸7IÇƒIª2^ñ)T¹ˆ?9¶‡à‡!µ+Â[ÛÿÈ2ã.¤mcûí\£.{úã*–ÓAF@¨½J {Î-÷$‡Èi!ÜŠ
+¸”Ñ*‚K	v¬»¯à‰ˆQrpÉM¥$CnÌ!£¥ñÆId–Ñg´ês{l:­ç?j;E.kı”Ä¶AJù÷¶AÚÉ¿“Wtœè»æ(1„~-ä±ñÍâ®=kTbG6ú9Îá4öNÓ_À¤ïH›¸jí#ìj_)†œnİxú¢wÓww¾{pÌYÚ¿<ÉYŠ+¿«Öç½½‡Ñ¿‚9·ÀÜIÈ3C 9ÌŠlZL_ÈÂÎ}Û¾»´`ö/OÅtŞ×É6á,ó×a…ğ-7,€K>¬O–q<üÃägû‡V®Íù’ƒPÓşd@oq})H‹â‘Fë·–=”ı\
+]%=œŠ±é4½ÕN<ıfòç¸•b9ôË
+¿„^ä1¬%Ù_ÒU¼ˆ¿púó°y.³ºl*¦/qO8N¸=¼‡7k+Ärí|µOO¹ğ!ÿ"¿b’=àé-‹ÈcD}]Ü`yÃ®y-rCü«ö5&JÂÌ²Ù8,†˜C†ô¤¯  Ğ¦Ùõ„Vô·s_ŸËğç!y)	ÃÔa±ÃÆ©ãbg¨3bk á¸V½6¶6áõØÔb¯ş>ö€z Ö‘32Ú3!º ¦4º8æÆèe1+£ïŠÙ½1fWtSŒæ÷$Ã°å/£öˆíßíu!·¹öª+¯ğŞF+Â£÷\·ó8¶â¸·nº³ş¥‰õ7àlÆßæÉwwuâÍí×m-ŸñÚæ÷FNŸœŒí‘QŸ3ì€¼`&èŒòĞË<â&ÓV´É±ÆújÄCao¸Èˆ O˜I6‡ÛXÂ	‰[l²wtçR÷Œ.¦%­.ï<{Y œ@µ› ú…ëë-Z4fOãëXÑ¾~½qÏm.ÿhÛÆÛİ°áQîØìÚSZ;lOÍ˜½YÑõ™Ê+äåBƒ<áè0>Ê[›*›ìü¦PS¸a„…é^o;Îö 6+b)­µuæq¬æÒ¥òÆ§ç®¿ú‘GVİç)úıdíMm;¬S¦<ÆÓŞKK}üOë§ˆ‰Áƒ°¶A1ºM§ï A›Î¯ĞMè‹}“ğ†´Æò*~ˆ„ğÈÌyÂG‡P~Q¡®æÌù3-¶3übë?&UŠMÿ4'éÊÀ­ô„1»_×¾ÆÊë»7SşÕ-\HösS¾kÙ\:çb[îŒ¶W(éĞoAáéWšh¤'9ş‚åÃÒQaƒ	¿¶!èUÓšÈ'9Ì(‹3[‡D2›»¼¤£Ü;G+•QÃ£(šXı%W'ãT$è((mÏ˜×ßqÕgK–B®ù†ö8‹ã°„‡iw-(®øë_~íµ#³´–Ô~8‡â <X{~eù’Æš˜M–ƒÑH›€MÒ&o@YÄİ
+l@Y0›³­Æıó@æk¤áfhKÛĞæf½|&¾¤JcŞy„e†ex†QXÏ‡ãíıé²ü¥¼¡8Mû“¶n×®Ão‹!ŸÊÊ¿€Ú6’bîçq&[-G°ğA²½ĞXOÏH+AÃÎ£®AQ`ò«æİñ›‚ŞEo&d¶xêqHbÀ7P\Îè’Ö¾:G- îŞÅ½ı_ö’½‰Õß^d“.¯DÉVûí<6iÜ5Ôà1meséÌ=W6miñ-¾º¾vñâƒ³§ã‘­ßãÌé¥[ÛìÚ—Ú‡j,˜¾n·¬^·aËªÕ[€¿; .CQº'ÌÌ#¬œzÃñªí!æÌh”İl¶Úhù@·è¡-€7õn©{Š]Ë\ºŠ¦ÛôLĞí‡q’¶SÒÖ˜mÑÉµË¨	_ñdÍó¯pÛÛ'ùğÚ•5áñ	¿_Û~\iß6{Æ9İ¿ÀâAßå%Âªæ$ÚÍ?Ä	P²u{oé‘äb¹V^&ók™¸œÎ¢­ã‹¿ß(†hô7¸ûµÓˆ¬h˜ÇE«‡@Ş5=d$ÑŒÍ&d³1ğzÌd‹~{Gç±ÛkíËìú<!¢ÿCÿ|9òÄååyş9÷œşìÓé7‹ˆN¬ót!Ì« ;<!¬~¸=( š‘­{ñ- »ˆrl—8ÄKrÓÈqŠa+!.%óùùâ"Ã-äFşfávÃ²JX-Şoxš„;9§0XÊâF	c¤IÜidK^aWËÍK7s··K÷p÷	÷Kî¥DÀ¯ÇÛOrùZ¾6V['†´=ïÇº¿¥õÕiğË#ú)ôGÑîøş	X#µÂ2Á/Æ~1ä»İf·#dØşÅ*=‰ ™7 U4„YO¨oÄ“W£wG‚á†™$³8:Ä4:&Âeë©WrÁv£¨í¶¥ˆÿ3Ú¡CÏĞ¯GÓØG´ô½¨Ç“šPP›°,á®„Ç30Ó:S¿@ğ‹µë¾Òîÿ6¼ù¾¬gjŸ{U[ƒqN~¹ÓÖx
+çÔÂeÅˆÇæ4ì"[+ªÏ}Ø>‰m_0oÛ†öw¹Ñûæ=ú@ûq¾xË¬âZ>f3@ßÅ6³ûÒ6sæŸÛŒãŸØÌıwlğĞMÆïÇ Z÷ëë	7¡M¦Wiİo„5Œp¹¨î÷ä àá®QtŞõûŠ®%?î¹K–,h\¼¸Ô$–ë§´÷µ§ñ(²è±M›£;FÚËZl/ãËpl—é¸ìĞ&	3ï†x¢:ãİ«–5ø}²;
+b‡E½.‚íÌ™‹C»ƒşÜ ¸ª\åK—ô`ı¸ÂŞæö=¢²¥Kr@Ñ|E<ê¯'1mÔqóç.a 2×îˆ÷­k¢Xæâ¦K4àÖ%}éÊµà.Q™úêXn„Ş:ÀeaGHÖ}ó² }ÛûtåQà–¿ûºCŸHğÎù‹Ónå'"‡Œ÷Z^•wÑŒ$[5`jû8yCúåX³ÿeúÅªJZRf¤Ü¶Šò+{÷’ Ş½HŠÓñÄÃím|ñŞ/è¼s!ošó& ÷<³‰³FÇD¢A’^íÖëo,§
+9ì8¶ÁÎop¿ÚYƒ›Qh	1ÄëÅ>jn9Ó½
+÷Í²‚.õ3ırÙH«3eYVd£Ñd4ËV!>Ün·„Y“¤d9YI6&›’Í‰j†4D¢166•Ç(cŒcL£YMvŸ´OŞ§ì3î3í3»-¢Å`‘,²E1™‡'ÎJ”iı¡K‘w^üy^¤£_ğ¡õoÏ*/[2Ô¾ÕZ}Ÿ-™wº¡rnnõğÏo+}r¾/RSû§÷I6ÊñÛ½'>Ûœ‘šb–¢7?¼kG4åkÈs‹ğ ä,Õp‹ YÉ&;Ş-mBŠd”9ŒÀd)
+éòêŠÆ6±ÜÅÂr—æÎÜ¥¹…şN{—å	†Ó_"V›Õ^ÀG1WLtBi0q¬hJcçúã«´—Oß«9úÄ®]ÂƒÚóæÎt=qŸÀ_Îtp#ø‘/fï¬# ¡Á¦!o„®±áİA"‡‚­fû(ğm¶pİ>t·|&­Ó³E,£yt0è_­~‡êìíÈ_{nÄœÅî¾‹+şPıükx·£öJí³ä›DÄ÷Ü±–Kü~ãfæİ0‚4Zp>"zëâz éV<Õ­¸áçÕÓß"³±J­2LâÊ¹eÜ]ÜF®É¿‚íØ>`Û°¹Q(`Á8’„ó=QÜ‡$òÑ œA2øT)å`ˆŞ|±tµx3¾…Ü,Ü"®F«ñZ²–_%¬·‘'ñÓ¤Gg}1Âp(vâ9Ú(m_ÜÖJÄï7ê>a4ÄĞ( ß„wQ}q€^_@ë‹h}qÀÖO]²¾HV¿EiñoEUÒ¹t!UÅŠˆ³”*e©Â(À¦ …7•7`¡ğ¹êäB`İ$ØD€	’C§±'îÁõÅŞR¹‡ÑmJ±¤£t<€"I—™†[Fqz9q”4Ú4•Lâ'IWÊEÆ©¦Y–r®˜Ÿ-‹Å†b©L)66rµ|½P+Öj¥¥ÖBon•o2ŞnZa¹Wºßt—e+÷(ÙÊ?*<,=*o5n7HÄ'¥§M/áfò*ÿŠxŒ;NŞáßÎJ—ÿfüÄt%W¦ÿp¬ÇÆÓ÷À}`Ÿ®×Ø¯-Ñµ¾çÚ¾ßH¸6Í¯¿
+ÈÏˆzr~¬¾ØµÙYky|J1°ØØ½ØD!kæ£?¨8ş¾nD¶‘Y%)r2TIòäB2]Mªäzr|YF–Ë+äûĞ]ä.rŸ¸^Ş o$ËM„nÏÊt;D‘×å×å7Èä”|Jş€|@>—?—¿A_oÄr(&o’ˆÌEò‘R°c¡ó}¤
+š"PRÍYÜX~¬”¥øÌ7¡eÜ
+şVq…´L¹­âÖñkÅuÒjå±‰{–V¢zõ:ÿºtHy½Áâÿ"’ŞP>BpŸó‹ŸK(ß¡¯ÅÁzÑ3‚e¼ 5üG­
+/:û1^çmÚmßi7rÃ¸xmÎk?Õş­=HíÎk» ›ôŒ´F!+X™ÉL,ôëõ‹İz¹Yİ…³	HÙ ½KĞn›Õb”%ê“ÀÓÛBë"/ı#…ĞŒÀöË??&1˜Õ–N—EË¢^®»	œÖ½Ìmíéâ¶úİVe" aArb‡à†B±‡ÚØed 8ĞaÉ°f£l<†Œá³…lqçoânno1ßb¹[Kµæµ–mÜv²Ôò¨õx?ÙË7ÉMÊ³Æ§ÍO[^æ^3¿fyÅú6w–Ëèpm¬¯–†cø¸¾fÊµÄQî½öÊ	¡`í÷í÷ŸYõéà±1ú,Ÿ|—Ñ­pVšeEZ7DÍİd­Ïò¸[}öpÚÖg³¦r“•\¹a!7ßpƒa¥A5—l¸G`#ØŒ=I¢”b¤…Û1Ò,ãÒƒÒä€j,
+K’ÉÅH	”qÉ›í»¸ü6'—ßş_ÜÚ¾îjåÊØª¶‹ßë¤h¦§ŸËê0Šn9Üæˆ2
+j,Ar³ñ4jÆ8šƒrG¹L²"ôps!HuÙ«à¶zâ|Í™hæ¤ÿ
+ı*‰¾½ÌĞ¿eEÁQtü> ´ñ0Øû×(úA%¿ëø»/Wİ9lØU/¿{<{ùÄi5¾©—WŸnzîĞêÆS«<÷øéÉwn}àNWÄë·®˜Lyy-
+$FÑßuy’UI9Ş¦ÿ¦êaı÷£>úPŒúI¨½Å´w„Ód•"Œ—•T‚"š]@oüÖfûCîHW¸ä°âø …Ç8 U6òŒà´¶¡‡õ4‘ØbıóPFuªà'sP2î ÛIÉì¤» ”sÇÄi>ß´‰wät¥½zòŠ­ëïŒpİùÀÖ;'Ÿ~ü¹#«N5®>ô\ıæïNBXhÆ{@+"L(˜$ÂôHp4²Fë¿t´å½Û!Æxì 	LBOºÑee:M°Ct…swÏ[a‘ÖûgNÙ1{Ş.¸²èÕ¤GIáù‚ìÁ"!â°q:šcYíq3÷î¼íñı³¬C¿B1û”ãƒÖ73çoêÚvZÈs ¯„¸¿€Õø[ì7uß¥YøÿAçO1•s¯@ºÇğ}Ğât»p7Ú(ñh„ØŠqõè²5Á¾…OA‰ğü8QP5ğÃç79úÆçn4ö`ßû­°O‡ıAØ—ú¯—À>—ôGga¿Âìüú;Åèf±RDÚ/œBåâ8/Ğwñn¸Ş…ös­t¿°\ì÷¡Ÿákx÷EÀ_8©ŸÅDxöZ)4¬¥p`Jo¡ab” ¼v¡E8‚¦SZ(Îp¾æ&À>S(GS„}h§Õh
+µkïB;¸ƒt¿°_(ÔÛÒ$´Ş–êãh?ò%Œè|EÀ³Â c(C£…Dm¿Â‚ İ‚yz¦ôÃô=a+@èm\Œ?à^åşJld(¹	æŸÈßHÂOâoà¿¦	ë„OÄ,ññcÃC¹áÃ^Ã»Mš&‹ò…W
+”{•—”/yÆ›ŒÛgL#L3MgÌCÍ7™›-½-­¬³­Z¿¶½aŸkÿSPXĞà ¢ ùAk‚v	®	Ş"†…l9ï˜æxĞñ²“w–;op½,ôÚĞÃa‘aS\¼k¦kkxÏ1â¯‘F¶FMª‹:íÔõ“|Ô]L }6ä¡æ/|ÆÅÂ™²8Öİ[ƒÓümùÎ‡ş6û;› ˆ[ş6En‚¿- w­¿-"+÷˜¿-!;wÊß6Ò¿”ào›ƒèu³¿mA†¬ğ·Á·yÏß¶#~È—ˆ¾Ïƒt§²Ùi#'~Íßæ„?÷·	R±æoóHåúùÛ
+ãÊümEs·ûÛŠãñ·h0÷ÛìLÆúÛT1ÄíoÛsH³¿mGÒÑHäCµh!ªC•hª MQQ/TŠáœ†Raë­ÙĞCE# Oª‡½yQ	ªFIp7Õ@ÿdhe¢*ØTTØ«]yáì…1óáX=•Ÿ1ëÀY‹`¦ù0×\S½)%0æ_›1ZsaÜ$Ô=J¡o	ƒæe#JE*@©c-ô™p+¡Ÿ
+ã}0{	{¦ 4ÒW»°®rNEƒÚ«4QMƒ%¸:{¡:¢²¡¾¡Î[R¤æÖ”&«™UUj!íU¯zë½uó½eÉÊ†¤C‹JæWÏõÕÌQG”TüÈÀ,ïÜ’IjiEIÍo½ZRçU+kÔÚÆÙU•¥j™¯º¤²0ëNâF`=ÜÖO(©‹@L„FøªÊ~lˆÚÙ­Ë`õ™ÄdQô1ş¦Dú£AğÀ[W_é«QÓ’ûê9 ·ïÅp)Ø¾—Â¤œ× Á¯\Ê}5ÀÏbJÒ "ŒR`+óÃ˜0’a¬Îu v/ƒWÇ$àzaªhh¨œ’R@ç7&×ûëJ½å¾º9Şä/<Îé‚A@¡JıCÓ¡Ï¨’z™¢{FZ }©Zÿ6ÊJ!‚'¡OY	Ïj]Ì0(×êØjJêü‹8y1ÆØØÍŒ¶KÑ®«D	´ºrí‡nAøå›ò³\Íoïà.-ïNš+á‰ÂZìÕÂjÆëypÏøg¸PÊ
+¼j­Ó¸*Nì™×O×6K_êI~¹ëÒÒgÓuL×÷$†—I¿†¯õ°>ƒ 6øu¬Ò¯%†ÎiÅ³aq±>•²~Tuè´·»®Ë^fÿºîÅuÑ’8&9:¶Œë^¥0¦ÄOŸÂ¬ 4´šAi`Oü)‡V•ß’zuàØ9õiÿĞ_]ûéŒ<¡wj™Õ”Á¥lt ›2FAÓµÙğ´=ÕçP~b†$¿5—fŠÎ“L*˜Wjğs¦šİëJQ€†ºnZ©cÛÈx˜ÔE:´]Íä©ËZéâAêatÒĞ‘ÔAg
+ó *ƒ¬Ûƒ»ÒÏÕîÒÿiªœÓ±­íĞè†W§ÖuR´€ñ£úgÍ°†ræÕküz»ÌXÆt$v¦œ˜=J<½O@~å,é- ¡R6wÃ¸Òé`fE~ìJ ¢y†NtõEø¡'¨ş~k¨ïÖ7`+ëêºSÍ%s…ùæîº¦sC%%?!O‹‚ª_öÕìÜé?~,X$¢‘µÄOQr7NıÔXÊ“…şØ¢ÏNy^Îp,ókRÓÓº;:¦”§e]dŞUë´„EÄJæ3ªØ•ÒAQÃ”Ê«¦7æt‹«úLZÂ´G×İÀó§şŸÒÀRñSĞ©a%LF?ƒîó\ÌKá–ä—wWù#Ş\éNó³%Ì¯tÂÜ©ïĞÈ€½\=¼~?çeTfZÀ¨*cãã.ã:è¾x„ÏÑ6®‹–é6“wQ|™Íìİ××F¿ôd><­¼Ç¼°$mğÇÚ»6=z•0êíÑUî:Î;Ê%-¥‚yx•ëı8z™&ı˜|İ¥|w‹5Lî]ùu)®*]8×U†¿ÔVëıù»ê§$`mK¢™CUGîQçÑb-Óèypœã—˜©V)^õßé©~œªÙ~iğÇÃòNFÙlñ(®è<ãáªM†<²=Ë…{*äq…ğd\Ñ?y™Åä’ÉĞçqÌ'C›B&2X:ŒB8RØSá…­²kz5úç,:6Masd´	€ÙxhSØãànœ³ııèˆ‘pg"\Óö(D³P}>ú‡7‹˜íĞqÓ"¸ß9kw¬rÙŒÌÆÁU!ÀíJÿÈg.ƒGñObùmçûñÔ9WÈ SQÈæHÀ(]Ñ»á\ ı&0~f2šuló9ğ\§%›a KBÇh$ûc¢SYúgF‹èLEşIL”,6Î:–õÒ1ï—2mwBIöóRÇƒòRÇÌıy°©Œş"ö‡L©l2~ n@wF1o…qc"£/“ña<›aëG¹Hù™×¡q…]¤2’ñ‹ÊbÅfÊd™pIJĞºJçRÚ¡tÌ0ŠÑ—Í8•ÇzO >fCÿÜ;º>æ2ZGúy­ÃÔõ^×‰¼.ÜÉh¤’½fÍöëT&ã]w*¨œ&3ü;©Ğ%é?ìÂ³Néçû¥À§ˆÍ\t	®Lf¶˜Íze2YOè°‘f¿ãü˜OìĞ°N0Ñ¯Ÿã;0ëÎß€úıß¡Ã
+Ìİ]‚YLŸòüNèà†ŞCù	¸ºïÊ†¸VÊÖ9~»{äîš5vf£]óÎ¤.¾¶k& {áQ¬oõEı:ïê«%=fu®uºæn—ZaVÇz.Èz;³İwëk¢®YoËÏõ°¾#+ñ±<Ğ×‘™,`O;cz­¿vâë¶Î£3—°ØŸÔ1W uÂÒóÊ–-ĞÙê/ÁÍPÊV†µ,Şë³,`ífBékô÷¥÷¯¹h5¨ÿüPê%e åR™CWş×1y×ú×R•ŒÃ4ŸLöÃ­CuY'O(ôº[õERïÔ>
+m0º¸ª@y0§æeŒ×
+ÒkxtN…ù«@ë¿_uú­ÜÿKõ ¥[=èâÌëßWR.YRÿÃõ ågÕƒºgò¥]pê¬uzş¼
+ê¥*,Ê­®¤ş ®¤ü¿ºR—ºRg…áÿ›u%¥[„ıïÕ•”K¬ÖşêJÊ%ëJıgêJÊOÔş3u%ı«u¥Î·N¿e]©ÓŞº×•~,úşxuI_Ÿë™ÄÿZuIAİ«K—®nügªKÊOpWíÂÁÿí*“Âtì‡ÙÌ¾Ê¤üW™”‹ªLkİÿd•Iù§U&õ?VeRş…*“úo«2)Œ“ ê†­ÎíLxşŸ«)—”ù«v¤ü v¤ş×jGÊÖ:k@ÿşÚ‘ò/Ô~
+î¿·vğ¬?Q~XñQ~AÅ§k•æ·¬ø(¿ªâóÃ5Û/«ø(]*>?Uwø-*4?€ïA•…ÍC¯’ÊahÑïÚè—qÓ©½ê½^u¶·Ê· 1Yı_Á%«£ªÖVÔ«•Õµ¾ºo™Z^ç«V3ë¼óıæ`_İ5ê_İuFQ:gŸä­+QuÔ:>İSúşäòÃü~ö÷êE3WÖ+%jC]I™·º¤nê+¿Š¢xëª+ëÙ7t•õj…·ÎsÍ©+©Ò“€v †Çêæx“ÔŸZR³P­õÖÕÃ ßìàX%° D-¤èÙPáğ©´ÔW]İi‡†
+€\öÖÔ÷âKâX™ZR_ï+­,ù”2_icµ·¦¡¤âS^YBêE!²ê_yÃ`\"Ã¤Î[[ç+k,õ20e•@XåìÆ/ÅAé6 	Ä\ZÕXF1YPÙPákl dª+ıÑêtVØÆzèOÉIR«½”j…)H}ER—9’èœ)¾:µŞr€Ş•€ªŸü‹¦¦ÈØZÊèEg›hA(ÖP1”7ÖÕÀ„^6°Ì§Öû’ÔúÆÙs½¥ô¥¯ÜWÊF	*õÕ”UR:ê+J€+™í›ïeèZÄèP‚_ˆ¡^¿K¥RÛ©ú3µ¾¢¤ªJ™íõsĞ +)éF§¯ô¢N­öÕy/I¶Ú°°Ö[^%ëHuZ]²¬†—U–WRE+©j Õƒ -)+c”ë¬£ZRx5V•Ô)t¢2o}åœ†ÆİVaÕĞ’R ROGğ©¿x&
+R	ÃJª.À?&€G'4@¯¦j¡ZÙEÍJN—ş¬/mÔSFR¹ÌÃ:ç­cƒøêÊêÕ¸;Œ£s(qÔlãË@2y~{™íK¢PA”'ó}•ˆy¯n ‹QKjkÁ¼JfWyév€LJ§P*JÔŠ’z€è­éÆªuÚ]¦6Ö”ùîDUaÈéş”Të}UÔª™Ø¨JÔ*ê=ÀVkKJç•ÌÂÀk|
+UÕM©ºMPôV•S¤Fg«9ãó‹Ô	ãsŠ&gf«¹Ô‚Âñ“r³²³Ô¸Ì	p—¤NÎ-=~b‘
+=
+3ó‹¦ªãsÔÌü©êØÜü¬$5{JAaö„	ÊøB5w\A^n6ÜËÍ™71+7”:Æå/RórÇåĞ¢ñl¨Tnö
+l\váÈÑp™9"7/·hj’’“[”0¹B5S-È,,Ê91/³P-˜XX0~B6ÀÈ°ù¹ù9…0Kö¸l  _0µ0wÔè¢$T7“”¢ÂÌ¬ìq™…c“T 6H.TY—dÀ`¨Ù“èà	£3óòÔ¹EŠ
+³3ÇÑ¾”;£òÇËVrÆOÌÏÊ,ÊŸ¯ÈR2Gäeë¸)#ó2sÇ%©Y™ã2GQr“Ğn:9ìPè€QÙùÙ…™yIê„‚ì‘¹´|Ì-ÌYÄzïyİ‘ãó'd_1n@¿ÀIÊäÑÙl
+  şd˜1òó\
+§h|aQ*“s'd'©™…¹¨Dr
+ÇºTãs˜L~Ráåûñ¥2¢÷~¨Ğ‹ö˜•™ 'P4à†Ò­/hWöÕ¥ŞÚªÛ~ãÖ]#s£ºïLbZ«;PáQ5`¸ú=Ö„°–Å¢îİ:6ÇIºëeî´"‘îzËæ{ÁÖSWâ«S|Ô™,¨¬g–!°Ú§Ç<µ¾¤
+&ƒQÔŠX/ğ•%U0¬¾Ín¥‚am]%YPWÙ ÎD-i„»u•×øÃp?L1
+ÔN
+è,ÎAÇ¿Î[_Qªr¾·ja2ô­£±ŒaRYSî««ö“ÎØWÚ08*4¨sğ2_ƒâ«›“¬*
+Ë¸~uêôs?â·Éƒ=RI¤tæAê/Ìƒ”æA~'_Ê ÕbÆ%ÔÎ„Eù5¹’È•”ÿ\IÑåğoË•İ`U®¤ü†¹’Ò™+©¿0WRºå¿ WR~,WR~®¤tÉ•ºšo·t	â98‰ß*]Rüé’ú«Ò%¥ºlİø[§LJOıÕ)“ò›¦LŠ?eRyÊ¤\œ2©¿$eR.™2©ÿJÊ¤eN7f<E;sô/Ê”NÊMv¤²#õ×dGJ×ìHıEÙ‘rÉìHı5ÙUÖn†Ò‘ø(?šø¨ÿBâ£ütâ£şŒÄGa‰O÷ÜáŸ'4ş–4(ÉpJş5¿3˜Âêvó`Oaµ³2öV/™½_­…{İßşôo¦,¨œW™R	ÎêêäÚŠÚ¿ÇüE¿øÉ~™ı\øš†.ñ“y·÷D"ØìpìcîZá*9áç¿ÇúÑ6Á*{ƒc4ÌHp{‰\pŒ@Ñpgw\ìÆ¡ìèdGA€ê`W´Mp0k±£[ĞxneW´M°›ĞpÏÌî™Ñ!Äc6¢©p>!p\÷ŒXA=á}Bàè{ôÁ2)±£™Ø‘wİ—,dc‘Ñ%°#ÏzFÇî`vDKÈ…Ë‰¦‘¶ï“„6|ŸDZ5òİ·£„ï–oG‘oZÉ×ùJ#ç5ò!_jäùB#ŸG“sù¬E>ÓH‹BZ<ü§Ÿ(Â§iä…ü½•||·SøX#µ’¿µ’³pqV#g4ò¡Fşª‘Óù@#§4ò~+9ù^˜p²Œ¼FNlŒN”‘w»…w[Éq7ùË›ná/­ä·C„wœäíc6áírÌF¾eªä-#ù3ôøs+yà¿é&oÜkŞˆ'¯ÿ)Dx½'ùÓ‘ áO!äH9G‘×BÈ«¯<#¼ª‘W^!¼òyeÿ²çÂİÂË3ÈËşnò’F^,#ÍwÙ„f¼I×Ès9ôì`áP+yö÷Â³ƒÉÁáÂÁ4r`¿]8Nö?cöÛÉ3ûLÂ3V²ÏD†ÉÖÈ^<å O‘?hdFvkdW(yÂEšœäq€óx+Ù	§­ä÷Ğÿ÷dœv,!id{Oò¨F¶iälÕÈÃ
+Ù¢‘‡6[„‡4²ÙB6{øMÀ¨M­d#ÙM6ÀiC+yˆ0’< ‘õ÷?#¬×Èıëf÷?Cî_Æ¯[áÖÍ ë<üZ¬íX£‘û’Éj¸:Ús¬‚¡«Tr¯‰¬„[+Ç’{àtFî>Üí$wÙÈ
+7¹S#Ë5r‡Fn×Èm¹U#·ÜìnÑÈÍnr“FnÔÈiäúÕäw¹N#Ë\d©B®ÕÈ,ÖÈ¢VrM+Y¨‘ó·
+42+ilˆ[IC©o%uKÈU©õ%	¾$RÓJª[IU+™§‘¹©ÔHE©I¨H#s4RF¼eŠàÕH™BÊ<|élE(5‘Ù
+))v%«I1¶Å2K!352C#ÓázºF®œ!\©‘ip5-‚LÕÈ”V2Y#“àÚsa’F&j¤(šL!…W¸„ÂVr<¸ÂE
+Æ»„‚V2>ß.Œw‘|;MòÆ†y2vŒ]BÆäZ„1v’k!£[É¨œa”ƒä„ìV’5Ò"dYÉH‘éF´’L€™é&áVÁ£‘á—[„áVr¹…j†9ÉP3RFk$#„\¦‘AÁd`z¸0ĞMÒ„éá$ı?@1BÈ€e|ÿ4“Ğ?„ô÷ği&Ò/u«ĞO#© ?u+I1‘ä`Ò7i°Ğ·•$9ÜBÒ`Ò§Œô.#‰éå 	¡v!!šôT‰;šôˆôéMâí$™…¸Vk%±^!1
+‰&Q‘.!ÊM"­ÁB¤‹DîŸq7a&á®±Bøâ‚I]cI˜FBíÄ	³9[‰î9Ü$¤ŒÛIFìpm×ˆ­ŒX-6ÁL¬‡x‹X–ñfxbn%¦4bÒŒNb\Æ+f¢xxY#’FE5"(Dğğ|+!e„ƒQœŞË,`;Af‚÷â²—ã>ÿÿøAÿmş?QèÿƒÑmendstream
+endobj
+47 0 obj
+<<
+/Ascent 759.7656 /CapHeight 759.7656 /Descent -240.2344 /Flags 262148 /FontBBox [ -1069.336 -415.0391 1975.098 1175.293 ] /FontFile2 46 0 R 
+  /FontName /AAAAAA+DejaVuSans-Bold /ItalicAngle 0 /MissingWidth 600.0977 /StemV 165 /Type /FontDescriptor
+>>
+endobj
+48 0 obj
+<<
+/BaseFont /AAAAAA+DejaVuSans-Bold /FirstChar 0 /FontDescriptor 47 0 R /LastChar 127 /Name /F2+0 /Subtype /TrueType 
+  /ToUnicode 45 0 R /Type /Font /Widths [ 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 
+  600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 
+  600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 
+  600.0977 600.0977 348.1445 456.0547 520.9961 837.8906 695.8008 1001.953 872.0703 306.1523 
+  457.0312 457.0312 522.9492 837.8906 379.8828 415.0391 379.8828 365.2344 695.8008 695.8008 
+  695.8008 695.8008 695.8008 695.8008 695.8008 695.8008 695.8008 695.8008 399.9023 399.9023 
+  837.8906 837.8906 837.8906 580.0781 1000 773.9258 762.207 733.8867 830.0781 683.1055 
+  683.1055 820.8008 836.9141 372.0703 372.0703 774.9023 637.207 995.1172 836.9141 850.0977 
+  732.9102 850.0977 770.0195 720.2148 682.1289 812.0117 773.9258 1103.027 770.9961 724.1211 
+  725.0977 457.0312 365.2344 457.0312 837.8906 500 500 674.8047 715.8203 592.7734 
+  715.8203 678.2227 435.0586 715.8203 711.9141 342.7734 342.7734 665.0391 342.7734 1041.992 
+  711.9141 687.0117 715.8203 715.8203 493.1641 595.2148 478.0273 711.9141 651.8555 923.8281 
+  645.0195 651.8555 582.0312 711.9141 365.2344 711.9141 837.8906 600.0977 ]
+>>
+endobj
+49 0 obj
+<<
+/Filter [ /FlateDecode ] /Length 670
+>>
+stream
+xœmÕMkQÆñ½Ÿb–-]èõ¼¥ Bš4E_hJ÷F¯©¥2ê"ß¾çñ‘äÒv@Ï˜¹ÌowÆ7÷·÷ıæØ¿»åC=vëM¿êaw–µ{¬O›~T¦İj³<^îÎÿËíb?çá‡çÃ±nïûõn4›uãoùğp»7×çëİmıµøqzXô‡·£ñ—aU‡Mÿôÿ§§ışwİÖşØMFóy·ªëüÄ§Åşób[»ñ?G^_øş¼¯İô|_¨\îVõ°_,ë°èŸêh6™Ì»YÜÍGµ_ıõ¬L¯xæq½ü¹.ïNòšg—¦§MKÓÚ´5íMGÓWM¿oúºéMß4}ÛôÇ¦ï^»4şÒøKã/¿4şÒøKã/¿4şÒøKã/¿4şÒøKã/JÿôÜôçÈ¦?G6ı9²éÏ‘MlúsdÓŸ#›şÙôçÈ¦?G6ı9²éÏ‘MlúsdÓŸc4ú~¡_àú~¡_àú~¡_àú~¡_àú~¡_àú~¡_àú~¡_àú~¡_àWú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~¥_á7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßàwú~§ßáwú~§ßáwú~§ßáwú~§ßáwú~§ßáwú~§ßáwú~§ßáwú~§ßáúş ?àúş ?àúş ?àúş ?àúş ?àúş ?àúş ?àúş ÿ²!.› »{îe-OÃëé¼Ï‹+gÓ×—}¹ßíq
+¿?û*Ÿendstream
+endobj
+50 0 obj
+<<
+/Filter [ /FlateDecode ] /Length 18604 /Length1 35464
+>>
+stream
+xœí½	|Eö8^ÕÕİÓÓsOfr‹IL¸“@€@Hb h†$™˜ƒS—k!"hDHDˆÈ""‹ñÆÙ]p—×UPtEdı²+BÒü_UÏä@t]ußçóÏĞé«êÕ»ß«W5a„	-DååOJ)ê3«<9GaÉLwµ~¢€î‡É¬:U†¥!ÄeÃ½Z^=mæ]}gMGˆ‡{ôä´sËßÚÜ÷—r¹*ÊÜ¥qEÙ¹e„÷ı+ài“î(ÜWÃ}LÅÌº9ooéû%Ü¯xgxJÜ»Ş+Fh”Ş¿2Ó=§š?*Ş÷„{¥Ê=³,Â3îq¸ø7KÕÚºk§Ğd„–"ú¾º¦¬z°îop¹TAH¨@˜7ã‘ ×©Â:!\;“? rÎTDB$ãøs¨êÚïQû59¦8GŠ1¯<³¹ríšèPx½n&>SŒğµ®!í#ÌÎF$b™]-D?õ#¤À¾"Ò!	é‘Œ0‚	™‘Y‘Ù‘r 'òG(¡`‚BQ
+GHA‘(
+E£‹z 8ÔÅ£^¨7J@}P"JBÉè&”‚RQ_ÔõGĞ@”†¡ÁhºEÃ€Út”†£(D£Ğh”…Æ ±(C9(å¡[P>
+ĞTˆ&¢I¨8+ºMA·£;ıP+:Ÿ—ÑN´oƒ»rx|<iáö‚êáÉ«ø^ÎõgÛĞEtZ6 #d'ğÀî´?)pè.@û Fvà4È#>‡ßÇçó­ü9ş(À×òGùb¾§’ÍB¡°4òÈô-àD+ş Õ¢ƒä3’Jñ#x3ú€%;ÑÇ0
+ğ F´Í\Øƒpó¹|xò†p­‡ŞÅñ1Àî ^‚N ‡	ÏFñ	 ëúZB
+¸ E©\9àÿÀ:
+ı×£Zİ	Ğ•ëÏ {k*ûFú'Øç"Z # -b«èĞEÃ(”cÛğ«ø¼¸µ cä6r9…—òÑüv~4jÔ8@ŠQ#À^Oûˆåx.ĞN?ó)tn6_Œw¢ÏøbİT€ı¥ÆÜÇåEåè³E+Ğ4/%ËSú6Õá“ ?@ĞİT#ä!ıĞt¸šv£½¨iF ‰Ñ+ş=7ğÍø~îè(VÎ_ ^ƒR¢f„Õ‰O8Œë.6«të–IÊ›E‘}®»U¬:eÊÛcš«´^»–7‰Šö¡{H¬´‡şğ»^~Ø'alŞ$eO{æ/ÔÌâğlü$¸¤wğg`ïè {„Xø—U¼G)©Pî³Ş=è>kÙ pq*W›ùraØœ»ŒüU$^Å’°€ãQÒáãçoBÖãçŸOö³EÚb#m‘å<j«%!m«Í:óå¯jÄxÄÆ áÀĞ£~.‹-áq’NÀ4M¶¶İc(˜t ¡k/,r>%-í&”t¶íd¼CL‰MuFÛRm$šà~Gqlvªªp¢ı.õ\FŠC¯‘ÜglÊpYüK-’xADÇKt{ÁØ=~·Â@¨í4EşŒ—Œ]–d½KŸ§/ÖWë[ô/êuS°-(Š¶aÏN.f'u‚ëM6ÖF„Ä á+»n
+1 ¦‚L\C€ŸÅi‹	ğw:üì6«ÙdÔK>¡Ë¢bm{'€Ò8äø!mCèïÃ)çSR’]66p£ÁäàƒmÁvG„„§àHiÀ‘~©$ÒÉh?vô‹d ¾_€cGTà˜Ê–ix úX>ª>RÑ2M=5í±
+õ5\\ ¾€+ËÉRu/iPİx“ê^¯î]§NÅé±ç¬Ç›ÀTÑNõ?St€ì	¾ğy×„(N6Èq¸GOÎ`Ãpx(—ŸÂÅÇ'eøÙ¬QrH< ê{E
+\À2q™`‹¾Ï¹õºO ï%ùËáºø`;ˆ=Êª'X×C2	b2•…Ê[ b»Çr±Ü:v…	G@.ª—†´¹tö<Õ…ó‡Ÿ=ŸrØzÁzÁfO³¥Ùìp¤%ƒJë¬ü:«ù[@ZÇ‰ÿ¢(
+G“D×/Øq¿¾ıôKuÂÚÂ±Ó!êˆÍgÿ ÛPxßƒÛWŠ+?½ü]ÏûoıéÒ)»Çê¶3ïy¯´nŞ].X4_=†ûp}úìs¥cüfÌ®æÇ™?ÿ”yªW"¯NˆŞ·aÇ«‚ğzÓôI…Å'Ô\[ÕäIT7t×µ3ºxğjˆHÑuRÑrWÿKlØ–¸˜¸ô1ü¡ÄûŠ2ŞßÃ¾²gÌª¾q‘!±zbršõ&K¤©·9Äd¹ÉĞWc5˜[)çà—ƒş2Ó_&Æ¿›(WŸ¿tŞzá(«@Ó¬gS.9ËX/h\¾ ğ)J&¤¦ôÄ¥€ÊŠÑQ=€_]ŸÇ¦âh¿.ï„w'–”LœPR2aãÁçm9ø\ÛÚÂ’©'–”’›ZÚ&·Dl<ôÜ¦Mr«ÖürqSÓâ%MN?÷Ü©SÏ:Å¹›ÿrÍš_.j^ğÍÿ‰¦SÏ=ÿ§S‡ÖlxÑµ3‚
+|Ò£d|ÔÕlÂfã2›İfX&ìv›~Ò;ı:,JËüı&xYXxZ¦GááaJn“ıd0;è°ùÉ:‰õ6??™ÃAÚ+.Ğ	oôi†İ '"’ÃIO§Yì'6önŠ[³*p¥ÙON4˜õ(ÑîŒ3‡“D{\¤Ùf«³‡Xo²¶6?o}]c.h#UHjÎ¯ŸıÇ'À_ëëTGè¿Všbv;u&}K‹é“§EQ{-)OqíÕ„(}|(
+Å\€¡ê…{Ø¡¾ö†ÛQ,O°OQ”<-|>z­Çë¸µR“aµ³É¿)j]Ÿ½Ao”lÆ8cÏ@.Dd2ÙB¡Nÿ°ˆ”8‡ãõÑö^~½=I)ƒõ}íi~ÃRÆè³c#ƒrS
+ñd}‘q‚½Èï¶ˆ;R¦+mÅ)õx®qm5Z×rMÂİi“´^ÿˆa½ñÁ”–”=)iSĞÌL´i€ÅREN‡£ãÌ8:
+QÛdššâOÍ3š)şêÖ	Ç[îØ–¥ÎÇmƒ3ÄƒÆŠ)8 ­±âì’¿©¿Y¶,9åÏ­ã·N˜¸qDå’Á$ú–Ç&=ôÊ0×Ø~¹èHÍ/Uõê™ÕE±ß~X2ì!›_‹‰ÙŸt“gRê4È !V`‹\2ş%ZÄÓ Áß H°q„É%ä	ÅBµğ Ğ"ˆ,<@hĞâËJ÷¨_qóE;ä¡\ña´ÖlÒ!b‘Ÿl¶¦@¦¬y<»¦~îlÊyw TÉXäœ{@t®__û nş²ÅK–¶47­Y+Ú?Q‡;§şøsüú_>À‡ÏÃx[`</"*O‡‘ÁÎûIÆr©®_ª¿İéàtÑıíıúr[ dSsËÒ%KDûyuÈQ}ş1~íÜ9ü
+£ãfnylĞ†r\	V“ñF½‡JÖ	6ã:›WÙ%£Lô¢`Â!‡…7è&Ñn=>älÊi8˜{¦Œ;Áõğyx ÷ÉØ„u±À6!® @0%¯ªëğ´AêuÏ <M]7çÕà<şƒW^zDmÀsL}õ•’#x®Úp„ávœé)?í²!=Ş #çäQ€,:%£õtDS/Ãùp2¶A°¤a¼_¤ìæú´ÛŞ~Œë#ğíÇvÒ‹_c´ñš¿ŠTğÒA.#Ùˆ–ˆ„ÇA(PÖGãà€T'Ü‹Ç¶,ÊWw©/aô+Åp¸% C¶ıhÇcÄ[O¿ÃÒ¡d?¸”iÿ˜[²…â}
+~í†1 í³h	GÁƒ²QLìèSÇ©*+]Ëàö2½ìãr `+˜ ’Ámå&I‡™PA#»ûpğÏœ´³ı2(ä735_Úpíßè‹9.?±ÅZŒ«ì+õ¡–pê	.Qı>KCE2âlV{j
+$,\\
+²YØ&üæVlxôQø÷è£W±^ıúêUõk¬òÔ£ê;p…¡Sq_œÚ¢ÖªËÔµßçâyø~J÷‡0Çô€ª»œ¤…çZ„E:Ô¢—"ÄPH°ÁzÜk˜ZÃùÃSR.Ñ”HÒöYˆ…ç¦ˆ´	ıbS©HU<ô¦ìm<¦mËN¾vtëè+'v2ı€ìš4‡¢®¸ àju±	Ÿa}Ì¶ÆÔâXÅÃ,Y!&È¡V"†Q£w‚Ñû{c)àBX=~ş¥—Xğdøta¹ğŞje>»R&ğ…B¡n?O˜Ò¤ƒ9XÉxhš%Ö×†Ô….FË‚/Yºm±;Œ2úÁü’eàğtı†âÔf%"‚‰ßËmÙÀÈT÷¸'–İqlÎ¼ã“>ÅÌ[ƒÔK;wîœWš¹6kvsÆğwnJùô•Û¶V‡©Ÿ3ú7€Ìkş¨Ú•ˆœ~ò2}Ä2Å¯ÅijÑ¯C[”ÕÑ«Ä•ÎÇãıCıq…öP¬¡Ä¡ã)ü|Ğ3 À0•;R1+oZ>Q_îp+¥‘<8xšSñ‘Q=hÊ¥e½q?í¢dØªÇÕß©ŸŞşÆô‚7g¾ğÆ­»÷7m|üáñ/ÔÔ¾Uô	6>@b#?øşW±±¯Ş”ÒÜøË¦m³«kçÇôØ§(ïî½ûIªÛ¥ ç- Wx¿E®0l"&Dˆ)ƒ®f‹ôØ(£PQâÌ÷
+|É‘‘v|8%±ÏRÕ‘G¾â}‹
+µ—õ‚©}ªD³Ñ}Hç{£¸7ésp®1×TˆËq=G–bSzªNP¨¯!¢ÊaµŸzâÄ[í·±mgÈÑ¶Ôíj.~•Éh#È¨pC·»¢ù`m™5,¸Eçh±.7q-h‘i¥nKx@(–I(LÄpkî*k—b¥6B²¾@Í˜Ú1H=¬É‡:!å:rBFßU0Tï“ ö–„I	WpŒz\ıòöW+&¿tç¯Ş~ûW·<V œØ©>d±¨şú7õïŠrä¦äı6ìéÁüJ#àßÌüJšäŠñ‘i™µø‹-¡ş[­-ÆåQ«BWÆ£ô¡Aá~¡$2"$(ÒYæjÎ¶íT!—ã:‚rGÉQşˆpDÊ÷†sS`ÎÓ%ùÄ,'àˆ”h…º¥ÈnË½›6İÖg?’ıæ1Ëà½w~ˆõâGj»zçáìGÈàƒ›{î¹Ç6äæ¶ÆôP¿R¿œ8EıòóOÔ¿2G5o×ªJÛA§*@."*q
+6pÄÆƒß@&D ¼¨ƒ‰ÛaW“¾å‚©&=“OtHr²Xä²Oâ°H‚…4a´0ìA{DèGãÈíä¥öaµ=U8Qxe‘@S	ğş+€Ç+£a6Ü[Âû´ØW…¯Œ{<9ĞÓ+ÔjÑƒ'wn‰ydı‡Ï3æúl–İ¥±vÍæi¶“Êòy3Ûè¨È¿ü|@?¸nİúàƒÛ¶ª[¯B×şüºjÑC«_ıµúõ–Ñ«–,^½zñ’UÜkëÖ?²¬a}¡²wá3¿ûİ3÷*Q¯7üôÓ“¯cwİâÅupør{¾h
+dz­‹ÂËPP‹¼•oAËı#Z¬«üWÆêBC#ıÂQTT¨‰©à‹PŸ¨÷iÿá W‚_
+y)ô¥°WÂGèvÚÙ?³Ğ›LÇí~ŞÄ¥jºÕû.|˜½a,hË ½3ş¢^ÅÖ`aSŸV?ÎŞ€‡z5*tò{ámØòù'ØŸ·Mê­áÜZŸ>Qš.‚â¼ÊG³šC¨Ë,.á·Axge@É
+¹H
+—´ O=ÄÅcÇh¨ç£U­@sÖ_b]~Mè6òKĞ6˜º8€ÈKCÎ¶Ñ(í§bÙÈ1š ¨ö“¾œä$º]88ˆhœ«·ğo@˜§'¢€6ˆB†Às	d»ø„s(†­>Ÿ¢¥ŞÿEçìƒÎ¥õœ÷ÃÂ©«—yéŠ*pä¢ºJ]½¿»¿Ké8‰‹…Sd³—&H‡Ä<À£hÊ†Ã)U"ğIôsRà(œ+*Ù¼ıâNonçÃ=×Õ[Ü€ #ÂÀm€<HÜ ˆ‡3DRNßŸĞ‰\À×QuCŞ‹µvH€½_?LÑgcò"¹¸_MÚ¦&íÇ3™VƒÁí½$ —e®Ş1áz‘—ÃüxäXæw¯µ)`H4,Ø¤x9›BƒùP/êìK#‹‘úa?-!]<Ï,ÎşXŞpáê¥Ö£ğˆ¦¿ûçêçÉó­–å7wÿÔ -0SÒÁd	79òÚ‹'ONK]2#÷÷í/Okı`ôäIIq’(ª*^µ¾lqaQ¿Ûo*ª9üPÚÀW6e//,LêäÒWËÿÔº»„ÍàC²Q“+%ĞHô;‚œ!dG¶¥oªeWòÎ]1;—Ú7<õ´‹ÆÁ½Ã{fÙ{÷ê™•pó8ëéó ràJ‡¼Îì2ùøaúè‹ã¯[_»aHKFZA‚Õ"XÇÏ—I=Æ]{	D;>.Íê-99I9Ãrxpò]ü¦ÛÃ;	ì—ª•dâzÄPŞhÓ"ÎDê¬â´)Rpb| x0+Lß®<p÷üûœ7·‘‹òÈ´]øã“Ó6n|hë0W…zbÏüŠ}ºvf%v<ºè›ŠÉ÷¨'> ¶.\¸ìŞ_,ÂùÏÇwÎ›«¾¢~Ê5>¾å•[·¨£Çe}óæ›WÆf/iWü?xúÎCyKV¤»ÊÕ_¿¼IıëôŠ™oñ¸§-¹çœõü~<æ»[¦~2_ıFıHùo¥k+,G‘Ñ+®tdƒ	˜ÍE±M&2²q³È:HPEúPo#²D_@£k¢9Œ@«†¬h¨dÈ”k5Ã³ÇÏÛ»:NÒ¾p¤éı^ÅHlá,:‹dA“Ğ,TV"½KœHô¼?â
+ñ$.Ï8Wpsğ,înRÃÏÖÍ‘ğ½ÜBãÃÜ:ÒÌhIeHÍR/p±êü¹´ßßÛ~Ç½'s{Ù}¥7^ .bñë-ˆ¥çv	f‘
+Ä¯è Ô$ë›ì‹p“ü«›Aâü‚"dõ‚Bõ(ÔÎGR'DMˆæ›,éf¬´ä½–( æršªt\ÄFv`‘x5ñø£>®Â½×¬ZµF5pü¹+ïnÚª^¼Úş)÷Vûû+V.åÊÕ¡š»ª·½ôôòÍåÈÃoş	´öÚ!|@êï
+6=fŞ-7Ùğch7æo[¬2¡d‡5˜¢èGZu-yŸ%$"„ôhâÍKúpš;nü…¸òs‹¯!õ"¶b´ø\ùô/~©şJ‡—áñË¾¦¸ãvõõêIõÛï86z4Ş„AxÓ(fÃÀGa—‰.'jÒ­g•‘dJA¡zŞÎfq`‡Ó Öì-öcóÆ¾ØHvÇxõ%ğ‚ê‡ê5ÆÙ‹›Õ
+5OuIWgã@œˆpÀ6u­ºPı…ÚÌ|2•ã
+ß@G›x®	-’šø_ÉÖë ?å”%ÇîWòŞŒÎrOïñÙÓÌ½ÑÆ]nJSË‘;ÛÏìì€ğõ(Şe÷Âçƒ—5àY´ÅĞtô[dr{5—×¾çm
+uôÎöÈ+Kš;…¡4—‚„ÜDBš$ûc¶İÎ&ó*ie8‡Bm}ùÔÀ ƒ’ëómgÛwÈT=Î\Z,«€«ñJ‘è*_şUu?g¯W?iQ7«õx¾ı!¬óT·­P/¨_`?l¿sû	¼j[û‚ñğ:<Wáu£Gşábõ7ê»êïÕßÄúh3Ş&¸R÷+-’E \¨Ç>Ö¶±bÈY¸HŞ›Ç8S`[ª¶8ñÖÛÜŸß~»=
+èoßÀ•^éM¹ì…W³:Bâ³è)‚cÅ-+[ea3mV{À.S² ¶…M‚H¡T€w2Q|­Y-gp(Ãågà®IØƒILó¢ØæY# Q¡<¤°M.S©ØÔhÚdb°­¢wNøÖÛGÏŒ¶¬
+Z­~uigó+<™Îê_ºzJ6ÈXt6B¾Íç93$H>zJ/Br!J	ƒ¦%l:7„Öš:|Î¦0{%BáCóœ^òçz
+=¥\¡¯4Š)—&pÓ¸YÜla	w¯Ğ(­á‘ÎqNğ‘‚^!A:<³.ôz‹½tıùşB±Ÿ.Ù˜N\|¦à]:—q*)†Ä4İl¡Ú¸‚¬uÆõäQñQİ~òkİkä5İÈ{ºOÉgü§Â_Å¯Éeá1aÊ]hÊ]ÀI},“êFÌ·‡`õí©T¶Ë¹Ùí£ÛÎp¿m¿	uØå“ Y£‘%ƒOkVÚzI²KŸ¬ËÓ-$y^S0Ä·¹?´İ,?±Sƒ!F #zÑÕ—Øt’³aN¢'Âée=)YŸ!ë8"Ã%D#E‚,†òCeà»‰ÚõÖ”ït>İ¥Úİ‘<Ò™ÑŞj3å|!¡!HÏÉNÎ¡ó“{p=tŠ®‡¬È}uıäJînn¾n®¼[¬[,?ÈùóØ@üp‰Æ	$Nê©ï‹‡B©H_&M×Ï’æ‚¼Ÿ4áGˆƒÍ¥€q´M¹‡ûà{ğÜç5uÁuÁaáD›D._é-D´!]ù°CÏR™ß™ë
+×ÙhÍyF¤
+"Öq¡|×µi¥Ô$¶2Ù©]L«"¨Kr%÷çêFs£t•\¹n!§±^tâ`q$Î'âIb®çŠKñ}b^/n2XÖà¢mLàØÊ5V/¶Ol¯Fğ^éÍx5ü?õe'»Ôğšì¨I«áYRIÓÈĞëRÃ£.*•Uïâ4wÅ~“¸Ój;&§Oc¬^;á9ê½êëêk´Æ*d«­êÇê'j+ƒq½E½UİHg;xÌa†ì‹Eüı,ù¡A®@ˆC4Ù­²Äñ4³ÑpäĞ¼–¦¬Šç2XœÎaÎ;œO9—:â7‘»70 ¯Vï_¿ş~u ~ó*Åğªú¶ÔşÛ‡–=´íÌ©÷?jßNy¡^öò"å»zÙ¬œMF36™Œ–p#cN 0Çn
+±@¶ÂXî“ õÖÃŒQi](8X%¯ëü´¥‰Nrİ8Ë—ŞŒ¶jüÃƒ)?ßı6¯üV}ÿK˜³lÅnÊDÆÔ6õ_\/ ^ú¡Pô´«äyDmtÂcƒ	O†È#'áMzG“i‘DbƒÉß,ÈAA¼m˜C5òaŒÑ‡)§mZìBÙmO³_Gœ¶vä
+g©à<?, üéx'rbçOøX‹c¹$Nì¡ë!õĞ+áıqn$ÉUõ|½0Ûï^ñ^İÃâÃºˆ)¬ÔàGWW{³Er…¦ab%÷§Ïzôä‹cVÌ9ı6~£¶%íËÕ‡ššâù?øµ/hÚ¾\8ñŞï?Èå¶_hX²d)µIZ¯ŞòC¿p19³—ôœNæ""Â3dCxïÄÈù˜cM`“oBkb!9ë."Bt(*$ÈÜGäˆêi=}~–ÎX´xtÉ»ğùz‡‹êºÎFÖ 9š²?">)>7h¹+DÜ ¨™„}Õ~tí;wl}fö¶yıA}_=7ıË…óÏ×üêPÃúù½ş^ù'aËkú/œURÔûäş“INú]æÈ{QuwD`Ÿ—|ılc¯€]Ñ}:4Æe5gî‚ôÇ%HÖãgÛÎ2;JIÆc÷È´¾$±ú’„$_}Éé#\H„Îªwé«õ›ôú)Ä»ò!ò_¶_8Ò~¤+'hu	£½àSâa<r¹ü%Îf@B“y¥-²K¡ò@ˆ¨éöÎ°Î–À4“âÍ2a"á×è·ÉĞ°¢MáÀ‘i–²÷ÈîW_Ù}Dı ácõp¾õ»HV´İ¦VßÃ½pÅÁ77Ñ³®8Æybãˆé	İáeÃe?…è	úæ?à„¿#ÎäITÇ§"Ò‹ŒâG	“É=d	Ñ‰HÇI<õÇ.˜z¡¸ÏÇ±¢"D©8•Âˆ£Q&Îä²ø,a”X„
+År®’¯æ¡Y0-šËÏêÅ…ÒÃh­6 “!=Ì‡¸1í¯Ã'ñŸ~ßşøî ş3Hœ0n­x¾+Kˆ§|°¬'Á²Aæ‚1İM!Òö.xC®ZÛ2fÈâˆ‡’Ñ ë%mßˆA‡LÖãŞ]#çSRnl;ÎS@ÄbïW"'
+œy•l—{
+1u‡rC…¾r²œÍ2d—\ÄMçî¦ÉÅò|nw·°@X(7sMB˜é9È xQ [î°İÓé‘—e#2'ï”‚ŒV³ÂG
+Š¨è)Z#Ç³bÂ"ıøT!Yê¯O33&›G¢‘xÇr&!n†ä’\úò8£Ëì2Oâ ÆóÌåÜ4âæ§
+Åb±®X*Õ—Ê¥†Ù ‡ùÜ2›¯æŠsu³¥jiqqy×@îå—Kõ÷ÍkùMæ§Ì·ÒKED¥­ÇÑ#Ş7v†ş:ª.WÁw¿¢‚Äìüz@~`½rQ[ÿìÈËË]¢‰‘lÕ;sœ}Ñ™›–É2P*‡ä±{2ò&¹,MÕÛ@º,WA‚Yé¬ç;ş¹ğJ‡$=¯C‚1'[à§È‹&E/:‰kqıIUáĞIõ6µèOœÓ»õ(µí27¿})	£>£|Æ9‹×¸zz³cÌ	ôD8U$)ƒ&3"§ã]xyû÷›’©º8×Kæ’Ar#9ç\Ò-Ü-Â-R÷Kn5gõÇÁ$BîãÉ <¸d˜³’9¤ZŞ$ÓÂ¸ş‡?‰7âGN¶_<T¬çÊÛ¾‚YàZ{ğ9‚å`ºBXş)Ñ¢{†4	 r8ƒG¢L«l´¾$³åQ[š;kë˜îv¯Â»\ çº@]<¤—ZJ6ZÒÄ !ƒ?	–¬†$C?’&3Œ"c¤\ÃR$•“JÉc˜MæH›şŞâ<] Ã‘µ|S[yãêÍdOÛ4áÄú«ëùUëı“DøíÁ.¿CÜËí@OÃÔ•GRGeÍ‹ºn*`µí¶®|‰Di=7rŞ~ñ¢
+ğ¿ikdğ»­ƒÏ€'ÁøƒÿÉZ0$/x'[¦kÁâj
+ë¶W€âšì²’x¯@qEÃyÑ»5Î¢mÁ¢»Øî+¶5!ˆa*“Â~œGôå—¢ãòŸE¾‘ÖkÉváóá.\5Z¤#tşô;«w@Ç¼JMqo©£ÕÑoq ğöcx…ZÏõ¡z|^ãê. Ñòk´ü>o¥µÈ1°Ÿw\ı£º«±QÓ—üEn¹Xmoréñ>ôOF`ŞzÚ»CÃ[…4³²#ÏÊ<|´²#Å{pğ:õ X®Ş‡g™ó!ßèÃÏŸ‹¹â‚"z3Ú 0Û”eCD·ÚVQ 	4é%C‘™=€)ïÿ«éd“m—èN Z÷µÑÄËU•–‘¬$G&G‹s…¹Â].ÅéŠÊËÏ‹ÈSò"ó¢òâªã–†5„7D4(‘K£Œk‰»îëêëäëP^Q¬GV‡WGT+Õ‘ÃF,TFv]+» AuR#»•–¹>ØµÈ³î@kë°C÷î:Ò~sO¬-Ş_PöÂäÿ»È¥–ÏŸZ{r_|vû¢åî—7?ÿ’}ÁŠÄÄqqm4_=¼Úúc€|u +ˆ0Zô+-­!kƒİ>*Ğ(JÁ#YNšr‰ÕÎÒ•¨×/$ï/_ŞN Oßú ŠÙb$Ö€kµ òñ=ô=ÚôôüwĞµkïÌzĞ\Ò‘sçÀÁå—ºÕCêeør—nl0İWGÎƒĞ0WZ†ïåÍËL÷Êlü€VZ¸³›ĞhGf°µí¬¯pg¥%ù¿_ Ó’kÈÂCZBÜ%éKõğ¢¼<r.çÑ¼g^ı™¼GsÆmÒYL,NØÌ÷ÛÕ»÷™£GÏôî½3&2c;ÍæJ€?0´jü
+>€Ì‚´ÒÜŠ×Bº$n”ÍnÈc&–’ÒÁ¯ÃİøEË<Lœ›™øw­—“Í­­ƒ¾ûÈ5tíÈİO·¿œÛ¾¸Gös·s~{©À|F¸U§—^¼ ¿(U»b ÿ×/“îœ;°pÀˆŸ<`o5®qr’SBc9»%3”¡xØ»‰ğÒymñö’¶?,¬:¬%ìwaÃ„ahÆstIR’>Aö öp§'D?å.ÊâH–Dw–GAtŒí:~AÛ^ãÑg§¿1µäwwª—Ô7p|ÛGX×Êm½wı3wûäŞèÛww¯<ËØWß?¼vßîÔ/$Ã/¯ıP‘+T°b£´CÄh­Y<$s~:¤Ó’ÉbÈvP?'S§lĞœ²™]³-Ç‡Û†>l×¶§Ğu¶;Kt]Î<g‹“N	 É0¬%ÕÑıR©yq—÷”ŒÃIê»öìÙı¼èX—WQÒØ–DŞmÌyîIÊkµŸ¼6 ÙGÃôöe~ş,ä@èÖ¸Cú–çƒÃz!É8J´Û•Ìx¶~«©Ãá³šB¨'ØÊhE¯…½Zz]gEV®snr3öªŠ][B!›·6­ÙºuMÓÖVU½âŞuË-ó½/mïİ¿ikûÍİ{ÓZ¹›ß<}úÍ7NŸş\ıHı,,ü™„^Ï¿xkÉTH‘èj÷ ©%;)B®QÊøÛ,_ˆ‹f[«q­Œ!×È¡¾q$›ö3ÃB— éş¯ä½ÅNV‡¶i(Ûènæ‹øÒÖ»ïnÚuà@Æ3õ/¿Îmi¿Û¸iã[ÚDGûÆ²Ò/©½ƒÏ…qéšbo˜½À?q–x4²cmõl-0X;ön¬ÖÅ–Z_n…¾øj‹èøà];¥2xdA#\¡N‡Ì/uÂóèñi«dÄ\–Œh¤•A?›fï\CgB€l.[­ØVmÓrøê™Ú€ÿzäM•ÙlÔ•ï½´Á½NìùòñpŒ-C¤‰ÿîºæ!´ÖWØ”ĞÈî…Í³ßYØ´²U;xN–ü¹8.^è-rAKµÜla1·\x@ZÍ5k¥Ç9;­fr"ëz’8Ö2{ë\Æ
+Rl\N–B}¿Ø¨[OÖêv’'„ıº×tïé¾&É×üE>˜V)i‘’fª Óƒ¸ØÏÛwsw^lã€èh«ÄgÚ/µïâ¢Ûßz;eõ,ZËQj:ö»¹LVÁ·—ò¢ ja‰oÎ{y¥»‰B“]=D»>Ğ‚Ä0ÓØ¦ÖCAV²Y$IÌ³I–¼Ğ@;Ñ¬ÒÖv^[u2äì%V¤JèòKÉ‹©y0¦>/Æ|s-FZ©-·vÕÍN%ujJŸùÒâ§^8PSß¸í@Íìû·80lÏÜyO’åwÏúûGTeÛ@U–Û¸ù‘ooà‹wO›z7êw)Ğà‡úw·™C7¶™³>›ÙWìü­“»ŞjœÿÄj`hj4š¯g>' |ŸxÀ[i½Ğn¹…Ø™×íùsEšæ‹t¤úòÃ|ãÓóËëÛ|{KĞÅ [÷İ8İ¶Ö®ÙõdÓê]»V_ÄvõÂÅ¿©_bùàÜ[oûôÍ7>Û ¾©W¿ g>Û²ØxüâÀ‘ÆÆ¡®_ll5¯ÄÏ“CaG±Ù%›°=ë.½ÿÎã)±Ìñ¦İRŒÚ:3	n /¿ØŞ¾[”wvÉ%ğç¾ ©Åî¿Íğóå:­–•!Ï
+c™Î(ÈyºDo~¯_‡ß·¸½œ.pGã$_Ìæj;#ù ÖÖŒ§}w—0^ºó›øt‹ŒülË;DXƒ4˜[õ‡t²S¿‘vF˜o„¸}ü¨÷åùmò£Z¥å8*@ÆDd%lx8up©_b(Ùg·y¡}/(Ty‰ °ñ<c½ãÅ¡sŞºÜxoYn|gYr¯å¼c™sy Í½b[;ërù!’Y'9¢2{R¼w«ËA|û;MÆìİër¾²Š£mf¨j5&BB‘`H0Ö–
+Rp×Sîièå—äHröòïŞ3"^‰Œ‰[&/3,3.3Ù)'Ê¢‰‰˜‰…XI	&!$”ÓÇ%Å‹¿#~AüÂøã[â/ÆÂìï®ë€ôK× é>²"gûäåË§®vxë×œüêŒò×İ‹W–=ézòá¿ü¦|?lwÏ®¬Hs¯uË7ì~¡_¿¢[ÆæÅZbšoÜåİw6 ”î+a#ø
+ÈÍ‚d!;’dp,Áj7S_Á’”ï´WÛÀ1ö)-ÆÒÌÄá?˜æ)=úÑÅ†gãùêÒ±µÏ?bsCƒ°Q}¥±½eyÎúM¿çŠñPM×wƒ¿˜Äü”f±¡j¥Œ9Zà§†ğX#TÙÓ4½:›Òá®<Î—¨»ò³u©z§ x7uW¿jmştıËoâßâƒÜ¶v÷¦M/láæ_mÙU^r‘l÷Ö[ '-†yäUWÜõµ‰´–!ÒZÆ‹´LÈaG:ºkXî2¿vĞ=¼óëR(Ä®FsÓ9ZçZÆ-äVq[8‰¤'zV&Á|D‹ñ¼"õCığ 2ˆO–hí*‹dñ#…Ñ¢K*D…¸ˆñyR9*Ç•¤’Ÿ&TˆÅR=ªÃóÉ|¾^˜'.EKñr²"ë2±5ãµÜzò0ÿ°°VÜ.<!î‘^’>®IC}µ*}ó«øv|û«êmWøâ¶²ëjÓ‘B`A?à‘îÊ&hõÄ	²L õÄ	?¨øâê‰”‹c÷Øè~{ÇÎƒÆHÊY¬}9ËäİÚããï¿\†Ä®kçÏùQr?9‹ËFÊ.ùVîVa‚œ'WqUB¹<¤1WX 4pë¸‡…5ò!îğîò[!LàôDä‚,ôp2:¹ âÏ!RˆŞapéêE4G"ùX!JŒÒÅJqú9ÒmL#ıùşR­;r£ÉHŞÅghkµÒıy„Ö©¹<ş!_Ì×åIãõòC	*ÅeÜtRÆO¦‹ÓuUz·ašÑc®Gõx.w™Ãßò] ÎÓ-ĞÍ‘æêèçË³÷èê±y-Z‹×p«Éş®š¬“\IÍÆMæmhŞÂm!OòO
+;Äº'¥-Æ§Ì¿æ&ÏóÏ	­úÍ‡¹WÉ;üÛÂ\¦!˜şÃÑ]ØúÉÇ'?ù¸U=uòo_íh&Óéqµ…4·Mv4tÄ€‡»F
+t9“·^GO9Llˆİ-e›^ÆôdAeô6P˜YÇc^ã¼W`FŸ‚X:¶vÙ´"œÏê:r‡m×-À_¯ß¶Â‡e—ƒy§ÜC¾™¿IÀOÔM’ËåYx?KW'ßÏ/–×ñ›øµº‡äåmxÿ¿U÷¸Ü"‡Ê„ÀÁÄ)8õÁ†xÒCˆÕ÷2(¦A8úêh½9Ù”EF
+™ú1—©ˆZ+WD&
+…b‘®P*ÔòLÓ¼Àô^£{oÑí1ıÖôéš)‰nwâ¢Yõ
+Ì’/UïÄ;OªÕƒ'ñ3jÍIãùâöÚ_Æ­êhnç¯Ş…™/ƒÜú2^á®“8½Y(›²˜md1ÙŒ&DOf®Ñf›a2è­È 4çÍ†Cô»¢²¬U²ğƒÕ' ‰±İĞ…ímƒ>ãºwmÆÖmáï:k¾H¡<¿("AõÄä/˜¬¦hS?S–œ+ç˜&ë'ËÓåÓBÓj“]F€XšÁl°`'gå­B€ì08ŒÁæ`KŠÈ«ğŠ/õÔÇÊ1†cœ©—¹—E± oÙKæ“…rCã@Sš9Í’lKG.ìâ\ÄÅ»¼˜¡Ï”G™²ÌY—­ İ‚oá&<>ä3ä3Q?¬p‚±È\dÉ³•ãr®B®4WZŠmó¥9æ9–åè>ıRÃRãrÓrórË:}“¡É¸Ş¼Ş²Å°Åø¤ùIËÛomØ®ÙÊ@–‚kÓ´a˜­p«sÖÜ½zFvAj¤:Xs¸oÎ[?zYŸÓ¶†ÌĞâò$È³N,õèQW°¤ísÉv Cd‡ Œx¬•§ÚöGŸ5x¿ëÅ¬äpÊáï,UgPŸØƒÅeéƒd1’©·¤ú“4)Ù@ù•Éø5\šHŠ¤;Å¸˜+'Å|±0UZ`XhxÊÒ­X}™ŞÍík»‡Û×^Æoo;µz;‰Z0R÷ò0‹A³]}ƒ,Nƒ«¶:Ã‚Ia‡íÀ/é;ü5êe!Æ?…É‚ç@JĞpÙ"ÄREdmíË¹ŞTDÛèšæİÚvş0T@^`OëØ›–Œ÷B("ĞÌäfìûR\õì­ª°=|a4Wæ†~³cÆ7ßÜxço†¸¿ğÖ*ÏäÂû_xpÍû_®­k¬mºøşêÆI÷_~ô 6\¾¥WÃğn1æšög1zš}“ÏÊ¾—N¿@N·…ìŞ)†]F’ö×#ºğ¢ÁÕ?"6Äßh‘BÎ /(íA;¢_
+±ì°=ì´`HÁ‚ÑvG8‡ƒ©ò±é¯‰›U’x3)À/SnÈí£|¼ñ2d@"îà?eH'‡zŞ#WN˜ìñL°rä°o˜ñÀĞ¡Ìxâ›a/6^Şğ@HĞ^~`bãê÷/6Õ6Ö­ıòı5lO5>&œ"7¡0í²bkˆùñBü6Ã‘%ÜJ·ÖY·?o}I“+{Æõ ŸÂq€?ı †Â©ÊgÜUå‘Û'íšJïVË‚d~äöÂä¦½¹#ó†¿77s»Ìfëˆ»½uáşÏßaòw¡‰á/WŞMó¿~¯-Û\¤§_†°ÓñW>n¦†Yıú½+·˜‹¼I¤ó§˜?ŠÊ¹`¥àqÈnôš¸mĞNİzt—x3ZÄ¥¢×HÚÇ¡›áıIh¿‘;ƒJá|ŠÛ‹´o€ãC8šáØ G)N#ÛáXÇ"h{†ïà‡¡Õ@Mƒ0Y…{Ğ[B3ªãálFoñëÑ[b*Üóè-î6z\k†Áózx~Ú´Á9ÕòÇ´³ĞÏ¨?síŠp
+í¥0uŸ¡Â|t3<kƒóm”Š3œß`ã£kç®ü94úäËÑ]p¾‹?îâŞEIôZ°£ƒ\z™K»vŠß¬]ë ƒô9ÿ1k¶#cà¾7òh4 Şíæ¿V B8¦×|*š$`ÄíÅ<=ÓñAQğ)@÷¡àÍ\2¬!ïËüH¾š_Éoæ÷ó§…p¡PxO#n×Y§;(ÅHH»¥÷ôv}_}µş´¼Ál¨1¼`P‰ÆIÆ]Æ?USÓÛ¦óæéæ °ì´öµî±~jëe[oŸcÛ/Áo¥ß!¿FG¢c„c†“sæ8×;?ñÏóß€†”l¸>ğ½ As‚ŞFÁ{‚/„$‡¼z<¬9üîğ"ò"*"ş¬(š¡bR€z£
+dd»¶×QOÁ;98Ó¿ƒ“%Ÿî=ŒS¼×ò¬3ŞkÁ7Şkğ¦ĞS»æáz÷Z@F®Ø{-"™[â½–dª]PAŞk“ıÑ“½×fÔwğTï5øŸÁOy¯mˆüŒˆy=tKf£ÓkŒüñï5‡$ü¥÷šÀsÕ{Í#.Ê{- @n¤÷ZDn¦÷ZBQÜŞkÄö^›b‘pïµUºì½¶"ÿÁk½×6$~GTæ¢T‰¦‡ë‚z¢ç”ŸT¸š
+-”mêP-5¨¹ÑL” O³P´O„«t4>
+Êï€UËîÊà\}fÁïRh)ÿ€QûwŒZ #Í‚±è_t©‚Ö7ôù×FWÓ¡_!ª‡%ĞÖÍ •±nF‘Pªàw5´™
+p+¡ı=0º›½ƒ4q¸§znMå´Š:¥gI¼’’œœªL«dTÖÕÖÕ”¹g&(YU%‰JúŒJ>mU«ä—Õ–ÕÌ*+M”¿Õµ?íZà5sº§jš’á®ø#Ê¦»ë•’
+wÕ´²ZÅ]S¦TV)ÕõSgT–(¥™îÊ*À¬;‰ãµğXë<Ş]7@Œİ	Ï?¬ËiSÈ¸]<ò0¦ ÏSiİ¤°¬¦¶ÒS¥¤$¦èê:@7«œAÓdZçÕ8ß¸å*`Qp1¹×Ô¡$ø”zaÌ‰Ğ×çdƒWÃdpË ª¨««””T
+@gÕ'ÖzêkJÊÊ=5ÓÊ«ÊàõÈ.øtÄ§§ß¶úê]Óİ2Ğ šm©¦ş<úG!‚7s¡MëY	ïª]uL×)×jXjê¬ë8y=öUßÍ¾¾‹ºGéF´k:à†«®\û¶¥Ë¨ÏOøÈ?È{üü>ëÆòî¤¹ŞÈìª=¡Z8“ñúNxæ	ü3\(eyŞL­Óš*Nì]™—®il”*¯Ô¼r×¤¥¦é˜¦ï	/“~ë_íµXm@­óêX¥WÜ†ÆiÙ³aq½>•°vT5è>´µ†»¦ËeÌà5İ‹ê¢%QLr´o);×2¼J ÛKŸÌ¬ 4t&ƒRÇŞøøSW3¼–Ô³ÇÎ¨×¢ø×şjÚOGìä	}RÍ¬¦F(a½}Ø”2
+ê˜®M…·uì­6†ü=#$x­¹0«gP4Ìf:PÁ¼R—33Ù³®ùh¨é¦•¶õŒ‡	]¤C¯g2yj²–»xZèğt$tĞ™Ä<ˆÂ kö Á®ôrµ»ô¿Ÿjç4l«;4ºáÕ©uÍfü˜ùƒFğYC9óêU^
+ËºŒXÊ~Ó1Ø™rb:´(ağ´6>ùQ=áõl>	•°±KÆ•^L1ë,ğbçˆæ:eĞÕuràÛ 
+Ú×y­¡¶[[Ÿ­tr¬«èÚOa4»æ2óÍİuMã†KÜß#O‹‚ŠWö3Ù¹ÓüYÔ±HD#«ÛKQb7N}__Ê“¹ŞØ¢Ny^Îp,õjÒ¦§5O4L)OK»È¼«Öù"¨›EÄJæ3f°;¹ƒ¢R†)•WUnLëWµ‘|>ÔÍ´GÓ]ß×ó§öŸÒäÃRöRĞ©an&£A÷q®çÇpKğÊ{ëWùŞ\îNó³næW:áúÔvh¤Ï^®e^?WÆ¨ğ4›QUÊúGİ FuĞ}}Şù¢mT-Ól&ûºø2•Ù»§®õ^;ğéÉ,x[y•¡9ŒÏU^K®†½ÜÌ£–uôè*wgßù†–RÁ<¼ÂÎµ^Ë˜&}—ø|İ|w)‹ULî]ùu#®Ê]8×U†?ÖVk™×ôÅêNkóYÍftä5Şİ!V3¾~OóJL‹‡T«ä¯úïôTßMÕT¯Ôyãay§F£L6N.Ê;:N.Ü ‰Gæ³wYğL<.ŞÂı+´#˜\ÒÙú>ŠYãD¸¦sÑKƒ‘¿)ì"xBa+ìŞ…ö9 ‹öÍD“Ø™ m<`–×ö8xšçLo;Úc8<™ ÷ôz¢Y¨6ı[¸Ìvh?Š‹†i<ïµ;VYlDfãà.àö¾¥w7‹Á£ø'°üˆ^çxñÔ8—Ï SQÈæpÀ(›İÑ§àœíÆ3~¦3š5ls#á½FK&Ã@“„†Ñpö÷}‹Xú—èHŞ–	L”¬?u,k¥a–ë•2½î„’èå¥†åaÇÈãıÙğQıìoSÙ¤|\ŸîŒb(Ş2ãÆF_:ãC.!ƒµ£\¤üÌîĞ¸ü.RÎøEåF1ÁFJgCJ|ĞºJçFÚ!wŒ0ŠÑ—É8•ÍZ>fBû¬'š>f1Z‡{y­ÁÔô^Ó‰ì.ÜÎh¤’½FÍôêT:ã]w*¨œ&2ü;©Ğ$îı=¼Ï:¥Ÿã•®Ÿ6rÁ¸2‘Ùb&k•Îd=¾ÃFF2ûçÅ|B‡†uú€	^ıÌíÀ¬;}väk÷C|‡Ë7vw	`ú”íÅp|7´ò÷ÀÕ|W&Äµ6Ï©ëğÛİ#w×¬±3íšw&tñµ]3Íbmg^×®ó©6[ÒbVç\§kîv£¶ov¬åò¾¬·3ûĞ|·6'êšõ–²ü\Ëk;²Ë=™Élö¶3¦W{k'nó<:²›Åş„±|±¨––WºY¶@G«½7¿;BÉßšV³x¯2›]×y3J_½·-}>ïºÙ°¯şóm(7”–e]ù_Ãä]íKU2Ó|2Ñ·ùæe<¡Ğên3¯“z§öQhƒĞõUÊƒi]0/e¼–‘VÃ£cÊÌ_ùj\ÿıªÓÏ]³ş_ªÉİêA×g^ÿ¾z|Ãzò®É?¨Ô=“/é‚Sg­Ã×ò‡UPoTa‘ÿku%å[u%ùÿ¯+u©+uVşß¬+Éİ"ì¯®$ß`¶ö¿PW’oXWê¤è?SW’¿§^ğŸ©+Éè_­+u®:ıœu¥N{ë^Wú®èûİÕ%m~®eÿkÕ%u¯.İ¸ºñŸ©.ÉßÃ]¥ÿ·«L2Ó±og3ÿù*“ü?\e’¯«2uÎuÿ“U&ùŸV™”ÿX•IşªLÊ¿­Ê$3Ô1[Ûéğş?W;’o(óÿVíHşVíHù¯Õäï¬uÖ€şıµ#ù_¨}ÜoíÈçY¿;¢|»â#ÿˆŠO×*ÍÏYñ‘RÅçÛs¶Wñ‘»T|¾¯îğsThê¾ß…:+2‡Ş%"4’mĞ¢[Õèf·ıqJÏÚ²2ejÙÏìøDållKTFÍ˜[]Q«TÎ¬öÔÔ••*å5™JzMÙ,ï&0ßl#]½¶‘®ë0²Ü9zaY[ÑPëØ'÷ùŞùÛûö~ğ–?åº‘+ke·RWã.-›é®¹Sñ”_E–óÊjfVÖ²Ms•µJEYMŒ5­Æ]¤' í@tÕL+KPê<Š»j®R]VS<Së€c•À·RHËĞ²®¢ÌÇ§’ÏÌjhNÔU tàrYU-p/Š±$*€•*îÚZOI¥Æ“K=%õ3ËªêÜuŸòÊ ¤"ë Œ÷”×ÍöGÅ3LjÊªk<¥õ%eLi%V9µ¾®Œâ wë b.™Q_J1™]YWá©¯dfVz¢#Ôh¬°õµĞ’“ Ì,£TËLAj+ºŒ‘@ÇLòÔ(µe h]	¨zÉ¿nhŠ€­¦Œ®“5Ö±fW€b}«Cy}MXÆ:–z”ZO‚R[?uzYI}Bé+÷Ì e£•xªJ+)µƒd¹ À¹§zf•1
+4-bt(A•§ÄP«=¥R©îÔ íR[á1CZæå VâîF§§
+ô¢F™é©)»!ÙJİÜê²r7”¨!ÕıíL÷\°è^ZY^IÍ=£T. ¨»´”Q®±¨»ğªŸá®‘é@¥eµ•ÓªÓ4[…NTCİ% ¤–öğáS{ıH¤0†¹gÜ€·Nh€^ÕŒ¹Je5—)95eô¿XeméE-e$•‹Ï<Ê@çÊjX§ÙšÒZ%ªÃ£èØ¾r5Û(Æ2L¶×^¦–%Q¨õ Ê“YÊÄÊæÔÅ(îêj0/÷Ôeô…F;@¦r§P*ÜuJ…» –Uuã	ÕºNí.Uê«J½w¢*3ä4
+¿OªµÔª™Ø¨ÜÊê=ÀV|«İ%wº§a`‡U™ªê¿¦Tİ†‡(–Í(§HÎTFææ(ãsGLLÏÏT²Æ+yù¹…Y#2G(Qéãá>*A™˜U0:wB-òÓs
+Š”Ü‘JzN‘26+gD‚’9)/?süx97_É——•	Ï²r†gO‘•3JÉ€~9¹JvÖ¸¬ ZËºzAee§ÀÆeæ·éYÙYE	òÈ¬‚€	Èå+éJ^z~AÖğ	ÙéùJŞ„ü¼Üñ™ c€ÍÉÊ™£dË" ĞğÜ¼¢ü¬Q£ S<LòÓGdKÏ›  °\ 9_aMK€¡dÒÎãG§gg+Yãò3ÓÇÑ¶”;£rrÇeÊ#s'äŒH/ÈÊÍQ22”ôŒìL7 exvzÖ¸eDú¸ôQ”ß ´™FN';dÚaTfNf~zv‚2>/sx½ >fåg/`-÷À‰l†îğÜœñ™·L€ĞÎ7D‚<qt&H‡ÃfŒü —Â)ÈÍ/è@ebÖøÌ%=?k<•ÈÈü\@—Ê3w$Ó€	ÀO*¼/¾TFôÙ·µZÑŞ^Gd¦gÀñx wkÚ•9§¤¬ºê¶×¸5×ÈÜ¨æ;˜ÖjN TxT®öŒ]BXËbQGón›†ãÍõ2÷Ú‘Hs½¥³ÊÀÖRWâ©‘=Ô™Ì®¬e–!p¦G‹yJ­{½¨±Và+İ3 [mšİJöÃêšJè2»¦²œ‰â®‡§5•ó¼a¸Æ¦J't”Nç á_SV[QªrVÙŒ¹‰Ğ¶†Æ2†IeU¹§f¦—tÆ¾’ºA¾T¡N™Æ€—zêdOÍ´DE–YÆõ“S§ú•‡Ÿ'’µ<Hù1yÜ™)?2’¿y|	ƒTë‹7HP;ù§äJŠ/W’ÿ7r%Y“Ã¿-W’5ƒıI¹’ü3æJrg®¤üÈ\Iî–üˆ\Iş®\Iùá¹’Ü%Wêj¾İÒ%ˆçà$~®tIö¦KÊOJ—änè²yãÏ2ÉUå'§LòÏš2ÉŞ”Iùñ)“|}Ê¤ü˜”I¾aÊ¤ü+)“\^8nL.E;}ôÊäNÊJv$û²#å§dGr×ìHùQÙ‘|ÃìHù)ÙUÖn†Ò‘øÈß™ø(ÿBâ#â£ü€ÄGf‰O÷ÜáŸ'4u¾ö.–4È‰pJü)ßLbu»;áHbµ³R¶ª—ÈÖW«áY÷ÕÂïÿ†aÒìÊ;+“*ÁYÍI¬®¨NòzÌõ]N¢}úÚÑdtƒŸVn¡ëÚU•\qobÉåòu3ù‡™ü]%—Tò±ä+3ù[3¹K¾¼/]øR%šÉÍäüòùòW•|6ˆ|šAÎ©ä“òñÙñÂÇÍä,4<;œù(I8s…|”D>TÉ_TòA
+ù³ƒ¼ßLN«ä”üérò9òG•¼Íß»‡œ8>J8q9>Šû}ˆpL%¿!ïªäw*ù­J~£’£Íä#áÂ;*9NŞN!o©äõ¥6áõPòš?9¬’WUòŠJ^VÉK*yQ%/¨äy•RÉs*9h#–Å
+TÒúìsB«Jİ?Exö9òìB~ÿ¯c…ıS\×È~ÿëX²O%Ï4“½*yZ%{Tò”Jv—’_™É®'c…]¥äÉváÉX²ÓNv Ò;®í*yB%ÛT²ÕN¶¨äñÍfáñ²ÙL+%-Ğ¤¥™lRÉÆGÂF•<j$	6”’GÖ[…G‚Èz+Y'“‡U²¶Ù$¬UI³‰4A§¦f²fµYXÓ“¬6“‡®U>'¬RÉƒS„Ÿ#.äˆ§Fÿ@,¹_%+W$
++U²"‘ÜdŞ—N–ßk–;È½Ò JÉ2àÔ²X²ÔF~©’%‹mÂ•,¶‘E*Y¨’*q]ûÅ=÷¿PÉ=÷»KÉü§0?–ÌSÉ\•Ì1“ÙF2K&õ*©»Bj¯š+ä®+¤Z%•T©dF$¹S%ÓmÂôñ¤R%÷ipS®’2•”ª¤D%SUâDŠ¯ÛdŠJnUÉd•M’…¢+d’L&ú	SH¡J&ÀÈ2H“ŒÇVa| Éw[Æø	·¨$Ï@rU’3Î*ä¨dœ•d«d,¼«’1YVaŒÉ
+3	YV2ÚDF©dd3Él&#T2œë#¿B2#éc‰K%ÃT2ôf»0ÔAnbn¶“!ƒMÂ×5l"ƒT’¦’ÂÀ+d@«0ÀAú÷3ı­¤Ÿô'©&’r“AHQÉM’œd’M$É@ûè…D+é£'	)¤w¯X¡w)éozÅ’x;é+ôL'q±¤G¬Aèa!±£’h•DYH$Ği'J)‰¸BÂ„ğRf"¡ÀÁP•„\!Á$n‚TXJ€S*ñ‡NşAÄ©‡JüTb‡v•Ø€V[±ŞC,¥Ä¬“Ñ_0©Ä­şÄ ÙJô*‘ ™¤ƒˆ¥„‡—<h€“ÀS¢î¹>[	R	nÅ¥KïÇ½ÿ_øAÿm¾÷'ìÿ°\Ïendstream
+endobj
+51 0 obj
+<<
+/Ascent 759.7656 /CapHeight 759.7656 /Descent -240.2344 /Flags 4 /FontBBox [ -1020.508 -462.8906 1793.457 1232.422 ] /FontFile2 50 0 R 
+  /FontName /AAAAAA+DejaVuSans /ItalicAngle 0 /MissingWidth 600.0977 /StemV 87 /Type /FontDescriptor
+>>
+endobj
+52 0 obj
+<<
+/BaseFont /AAAAAA+DejaVuSans /FirstChar 0 /FontDescriptor 51 0 R /LastChar 127 /Name /F3+0 /Subtype /TrueType 
+  /ToUnicode 49 0 R /Type /Font /Widths [ 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 
+  600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 
+  600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 600.0977 
+  600.0977 600.0977 317.8711 400.8789 459.9609 837.8906 636.2305 950.1953 779.7852 274.9023 
+  390.1367 390.1367 500 837.8906 317.8711 360.8398 317.8711 336.9141 636.2305 636.2305 
+  636.2305 636.2305 636.2305 636.2305 636.2305 636.2305 636.2305 636.2305 336.9141 336.9141 
+  837.8906 837.8906 837.8906 530.7617 1000 684.082 686.0352 698.2422 770.0195 631.8359 
+  575.1953 774.9023 751.9531 294.9219 294.9219 655.7617 557.1289 862.793 748.0469 787.1094 
+  603.0273 787.1094 694.8242 634.7656 610.8398 731.9336 684.082 988.7695 685.0586 610.8398 
+  685.0586 390.1367 336.9141 390.1367 837.8906 500 500 612.793 634.7656 549.8047 
+  634.7656 615.2344 352.0508 634.7656 633.7891 277.832 277.832 579.1016 277.832 974.1211 
+  633.7891 611.8164 634.7656 634.7656 411.1328 520.9961 392.0898 633.7891 591.7969 817.8711 
+  591.7969 591.7969 524.9023 636.2305 336.9141 636.2305 837.8906 600.0977 ]
+>>
+endobj
+53 0 obj
+<<
+/PageMode /UseNone /Pages 55 0 R /Type /Catalog
+>>
+endobj
+54 0 obj
+<<
+/Author (CyberPatriot 2026-2027 Handbook) /CreationDate (D:20261205155732-05'00') /Creator (anonymous) /Keywords () /ModDate (D:20261205155732-05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (39 ordered manual tasks, score deltas and unresolved findings) /Title (Debian 12 State Round - Progress Tracker) /Trapped /False
+>>
+endobj
+55 0 obj
+<<
+/Count 3 /Kids [ 15 0 R 30 0 R 44 0 R ] /Type /Pages
+>>
+endobj
+56 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2167
+>>
+stream
+Gatn'h/f&F&A[2p=6sG#D$Z="dcKF7=1^D_VG:ngS[h5lZHX6hjWeV'pW)/`_O.]mNKY<:GRZ0;oj`3R&ciq97/`1T!.QWZi]R</@Bfsp=:Qmb@D"S+Pt&;F6NtoHE@CSlLW($uco3jZ>;i4UafCQ69>V*!q@+5?^uDcgUu0aI/AdnWI$a8JGWb>nq;Q-DL=si=FCaS=/RUuUB@rfVk-c#'k)>qa@C:Z\bZCX>.]CNEg5$C"?\$lT%VlZOdF:6*o\=U!6[7C,*?H1=k]RHfU9:ca$b2)Z-;7j>r"-OO287aNB9j(cc8&rjinB"MgIf<u7`I@P%;_/MBMR+1Zb4Ch**:GJpYL^lj215Ij5QCFR+U3b=MV.BK#?'Q<K_'@7dMA[Ik$Y/*#auW\.XmXG9S&8L1C+H*<a#46W#gN##aplHGGD`*L8Q^;-jT?;((*a/=:9OQXJEgMaC$k:`MB&N%a0Y',Y?t,ECO4+?Ae)pj1M`^#NLFik;6@ZXq)IhGJeu-4M2cX6f[,b%1;Joi_?M6'Kl<nU$,P>2>Ah-eSjq'mYY^n6Ui6n8>>!8*_j5#n&qOjT_Ru=0TnA^sHu)9SaNQ8-[`nr3="t?0CIcLj/H?[7mkCLTl(i53']C%!EF^8VMkR3P_Hl:`jP)jm+:,llmcKH?mDGVbF3XV[f1uTUb!nKMdCW;HIe1;))FOOYMNKS7eB\@@cJI+nce`)#;uAJUZY7o(<A4h+Yjb\+G`gS/;kWZ2MQL(K^2=k[(UckM+*p4G#6Hg#W+mh:5tT1OZi-QQd-\Nu0^'G;C2URu?mPchck/m3R1H\\$YY\pitI;VFX"eFHcp:Hdn9_>!_H89od7l+KRb&iEp`oPE2NK0nYp(-N?C9WfMMGX1_:<6))bf/)gLZglT0iu$&<g*ENI$KWKnJ>J$Wq]lq[,TmkVaJ>2Zl5(7+.(`-thUSrVE><SX"GSK71k5ZbM2qkL4I'_.b4otNN#RUO1K!e-_^S%f2^<0\9U'J)P$J[NCP:@U!>pO\2T_*hQf)&EM("MpZ;T3\8=(jpE/eam;`HRG(h^n`d9=dtb9kLEk;^4dUpZMF2)DO]!fY2:Yb$\gIP3>5U^HQgJb`@/1<e]A0Gj2@h'KF"(a"\)Kns9AF#t7jh1:mK>po;Z:@3"'S.3C'G^J4<2WAm?5!=d-Bpip%B&&cJSt.@fPsSM1D2sFGWC0lpXNJ1)O>5l)>UX@ndr_e!(#(fL=sq9\?sO"m*!V_=Ha$+#Ju-9pYY*(Aehr)VhFhmnFQ1?d>;^DL;<6sgWF8e]b)Pk4@M-d0JkiP(bSNi#<i<J[AOG^f_!1&tfgM0HIfNcVAYSK.kq_\@KPhAK,uf.g@\Ui1Y&#R=L":O`_-]WoA[:<ZkuX^:1e]YJZZ`^<<W"mRj&>.s:']6jfq,@0NH@=%#[O9<U?e<5H3[N`_fXeZQ#,80+_>9L'phKmeM8MZ"Z!Z2&n(g4kNPQ?4YdkT/FmsdQ#+C]g`]dbQ3h>7`lcs*Z&UWJSlHtLb+sJGf0ihh>pbBN#:Q'8ENZ%DLmqB36#aS=SckD56fCp<3k/?O_R5pXE0Z^q/iU\U?Vp>hZDp_oQ-Q+rY!2+p9lV_,161pAR?UqGoBlnP*f@2%:<L)2o>,f;Hd>d8-GIuB"8HU_"(,LVq,3itTMUa:<Xmb/;14Z*Mm#jBU)to&CFjmTo\:]jHg4G"&p:4A/u$T>FM2'9?-;n`Q#*8^clmLrQAMbicUJrPJ"V.>.COtBL_W1&hVh-!BTkA4HqU]0_!a+`oSH%jDN30=G2j:NbTFuon=\gBAKtPKL@A2H-GJU_*4>V6q(<rCemC'b"!ceNlT(n=':9jkoOCQ'&?ZT6V9[Un*p7hI%*5mO(p`,aNs'WuaA6HPe(JtpF8]Z4K(kJnBJTO%%QDl&^J2bo5eO6@@o",La:i(4nI4U$RZG3nBZkd\'pWmWUoG>Y*ghZf=J)BPh)4eV@sq.lpDW>$>R=POi6iEYqPQ3l=T,5Z`QgQEA1S8@R&;+ngWmOSeT.Z2nQh'T&j=r3@K-7gP.PAT_fs_-YoTasrFn]X9'u;p9CAFTqj+--hR`Xj+UWM%:o&F"H%DI9h8+XGUDu&]^S883AQ]f--;:RJ@>^n!GDMHLmG[4Q&+-!Q\^]W_-O24HpaZ.[HT:m5>V>X#~>endstream
+endobj
+57 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2295
+>>
+stream
+Gatn(=``=U&:i[:/+t]7'9W??\doh5;Ar>9fp1XBoF[f?M)@^W4RBT,+5^@c[->NU1%s7Y&.$>I_]IGf!sa=Cr\r[8r&tA_,6Pqo^&mG#0$GtW4?miXLiRoq"'@M&jUep6bdTQcs5F$&BG/oqhMp#/OVoeD'?pK-q9QFhE,OT;9Xl5K*e.APq6oa(o<\60VH5^?O^Suh5d5FG_"j+amT?0S/trlaXDX^[o6%%4$L1O/\#KT+&)a<eb$$AoB^U@Xr.F#I[dYNbF/*^+7Q3-5<-=0NgMdq[ND*cHr2U#0[eQ_LS6,gIT4D,E`3fb%E-)J#(`>DEYd)0YXWt"CT&rbU`-ple:'WjaXp=nmqr.itbaccF74<+TL>2=Hdk0&BJiS2O^Fk^3g_u?X>UrA,6DXpCiAuPOKONAeTdf=>""F!gh]]t?Q=UM*S<jRceB.D,(;d>da)Gaj6U@h[.!>tQ`e-6K";(r50\>W$+:c'n?VcDpn%*2(f_:P>%U%$6N'^K!&r]tbQKsGYPLTcb)[0mZ9j5<PcP8>s\rT6SZ8M=jH&:Ee?\\TshPL38hT0N8/GN/0[kP)5@$R(/VVPdN;G/hi19t9G\#4[[3`#4oZ@DmuX!Cp/(=iK,?he,"!r<./8XkEp5/?2%n,R$Me^#n_Z%n]+)u'l?HY%)KXm9r9"m;kJ=]<]%IVk5\-*:-lQc,mj0pf,]Y'ZS6#.k]0U")AF&[nSX=[@DeUT;N3jdErVR26'?`ggH2`;/*Q1TK#Jr7B34F?G..j6=P'Mt=:N`RX&2,s@8R=L:Skg%j0?%):F:LADg]Y'(??X71GMj`s.iWRQ7"()l:YUO<#gKKj^90:S.Il7mo9C_*b(bJZZ3-VMgBr4q=(N'U;4k\U>X_po-Qc<!fl2SVVUc8.T_/a<I.LJ>'F-l0mu8<[0,8Y2W5XN7(OV7K=L4k[kR'e3Ff/5B1;K-hh8rZMhZ$c9ehkTLYI?5Bt#G(A\'%i/A=YThd3<^]E]Xr4>1hZ3!C-dk_b]hGGKP>mDJ/lb&9E\'bIE0>uRna/&%KmOY72tB#*e1r4j_Ym#rd"p1-,B^ZN+<;bn>bh_XNN-_t2Kc`&jbtA-f1?2A9,*SkWmQ_J?R/pQnc?0S_cU.b!u+-#@6f7M#Dt)H:cA[R!i7UuTY;!d>oR,OFI[':<Eq#4EG6KOU1+(ZEba-AZ:_86/B[l3",1#tUlLB.<EZ&n*b4gp]%4cL$IJspQ4YN/H\(/n'@=N'e.o.fH@Z9*j5n.\lF]B4W1t<E:&Kq'QmPh810(d!(,[ru;19D7FC.EH$\bZ@7ko/>JP7*@1W>ZB.J*6h`A&^:Tp[?96XJkF]A(JEp?<:@C8H`S_Y[CTDsU^$!+geCoK?l)-/s"ND:j.FmCc8ALh#)sb8nN%"T<b>=sgZZDdiOqdMNYPaN.D8lqQ-hX+c!#l$CF[_OtJ,9h&4Y(9uFqeCbOY'pBRSj43Z:N>4a$+B>ncrDUm1eJ%hZHGW(84(bLao-RF$cB5'Lo'BeS2jJeu'%2#'k':gi05",BGe\QL_MUpcUoZ\Z<_(+Z.NBE4eqn^WfJ8'?Hp:`YNF8.l/;rB)(!,c/ScXTk\mct0Ga2Hr%p2@C_`HW'AE,L4LB)Un9'm:PiQ?bi\FLd/\5LMgPt,XD<uPT.b)KYO(qp;X;S\!fe0tFBdIo);NTsUjffjl4]kc*/gd-Yp?Q3!/*!)C]rdf%E5/X+\&[&l5_kJk4\E43XH`tYt3k1s,m'J8g<0W'V9j&W!]/TM9J%Z_*g[k#Pc1JO<ML,T*=.JsJ't'!"q>U#D`gE]ndjr^NR9oPc5FnR57ApJkQb3Z:k=(`D,#?l)mCY]a:qMe)aU_(I=P0NPe2#undJhXQ7E3i7Ro:gQ]dgF9`4;.)8m7+/PI>QRVk0WtCs0BQ9=IJuGN0M8\)T+D</*DlXOlW;e2!3[pZGX8`^JCJ@kn!`3S#(Za9McIBa7g+f%D+>^FfMnI\El*5-N64Pp)24lT\%N?4r^2MEu^`?2]4-*RCl@^Pk\PnR=8bR/A[kX3'J\VE\?/`Fn;`n&fbE2[<9D08apK*e-P:UP)Sn)8SnEWhF`Z.]^.]`4img^c8uJjb`h76S6Kh+uRptQXRQ<am*5=SF0B3Chp:H:6TPFe*6>$e4Ok-Uk`jPPHh@X'LC>DNP:l=\::)ejZXFq>+N,^%dKW-c>r]XR)&:IpZtlVZVgt<a)-sI0:E[o;"U;Mf#iSA%U!+*d4?ueD]hNgU\%-T(nr&Z;L-qqb+GZlYd!D4/#!GcQR!QsD&?jCjF<XoG\m~>endstream
+endobj
+58 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2347
+>>
+stream
+Gatn(968iI&qKHM'n+<O`"W7A\N+JO,:00)O.;?n<:,ep+UMYm"sfc0eGf5[J>>S/%$=_kABJa%O625c7\`\n`XgJSE<bq$/^-Bj+;D7G+HGR!p(eFu.pKKEq^ZJJ\ipT-h[*_\@2JdH%FeFLW:'4oc6#H=j$<WpmI.:X8I[HAlT5kj:&r"$:F!NBp>'>-ZX(BCmX@#PN.Ms%de7>+5LeM+/(!*TG[3hi,F#Ld93tUpb:%i#'&^M)pLOuf4@,gCG>7;/m2Dkk6HaMgi7p`p)n>!PN?cd--E`gdKoPkc%gHk?XZp/q5('ub[Glum"4t#iKKY9QD)Rd6,2L`leT7pP-;SSeoeugib\0!hoTu!_J#S9]*EjKl(lh4-H5a:s1/6)N4Ym$R.@tKn&6ZC'O@BaCSY1^Iqj&6*@AejWE(1;4i!&b3(7R@J2,nQ=3O5SP2MhUD/a<rgg?qccko>TP8h=p)/l[CUb[SM13uo#j?ACbJL2ZN?kam%f29ft!0nV=jd)_G\`,`7l?b$l_B;c=\cjcGNIZM6f-m&"DV6\2:GcrYD5/V_-rdf8,rB*83q4:g[CEt!127nEF+TYl\a`G`@F<TaV+5gM(q`&\[54PFus*$Pe-THf;!:h(XXH5_ti@AWOn1Y'V1]Zg9%^>ipeMhX`'.&:@@<\nKXe6+D2RD<LQ^Od%;<68S.(QEI<V&?8W+5t.P,JipT4d)V`ug'Ig6E."^Kp(!h.lJ+:Of2'dLaKUm@WjW^"N=8B!ktCG/%98k4!Mu?@H(,]\+q+<j*%u;M7?Q&VW+bn(%mAH$2?X<?LV8]9KEQ[uX[plZZC0Um%^T<aOD#e'CDZi;1.T8m\1F%$n)&]G<-m#J-G<5U5iIMk4tmVKS!V&'udG4YZ3]oU;,/OAPJ['")uDf/o+8.)+eV)[B5T,O$dL)bH5`9mo;$p^>@Ek2U=OSHU7-r_a<_(4qI6TSl(^CIuln3!5Fl4]IZ):g#afQ%_]+JJfs/h?*A./8?6XE%!Ku;NjOH?csc$KsuXhD(68kOF.p;T%B&0$njJIjVIr/c8;1hk]T4VA-?WPj$<"I#W+@?[GA;pBi[?)fIcZbO;SsCR7=_Z<AsTpq/#X?^Z)2N*^klTg`_0'E9jKu)EUP?P0:Apr]Z=BkO`"V13%GaJ!@!KA)PLG,?L-d^7B$TV'6ZYg12amHkt7_-E0ZN^)^04-uo"@nu:FWs(KbY'DT7c\:gf5_0$Yn`d4@-)2[?18eg$IL_;L@L](&DeMHWtfrRJi(ct0GqedU9nlht4=J\Ek2:iQ,Eqrm.E!E=0-:5+S%i$B8<8rp*`AT'Ae-m(uO<<`deUaX_%"7uW/kY6eZ>N9^Sn3_`j]P(!Bn7E-m<F\"0="T*Y=Viahe24H11=a]IuRl:D+n'"&M"71&(pbdm-'5!WiOg#[6\ri4\9KiZ=rrKAfSc>90iC"nSBF'JBIe/,#kI9qit]FlEYE./i,h:bYVUBD,@9:STj?I_ph7p<Hu;[kJ.=b7k1BbJF4t]GGkXY8tB840Zn-g4VYlq-0D4"#1LZI@8@Xb,?[XZa\lk!l^GqYn4/T%],bgl0J3!FN0prM8OSR+T;Lm>Om<#:e/n-(BTI<6$2:f"W"ORu<U,9=T*2O,M(B+X-s>*?7+O/WV7rr?SN@:]6c(h:j6h@pQ8^S:_eU]Z2J!mQeI/$D>8ArsWoKLJ#O%[jQ]\.r2j#p):8G:6,jc4[4Qs5U9XN&70'WS*p]&u&Z;$s(*D:rtCp#5lO'Lg0eX3,??D\dc>nj@;9:mS2PdlCIj&m%V#LrHCA@65!9C40=FXn,.o=9dRS\B[AEd+nKpR&hc$An7o]`sJn3bbl4aoW54KjET^\>nVG.dNJ"c[^jUEX?:9:5)Ahmg-Ih9oqpX:4V-.1-mgj`CSq#"nK7Z]d1oJOfL9(=3@P9aOB;_I?_OZBZ.M0f7o4ZE;cl?>F,FF+A;k"-/mI?<d<G.LuWF8kgb!a\\%gOR)>i`C;*r$hS@t4p-5EH4:oOR;Y[EgUl+B5b#K:=F^P''p,4$AWiAoBdPRuhY.49'd**$?`a81"CWo!'SuWDC+*d]C/7]o6rM(mG8(4g[@o[#L?44<W:$Kc/[@HMP@G`<YU15:;0`Uc9bK"7M<=Ag"/q19GNmekM[ir_i:h>e.2l[3`WX?F]8i^,CMk3Wc@)j)2ijl)#2kn\e;:NtCH"ZEh;5O]n,^"nX'#MG*Np::TWMBC+^KrIOF"B%f%4O4#Y4&_>r^TGs;Jd:W;##b9nt[p2V)mV&m=-W;QktkES!D5c.PP:g&N_0Q;2PTYrZi+^-cVCD/XX<*M2!lgQWg(D%\;(%+h6L9#-Rq1Lq.gA~>endstream
 endobj
 xref
-0 23
+0 59
 0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000170 00000 n 
-0000000240 00000 n 
-0000000315 00000 n 
-0000005678 00000 n 
+0000000061 00000 n 
+0000000118 00000 n 
+0000000225 00000 n 
+0000000445 00000 n 
+0000000665 00000 n 
+0000000887 00000 n 
+0000001107 00000 n 
+0000001327 00000 n 
+0000001547 00000 n 
+0000001767 00000 n 
+0000001988 00000 n 
+0000002209 00000 n 
+0000002430 00000 n 
+0000002651 00000 n 
+0000002872 00000 n 
+0000003160 00000 n 
+0000003381 00000 n 
+0000003602 00000 n 
+0000003823 00000 n 
+0000004044 00000 n 
+0000004265 00000 n 
+0000004486 00000 n 
+0000004707 00000 n 
+0000004928 00000 n 
+0000005149 00000 n 
+0000005370 00000 n 
+0000005591 00000 n 
 0000005812 00000 n 
-0000011689 00000 n 
-0000011823 00000 n 
-0000018314 00000 n 
-0000018449 00000 n 
-0000024325 00000 n 
-0000024461 00000 n 
-0000030848 00000 n 
-0000030984 00000 n 
-0000037004 00000 n 
-0000037140 00000 n 
-0000042881 00000 n 
-0000043017 00000 n 
-0000049453 00000 n 
-0000049589 00000 n 
-0000053714 00000 n 
+0000006033 00000 n 
+0000006254 00000 n 
+0000006563 00000 n 
+0000006784 00000 n 
+0000007005 00000 n 
+0000007226 00000 n 
+0000007447 00000 n 
+0000007668 00000 n 
+0000007889 00000 n 
+0000008110 00000 n 
+0000008331 00000 n 
+0000008552 00000 n 
+0000008773 00000 n 
+0000008996 00000 n 
+0000009219 00000 n 
+0000009442 00000 n 
+0000009744 00000 n 
+0000010497 00000 n 
+0000028765 00000 n 
+0000029035 00000 n 
+0000030389 00000 n 
+0000031135 00000 n 
+0000049832 00000 n 
+0000050091 00000 n 
+0000051430 00000 n 
+0000051500 00000 n 
+0000051866 00000 n 
+0000051941 00000 n 
+0000054200 00000 n 
+0000056587 00000 n 
 trailer
-<< /Size 23 /Root 1 0 R >>
+<<
+/ID 
+[<29d39ad20b9e5060e2795cb78889ea8d><29d39ad20b9e5060e2795cb78889ea8d>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 54 0 R
+/Root 53 0 R
+/Size 59
+>>
 startxref
-53850
+59026
 %%EOF

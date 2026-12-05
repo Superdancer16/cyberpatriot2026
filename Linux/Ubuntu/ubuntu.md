@@ -888,7 +888,7 @@ Use [the firewall ownership and recovery procedure](../Mint/linux-mint.md#174-uf
 AutomaticLoginEnable=false
 TimedLoginEnable=false
 ```
-To inspect or change the login-screen user list, review `/etc/gdm3/greeter.dconf-defaults` and the version-specific procedure in [Debian step 8.3](../Debian/debian.md#83-hide-the-list-of-users-on-the-login-screen).
+To inspect or change the login-screen user list, review the installed GDM configuration and the [GNOME procedure for disabling the user list](https://help.gnome.org/system-admin-guide/login-userlist-disable.html).
 
 #### Screen lock: GNOME settings
 - [ ] **🎯 DO THIS (only if authorized) — Screen lock: GNOME settings**
