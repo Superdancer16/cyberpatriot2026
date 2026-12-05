@@ -11,7 +11,7 @@
 |---|---|---|---|
 | 🪟 **Windows 10 / 11** | [Windows workstation](Windows/windows-10-11.md) | [Windows forensics](Windows/forensics.md) | [Checklist PDF](Windows/Checklists/windows-10-11-checklist.pdf) |
 | 🖥️ **Windows Server / AD** | [Standalone Server guide](Server/windows-server.md) | [Server forensics](Server/forensics.md) | [Checklist PDF](Server/Checklists/windows-server-checklist.pdf) |
-| 🌐 **Cisco Packet Tracer / quiz** | [Packet Tracer](Cisco/packet-tracer.md) · [Networking quiz](Cisco/cisco-quiz.md) | Use activity tasks / topology first | [Cisco checklist PDF](Cisco/Checklists/cisco-packet-tracer-checklist.pdf) |
+| 🌐 **Cisco dCloud Packet Tracer / quiz** | [VM launch, configuration and submission guide](Cisco/packet-tracer.md) · [Networking quiz](Cisco/cisco-quiz.md) | Use activity tasks / topology first | [Cisco checklist PDF](Cisco/Checklists/cisco-packet-tracer-checklist.pdf) |
 | 🐧 **Debian 12/13** | [Debian handbook](Linux/Debian/debian.md) | [Linux forensics](Linux/forensics.md) | [Checklist PDF](Linux/Debian/Checklists/debian-checklist.pdf) |
 | 🌿 **Linux Mint** | [Linux Mint handbook](Linux/Mint/linux-mint.md) | [Linux forensics](Linux/forensics.md) | Manual reference only |
 | 🟠 **Ubuntu** | [Ubuntu handbook](Linux/Ubuntu/ubuntu.md) | [Linux forensics](Linux/forensics.md) | Manual reference only |
@@ -56,7 +56,7 @@ Misc/
 
 ## 📝 Editable checklist trackers
 
-The checklist PDFs above are for printing; use the matching Markdown when you want to record checkboxes in a branch.
+The checklist PDFs above are for printing; use the matching Markdown for practice progress. Keep competition-specific notes, credentials, session details and screenshots private and follow the current round's resource rules.
 
 [Windows 10/11](Windows/Checklists/windows-10-11-checklist.md) · [Windows Server](Server/Checklists/windows-server-checklist.md) · [Debian](Linux/Debian/Checklists/debian-checklist.md) · [Cisco](Cisco/Checklists/cisco-packet-tracer-checklist.md)
 

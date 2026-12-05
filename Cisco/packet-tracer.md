@@ -1,386 +1,288 @@
-# 🛠️ Cisco Packet Tracer — Complete CyberPatriot Step-by-Step Handbook
+# Cisco Packet Tracer - CyberPatriot dCloud VM Guide
 
-> [!TIP]
-> **🧭 Jump to a stage:** [📘 Basics](#stage-1) · [🚀 First steps](#stage-2) · [🛡️ Priority](#stage-3) · [⚙️ Practical work](#stage-4) · [🧰 Advanced](#stage-5) · [✅ Final](#stage-6)
-> **🎯 Goal:** Work from foundational concepts toward more complex configuration and scenario questions.
+**Updated: December 5, 2026.** Use this guide when your round delivers Packet Tracer through Cisco dCloud. Start with the browser/VM workflow, then use the configuration reference for the tasks in your assigned topology.
 
-> [!CAUTION]
-> **🛡️ Device-specific instructions rule.** Match each example to the assigned topology, device model and activity; don't overwrite working configurations or modify a grader.
+**Research basis:** The hosted-desktop procedure below is documented in Cisco/CyberPatriot's public dCloud instructions distributed in November 2025. The current CP-19 rules, technical specifications and round scopes were checked on the date above. A public CP-19 replacement for that illustrated walkthrough was not located; current round emails and on-screen instructions take priority if a control has changed. [Sources](#sources)
 
-**One comprehensive Packet Tracer guide:** configure, verify, troubleshoot, and preserve every network function required by an authorized CyberPatriot activity. It consolidates the former Cisco networking/configuration guide and the switching/routing/ACL troubleshooting guide, adds new detailed workflows, and retains the original command reference and labs below.
+**Jump to:** [Launch](#vm-start) | [Working in the VM](#work-in-vm) | [Access problems](#vm-recovery) | [IOS baseline](#baseline) | [Connectivity/VLANs](#connectivity) | [Routing](#routing) | [Services](#services) | [Security](#security) | [Advanced](#advanced) | [Network troubleshooting](#troubleshooting) | [Finish](#finish)
 
-> [!IMPORTANT]
-> **There is no universal maximum-score command list.** The actual Packet Tracer activity, task text, device capabilities, hidden grading rules and allowed tools control what is assessed. Never assume a recommendation earns points. Do not invent addresses, interface names, task passwords or router roles for a live activity. **Inspect → make the smallest task-required change → verify → record recovery → save.**
->
-> The examples below are **original practice configurations using documentation IPs**. Copy them only in a matching, authorized training topology after replacing every example address, interface, VLAN and credential. Commands are shown without IOS prompts so they can be pasted into the appropriate CLI mode. **Do not use commands unsupported by the selected Packet Tracer IOS device.**
+[Printable checklist](Checklists/cisco-packet-tracer-checklist.pdf) | [Editable checklist](Checklists/cisco-packet-tracer-checklist.md) | [Networking quiz study guide](cisco-quiz.md)
 
-> **Guide order:** Basics/Info → First Things to Do → High-priority connectivity → Services/security → Advanced features → Final verification. Exact activity task requirements take precedence; no particular configuration is guaranteed to earn points.
+## What changed
 
----
+Packet Tracer runs on a **hosted Windows 11 desktop through dCloud Web RDP**. [2] NetAcad supplies the round's launch link; the assessment launcher controls submission. [1][5]
 
-<a id="stage-1"></a>
-> [!IMPORTANT]
-> **🎯 TASK = complete the assigned Packet Tracer requirement.** **⭐ EASIEST WAY** tells you where to click or which CLI to use. Router/switch settings generally **require IOS CLI**; clicking opens the device rather than replacing the commands. **🔁 Alternate** is only a second way when one exists. Background explanations and recovery guidance appear in colored note/warning boxes. **Do not change anything the activity did not ask for.**
-
-## Part 1 — Basics / Information Needed
-
-> [!TIP]
-> 📘 **Know the essentials:** Definitions, tools and rules before starting.
-
-### Cisco basics you need before using the Packet Tracer CLI
-
-- [ ] **🎯 DO THIS —** Understand a **PC/host**, switch, router, gateway, interface/port, MAC address, IPv4 subnet, VLAN and trunk.
-- [ ] **🎯 DO THIS —** Know **User EXEC (>)**, **Privileged EXEC (#)**, **Global config ((config)#)**, and **interface config ((config-if)#)**.
-- [ ] **🎯 DO THIS —** Know that **show** commands inspect state while **configure terminal** changes the device. **end** returns to privileged EXEC, and a **no** command generally reverses a specific setting.
-- [ ] **🎯 DO THIS —** Understand saving: **copy running-config startup-config** saves active IOS changes; a Packet Tracer activity file must be saved/submitted separately.
-- [ ] **🎯 DO THIS —** Identify the activity's **required interfaces, addressing, passwords, VLANs and services** before making any change.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-enable
-show version
-show running-config
-show ip interface brief
-~~~
-
-**How to read a result:** Administratively down means the interface was shut by config; up/up indicates operational link status, not proof the web/DNS application works. Never use **erase startup-config** or **reload** as a generic recovery step.
-
----
-
-<a id="stage-2"></a>
-## Part 2 — First Things to Do
-
-> [!IMPORTANT]
-> 🚀 **First actions:** Read instructions and establish a safe starting point.
-
-Read the current task scope and learn the CLI before touching configuration.
-
-### CyberPatriot XIX (2026–2027): official Packet Tracer scope
-
-The [official CP-19 challenges-by-round page](https://www.uscyberpatriot.org/competition/current-competition/challenges-by-round) specifies the following **public** module ranges and challenge point totals. This is not a list of individual scoring requirements.
-
-| Division / round | Packet Tracer modules | Maximum challenge points shown |
-|---|---|---:|
-| All teams — practice round | Intro | Unscored |
-| High school — Round 1 | 1–7 | 20 |
-| High school — Round 2 | 1–11 and 21–22 | 20 |
-| High school — State Round | 1–17 | 70 |
-| High school — Semifinals, Platinum | 1–23 | 168 |
-| High school — Semifinals, Gold/Silver | 1–23 | 70 |
-| Middle school — introductory round | 1–7 | 20 |
-| Middle school — State Round | 1–11 and 21–22 | 20 |
-| Middle school — Semifinals | 1–17 and 21–22 | 20 |
-
-The official [CyberPatriot training page](https://www.uscyberpatriot.org/competition/training-materials) distinguishes the **NetAcad Content Course** (study material) from the **Competition Course** (graded quiz and Packet Tracer exercise). Follow the assigned modules for your round. The practical topics below are a **broad skills inventory**, not a prediction of every actual activity.
-
----
-
-### Start here: tasks, priority and navigation
-
-- [0. Read the activity, save safely, identify requirements](#0-before-you-configure-anything)
-- [1. Inventory devices, address plan and topology](#1-inventory-the-topology)
-- [2. IOS CLI and baseline inspection](#2-ios-cli-and-baseline-inspection)
-- [3. Physical interfaces, cabling and status](#3-physical-interfaces-and-links)
-- [4. End devices, servers and IP settings](#4-pcs-servers-and-ip-addressing)
-- [5. VLANs, access ports, trunks and management](#5-vlans-access-ports-and-trunks)
-- [6. Inter-VLAN routing](#6-inter-vlan-routing)
-- [7. Static, default and return routing](#7-static-and-default-routing)
-- [8. Dynamic routing: OSPF, EIGRP, RIP](#8-dynamic-routing-ospf-eigrp-and-rip)
-- [9. DHCP pools and relay](#9-dhcp-pools-and-relay)
-- [10. DNS, HTTP, email, FTP, TFTP](#10-server-and-application-services)
-- [11. Port security and edge protections](#11-port-security-and-switch-edge-protections)
-- [12. STP, EtherChannel and trunk protections](#12-stp-etherchannel-and-trunk-security)
-- [13. IPv4 ACLs and filtering](#13-ipv4-acls-and-filtering)
-- [14. NAT and PAT](#14-nat-and-pat)
-- [15. Wireless networks](#15-wireless-configuration)
-- [16. IPv6](#16-ipv6-addressing-and-routing)
-- [17. Secure router/switch management](#17-secure-device-management)
-- [18. Logging, neighbor discovery and management checks](#18-logging-and-management-visibility)
-- [19. Packet Tracer tools, simulation and scoring](#19-packet-tracer-simulation-and-activity-checks)
-- [20. Symptom-first troubleshooting and final verification](#20-symptom-first-troubleshooting)
-- [21. Expanded original Cisco configuration reference](#21-expanded-original-configuration-reference)
-- [22. Consolidated switch, routing and security troubleshooting](#22-consolidated-troubleshooting-reference)
-- [23. Source and safety notes](#23-sources-and-scope)
-
-This is **Packet Tracer practice**, not a substitute for the separate [Cisco quiz Q&A guide](cisco-quiz.md). Read a configuration step's **Before**, **Clicking**, **Typing (check)**, **Typing (change)**, **Verify**, and **Undo** blocks before attempting it.
-
----
-
-### 0. Before you configure anything
-
-- [ ] **🎯 DO THIS —** Read the complete activity instructions and save the required files.
-
-**⭐ EASIEST WAY — Packet Tracer GUI / device selection:**
-1. Open **Cisco Packet Tracer**, using a compatible installation from the official [Getting Started with Packet Tracer](https://www.netacad.com/courses/getting-started-cisco-packet-tracer/1000) course.
-2. In the activity's **Competition Course**, open/download the assigned exercise using the official instructions. A **.pka** activity can include grading and locked features; a **.pkt** file is a normal Packet Tracer network file.
-3. Read the entire **Instructions / Activity** pane (may be displayed separately). Read every device name, hostname, interface, IP/prefix, username, password, VLAN, required protocol, and what is **not** allowed to change.
-4. When permitted, **File → Save As** to preserve an original working copy. Retain the expected file type; do not convert a graded PKA into a generic PKT and expect its activity grading to survive.
-5. Keep a private task checklist. For each instruction note: **Device → exact interface/configuration → command/UI action → how to verify → done**.
-6. Do not immediately change all passwords, VLANs, routes or interface states. Some instructions **require an existing configuration to remain**.
-
-**Activity scoring:** Some practice PKA files expose a completion percentage, **Check Results**, or **Assessment Items**; others hide or restrict them. Use only the features presented and permitted by that particular activity. No visible feedback is **not proof of success or failure**. Do not bypass locked grading, seek live answer files, or edit the assessment.
-
-**Prioritize:** First restore necessary host IP/gateway/link connectivity, then VLAN/trunk, router interfaces/routes, services/DHCP/DNS, security and ACL tasks, then end-to-end verification. Follow the actual task order if dependencies differ.
-
----
-
-### 1. Inventory the topology
-
-- [ ] **🎯 DO THIS —** Completed a device/interface/address table before changing configuration.
-
-**⭐ EASIEST WAY — Packet Tracer GUI / device selection:** Select each router, switch, PC, server, AP and wireless router in the logical workspace. On routers/switches choose **CLI**, on PCs choose **Desktop → IP Configuration** and **Command Prompt**, and on Packet Tracer servers choose **Config / Services / Desktop** according to available tabs. Use **Physical** view when port modules or actual cabling must be inspected.
-
-| Inventory item | Example to record | Why it matters |
+| Where you are working | Purpose | Where to perform network tasks |
 |---|---|---|
-| Device model and role | S1 switch, R1 router, Server0 | IOS features differ |
-| Physical link | S1 Fa0/1 → R1 Gi0/0 | Commands must target the actual ports |
-| Client network | VLAN 10, 192.168.10.0/24 | Must match access port, gateway and route |
-| Gateway | R1 Gi0/0.10, 192.168.10.1 | Clients need a reachable next hop |
-| Required server | DNS server 192.168.20.10 | Wrong address creates false service failures |
-| Protocol/service | SSH, DHCP, HTTP, DNS, ACL | Verifies against activity objectives |
+| Your physical computer and browser | Reach NetAcad and the remote desktop | Browser navigation and connection checks |
+| The Windows desktop inside dCloud | Run the supplied assessment application | Follow its launcher and submission instructions |
+| Devices drawn inside Packet Tracer | The network you configure | Router/switch **CLI**; simulated PC **Desktop**; simulated server **Services** |
 
-**Use only numbers provided by the activity**. The following examples describe a training topology:
-- PC-A: 192.168.10.10/24, gateway 192.168.10.1, on VLAN 10;
-- PC-B: 192.168.20.10/24, gateway 192.168.20.1, on VLAN 20;
-- switch S1 connected to router R1 by a tagged uplink;
-- independent second router R2 may be used later in routing exercises.
+**Practical consequence:** Type IOS commands into the simulated router/switch CLI. Run client tests from the simulated PC. A command prompt on the hosted Windows desktop tests that workstation's network instead. Treat the supplied desktop as the assessment workstation; apply Windows hardening or software changes only if that task is explicitly assigned.
 
-**✅ Verify:** Match interface labels in the drawn topology and **show ip interface brief**. A switch port labelled Fa0/1 is different from Gi0/1; Packet Tracer switch models have different port counts.
+The CP-19 technical page currently lists **Packet Tracer 9.0.0 or higher**. Use the version supplied in the hosted session; the download listing is useful for separate practice installations, not a reason to update the competition desktop. VMware requirements on that page concern the downloaded competition images. [4]
+
+<a id="vm-start"></a>
+
+## 1. Prepare and launch the hosted activity
+
+### Before competition day
+
+- Read the coach's latest round instructions. Confirm the assigned division, tier, module scope, login details and official support route.
+- Confirm that the team's dCloud account is registered and that the team can receive its verification messages. Resolve account holds through the coach and official support before the round; old temporary alternate-email advice is not a standing policy. [1][2]
+- Check venue access against the current approved website list. CyberPatriot explicitly includes Cisco/dCloud-related sites; ask the venue's IT contact to resolve blocked access. [4]
+- Practise using a released training exercise. Keep the checklist and permitted reference material ready, and avoid placing credentials or activity details in this public repository.
+
+### Know which clock governs your work
+
+Under **CP-19 Rules Book section 3003**, the team's uninterrupted four-hour period starts when its first competition image is powered on. Start Cisco after that image, finish all challenges within that period and the allowed round window, and do not preview the actual challenge beforehand. [3]
+
+The documented dCloud practical also starts its own countdown at **Begin Test**. Remaining time there does not extend the team's deadline. A CP-18 Round 2 exception allowed separate scheduling in November 2025; that announcement explicitly limited the exception to that round. [1][3]
+
+### Launch during your permitted period
+
+1. Sign into **NetAcad** and **dcloud.cisco.com** in the same browser profile. Open the assigned round course and use its custom dCloud URL. [1]
+2. In the session, select the workstation/PC icon, then **Remote Access > Web RDP**. Allow initialization, which the published guide says can take five minutes. [2]
+3. Open **CyberPatriot-Test.exe**, enter the current team UID from the coach, and record the data center and session ID privately. [2]
+4. Read the launcher instructions. When ready, choose **Begin Test** and accept its warning. [2]
+5. Read every page of the activity instructions and its addressing table before changing devices. Record each requirement as **device -> interface/setting -> expected value -> verification**. [8]
+
+<a id="work-in-vm"></a>
+
+## 2. Work and save inside the VM
+
+### Keep three different actions straight
+
+| Action | What it preserves or completes |
+|---|---|
+| IOS `copy running-config startup-config` | Saves that simulated device's configuration for its next boot, when required |
+| Packet Tracer **File > Save / Ctrl+S** | Saves progress in the managed activity |
+| Assessment launcher **End Test**, followed by a successful upload report | Completes the submission workflow |
+
+**Use Ctrl+S frequently. Avoid Save As in the managed dCloud assessment:** the official troubleshooting notes warn that changing the saved file can cause the wrong file to be graded. Local practice copies use their own file instructions. [5]
+
+Before pressing a shortcut, click within the intended remote window. If the browser handles Ctrl+S, return to Packet Tracer and use its **File > Save** menu. For device configuration, enter a few commands at a time and check the prompt/output before continuing; stop at interactive questions such as RSA key size. If a click appears delayed, wait for the result before repeating it.
+
+### Read the task before selecting a recipe
+
+The configuration sections are independent practice examples using private IPv4 and documentation IPv6 addresses. Replace addresses, interface names, VLAN IDs, usernames and secrets with the exact task values. Configure only assigned features. A successful command is not proof that it satisfies the requested policy.
+
+Use **Check Results / Assessment Items** only if the activity exposes them and permits their use. A completion percentage is activity feedback; verify the required network behavior and follow the submission process. Preserve locked controls and assessment files. Cisco's activity documentation explains that instructions and available feedback depend on the activity. [8]
+
+For this season's assigned modules and challenge points, consult the live [Challenges and Scoring Values](https://www.uscyberpatriot.org/challenges-and-scoring-values/) page and the round instructions. The networking reference below covers a wider set of skills than any one round. [7]
+
+<a id="vm-recovery"></a>
+
+## 3. Fix remote-desktop and assessment problems
+
+First identify whether the problem is in the **browser connection**, **assessment launcher**, or **simulated network**. Use this section for the first two; use [network troubleshooting](#troubleshooting) for the devices in the topology.
+
+| Symptom | Action |
+|---|---|
+| Activity instructions disappeared | In Packet Tracer, select **Window > PT Activity**. [5] |
+| Entire Packet Tracer window minimized; normal Alt+Tab misses it | Press **Ctrl+Alt+Shift**, choose **Text Input**, then use on-screen **Alt**, followed by **Tab**. Release/deselect **Alt** afterward. [5] |
+| Remote display cuts off controls | Maximize the browser. Use **Ctrl+Alt+Shift > Display** to adjust the remote scaling/fit controls available in that client. Scroll if needed. [6] |
+| Packet Tracer accidentally closed | After roughly 30 seconds, use **Relaunch PT** in the assessment launcher. The timer continues. [5] |
+| Browser disconnected | Use **dCloud > My Hub > Sessions > View** for the existing session. Check its data center. Reconnect only within your allowed time. [3][5][6] |
+| Device clicks or shortcuts behave strangely | Check remote keyboard focus and release any highlighted modifier key. Return to the correct PT window before typing. |
+| Upload reports failure | Keep the report and session details; contact the current round's official support immediately for managed-file recovery. [3][5] |
+| Login, account hold or website access still fails | Use the round's support instructions. Avoid creating a new assessment session or changing the team identity as a guessed fix. |
+
+During CP-19 competition, use **CPOC's StartEx WebEx tech-support chat** (preferred) or **877-885-5716** to open a support request. Send supporting information by email only when staff request it. This updates the older dCloud PDF's email advice. [3]
+
+Give support the round, team identification requested by staff, data center, session ID, error text and when it occurred. Keep those details private. A support report does not replace any separate score-correction form the coach is instructed to submit.
 
 ---
 
-### 2. IOS CLI and baseline inspection
+<a id="baseline"></a>
 
-- [ ] **🎯 DO THIS —** Can identify each mode and collect a safe read-only baseline.
+## 4. Read the topology and establish a baseline
 
-| CLI prompt | Mode | What it allows |
+Work inside Packet Tracer's simulated devices. The remote Windows desktop is the application host; its operating-system settings are not Cisco router settings.
+
+### Record the assigned design
+
+| Record | What to write down |
+|---|---|
+| Device | Display label, required IOS hostname, model and role |
+| Link | Both device names and exact interface numbers |
+| Address | IPv4/mask or IPv6/prefix, gateway, DNS and DHCP/static choice |
+| Switching | Access VLAN, voice VLAN if specified, trunk/native/allowed VLANs |
+| Routing | Next hop, protocol, area/AS and required remote networks |
+| Security | Exact account, password, ACL policy, permitted management source |
+| Verification | Which client must reach which server/service; which flow must fail |
+
+The workspace label and IOS hostname can differ. Change the one the task actually names. A requirement for `GigabitEthernet0/0/0` is not interchangeable with `GigabitEthernet0/0`.
+
+**Examples below are independent teaching recipes.** Private IPv4 ranges such as `192.168.10.0/24` and `10.0.0.0/30` are lab examples; `198.51.100.0/24` and `2001:db8::/32` are documentation ranges. Replace example addresses, VLANs, interfaces, names and secrets with the assigned values. A later recipe may use a different interface role; do not paste all recipes into one device.
+
+### Open the correct interface
+
+| Device/task | Click path |
+|---|---|
+| Router or switch commands | Device → **CLI** → Enter |
+| Assigned console-cable connection | Console-connected PC → **Desktop → Terminal**, using assigned serial settings |
+| PC address, mask, gateway, DNS | PC → **Desktop → IP Configuration** |
+| PC connectivity tests | PC → **Desktop → Command Prompt** |
+| Server address | Server → **Desktop → IP Configuration** |
+| Server applications | Server → **Services** → requested service |
+| Wi-Fi client | Laptop/PC → **Desktop → PC Wireless**, when supported |
+| Physical modules/cables | **Physical** tab/view; alter hardware only when required |
+
+Tabs and commands depend on the device and may be locked by the activity. A disabled feature is not an invitation to unlock or replace the activity. [Packet Tracer PC help](https://tutorials.ptnetacad.net/help/default/config_PCs.htm) and [server help](https://tutorials.ptnetacad.net/help/default/config_servers.htm) explain the normal interface.
+
+### IOS modes and inspection
+
+| Prompt | Mode | How to reach it |
 |---|---|---|
-| S1> | User EXEC | Some inspection |
-| S1# | Privileged EXEC | Most show/diagnostic commands; enters config |
-| S1(config)# | Global config | Hostname, routing, users, VLAN selection |
-| S1(config-if)# | Interface config | Addresses, shutdown, switchport behavior |
-| S1(config-line)# | Line config | Console and VTY login |
-| S1(config-router)# | Routing protocol | OSPF/EIGRP/RIP settings |
+| `R1>` | User EXEC | Initial CLI |
+| `R1#` | Privileged EXEC | `enable` with authorized credentials |
+| `R1(config)#` | Global configuration | `configure terminal` from `#` |
+| `R1(config-if)#` | Interface configuration | `interface ...` from global configuration |
+| `R1(config-line)#` | Console/VTY configuration | `line console 0` or `line vty ...` |
+| `R1(config-router)#` | Routing process | `router ospf ...`, for example |
 
-**⭐ EASIEST WAY — Packet Tracer GUI / device selection:** Device → **CLI** → press Enter. If initial configuration dialog appears on a blank lab device, follow the lab instructions; do not erase the configured activity.
+`exit` moves up one configuration level; `end` returns to privileged EXEC. `?` shows available syntax, and Tab completes an unambiguous command. An error caret can mean a wrong mode, unsupported feature or misspelled argument.
 
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
+Start with these read-only commands:
 
-~~~text
+```text
 enable
 show version
 show running-config
 show startup-config
 show ip interface brief
-show interfaces
-~~~
+```
 
-For a switch, where supported:
+On switches, inspect `show vlan brief`, `show interfaces trunk`, `show interfaces status` and `show mac address-table`. On routers/L3 switches, inspect `show ip route`. Use only commands the selected device supports.
 
-~~~text
-show vlan brief
-show interfaces trunk
-show mac address-table
-~~~
+**Configuration blocks start at privileged EXEC (`#`) and end there unless a step explicitly continues an interactive command.** Run `end` first if currently in a configuration submode; run `enable` if at `>`. Commands change running state immediately. Record the previous setting, make one required change, test it, then save the managed activity with **Ctrl+S**. Follow the [finish procedure](#finish) for IOS startup configuration and final submission.
 
-> [!NOTE]
-> **What output means:** Interface state **up/up** usually means both interface and line protocol operate. **administratively down** means disabled by configuration; **down/down** can indicate cable, device, transceiver or shutdown. A trunk may be configured yet not carry the correct VLANs. A router often needs an IP route and a return route.
+To undo a change, restore its recorded previous value or remove that specific new command. `copy startup-config running-config` merges configuration; it is not a clean rollback. Do not use `erase startup-config`, `write erase`, `default interface`, `reload` or **Reset Activity** as general troubleshooting shortcuts.
 
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
+<a id="connectivity"></a>
 
-~~~text
-configure terminal
-hostname S1
-end
-show running-config
-~~~
+## 5. Links, endpoint addresses and VLANs
 
-> [!CAUTION]
-> **⚠️ Warning:** The hostname is an example only; use the requested name. From config mode, **exit** moves up one level; **end** returns to privileged EXEC; **?** displays context help. A **no** prefix usually removes/reverts a particular command, but can have a larger effect for some features—inspect first.
+### 5.1 Bring up the required link
 
-> [!WARNING]
-> **↩️ Undo:** Save the previous value before changing it. Restore the old hostname or targeted interface value. Do **not** use erase startup-config, write erase, or reload for routine troubleshooting.
+Inspect both cable endpoints and their actual ports. On the router/switch:
 
----
-
-### First-steps mini-checklist (complete before changing configurations)
-
-1. Read all activity instructions, record the exact topology and save a working copy **only when permitted**.
-2. Identify each device/port and PC address with its **actual IP, mask, gateway and DNS**.
-3. On switches inspect **show vlan brief** and **show interfaces trunk**.
-4. On routers inspect **show ip interface brief** and **show ip route**.
-5. On clients test local gateway, then remote subnet and the required application.
-6. Only then identify a missing task requirement; change one setting, retest, record it, save the working device/activity when instructed.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-show ip interface brief
-show vlan brief
-show interfaces trunk
-show ip route
-show access-lists
-~~~
-
-Router devices may not support switch-only commands; a basic Layer 2 switch may not support IP routing commands. **No output is not a hidden scoring answer**; confirm your device and privilege mode.
-
----
-
-<a id="stage-3"></a>
-## Part 3 — High-Priority Connectivity and Configuration
-
-> [!IMPORTANT]
-> 🛡️ **Core material:** Practice the essential skills and concepts before advanced variations.
-
-Interfaces, addressing, VLANs, trunks and routing form the foundation for many other tasks.
-
-### 3. Physical interfaces and links
-
-- [ ] **🎯 DO THIS —** Identified down interfaces and configured only those that the task needs enabled.
-
-**⭐ EASIEST WAY — Packet Tracer GUI / device selection:** Inspect the cable by hovering or using the physical links. End-device **Desktop → Command Prompt** can test connectivity once the link comes up. Choose the correct copper/fiber cable for the ports; automatic cable choice works in many Packet Tracer scenarios.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-enable
-show ip interface brief
-show interfaces status
-~~~
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-configure terminal
-interface gigabitEthernet 0/0
-no shutdown
-end
-~~~
-
-**✅ Check it worked:**
-
-~~~text
+```text
 show ip interface brief
 show interfaces gigabitEthernet 0/0
-~~~
+```
 
-> [!WARNING]
-> **↩️ Undo:** If the activity expressly requires that interface disabled, return to its original state using interface configuration then **shutdown**. Only shut a port after confirming it is **unused**; doing this to an uplink can disconnect multiple VLANs and invalidate other tasks.
+| State | Meaning and next check |
+|---|---|
+| Administratively down | Configuration disabled the interface; enable only if required |
+| Down/down | Check other endpoint, cable, device power and interface state |
+| Up/down | Physical link exists; inspect Layer 2/protocol details |
+| Up/up | Interface/protocol operational; still verify addressing and applications |
 
-**Common pitfalls:** Wrong physical port, disabled other endpoint, incompatible module/media, and confusing **up/down** versus **administratively down**. Cisco auto-MDIX support varies by device; do not assume a cable warning means VLAN configuration is wrong.
+Example: address and enable an assigned router LAN interface:
 
----
+```text
+configure terminal
+interface gigabitEthernet 0/0
+ip address 192.168.10.1 255.255.255.0
+no shutdown
+end
+```
 
-### 4. PCs, servers and IP addressing
+**Verify:** `show ip interface brief`, then ping that gateway from its LAN client. A Layer 2 switch's ordinary physical port does not take an IP address; use its management SVI instead.
 
-- [ ] **🎯 DO THIS —** Checked IP, subnet mask, default gateway and DNS of every required end device.
+For a serial link, check the DCE end with `show controllers serial ...` where supported. Configure a required clock rate on the DCE interface only; match encapsulation at both ends. Do not add a clock rate to Ethernet interfaces.
 
-**⭐ EASIEST WAY — Packet Tracer GUI / device selection:** PC → **Desktop → IP Configuration** → choose **Static** or **DHCP** exactly as instructed. For static IPv4 enter its IP, subnet mask, default gateway and DNS server. For IPv6 use the IPv6 section. Save/close the window; Packet Tracer generally persists settings within the activity file.
+**Undo:** Restore the old address and administrative state on that exact interface. Do not enable every unused port.
 
-**⭐ EASIEST WAY — Packet Tracer GUI / device selection:** Server → **Desktop → IP Configuration** (address), and **Services** for application features. A server's **Config** tab may offer interface settings as well.
+### 5.2 Configure a PC or server address
 
-**🔁 ALTERNATE OR NEXT STEP — Cisco IOS CLI (as needed by the task):**
+Open **Desktop → IP Configuration**. Choose **Static** or **DHCP** as assigned. For static IPv4, fill in the host IP, subnet mask, gateway and DNS server. The gateway must be reachable on the host's subnet; DNS is the resolver's address, which may be on another routed subnet.
 
-~~~text
+On **Desktop → Command Prompt**:
+
+```text
 ipconfig
 ping 192.168.10.1
-~~~
+```
 
-Replace the example gateway with the actual same-subnet router interface.
+These are simulated PC commands, not router IOS commands or commands for the hosted Windows desktop. Use `tracert` on a Packet Tracer PC and `traceroute` on IOS when available.
 
-**Subnet sanity checks:** A /24 uses 255.255.255.0; a /26 uses 255.255.255.192. An IPv4 host treats an off-subnet destination as traffic for its gateway; it ARPs for the gateway MAC, not the remote host's MAC. In an ordinary /26 subnet, the usable range excludes the network and broadcast address.
+**Check the subnet:** `192.168.10.77/26` has mask `255.255.255.192`, network `.64`, broadcast `.127` and ordinary usable hosts `.65–.126`. Avoid network/broadcast addresses and duplicate addresses. A `/24` mask is `255.255.255.0`; a `/30` mask is `255.255.255.252`.
 
-**✅ Verify:** Ping same-VLAN target, then local gateway, then destination on another subnet. A successful gateway ping does not prove DNS or HTTP is working; test them separately.
+**Verify in order:** same-LAN peer → own gateway → required remote IP → required application by name. A first ping may lose a packet while ARP resolves; repeat once after the link settles. A ping cannot prove DNS, HTTPS or authentication works.
 
-> [!WARNING]
-> **↩️ Undo:** Restore the recorded original IP configuration and re-run **ipconfig** and pings.
+**Undo:** Restore the recorded address mode and values; do not switch an assigned static server to DHCP as a shortcut.
 
----
+### 5.3 Create VLANs and assign access ports
 
-### 5. VLANs, access ports and trunks
+Example: VLAN 10 for a single client on `Fa0/5`:
 
-- [ ] **🎯 DO THIS —** Created the requested VLANs and verified each access port/uplink.
-
-> [!NOTE]
-> **💡 Why:** VLANs split Layer 2 broadcast domains. An access port serves one data VLAN; an 802.1Q trunk can carry several VLANs. **Native VLAN** treatment and allowed VLANs must be coordinated between ends.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-enable
-show vlan brief
-show interfaces trunk
-show spanning-tree
-~~~
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
+```text
 configure terminal
 vlan 10
 name STUDENTS
 exit
-vlan 20
-name STAFF
-exit
-end
-~~~
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-configure terminal
 interface fastEthernet 0/5
 switchport mode access
 switchport access vlan 10
 no shutdown
 end
-~~~
+```
 
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
+**Verify:** `show vlan brief` and `show interfaces fastEthernet 0/5 switchport`. Check that the intended client is physically connected to `Fa0/5`; a correct VLAN on an unused port does not help it.
 
-~~~text
+### 5.4 Configure the trunk between the correct devices
+
+Inspect `show interfaces trunk` before changing anything. Example: allow VLANs 10 and 20 on an existing intended trunk, preserving its other allowed VLANs:
+
+```text
 configure terminal
 interface gigabitEthernet 0/1
 switchport mode trunk
-switchport trunk allowed vlan 10,20
+switchport trunk allowed vlan add 10,20
 no shutdown
 end
-~~~
+```
 
-**Important:** Setting **switchport trunk allowed vlan 10,20** may *replace* an existing allowed list and drop a required management/voice VLAN. Read the current list before changing it; use an additive operation when appropriate, with device support checked. Some switches need **switchport trunk encapsulation dot1q**, but many models do not support or need that command.
+`switchport trunk allowed vlan 10,20` without `add` replaces the allowed list. Use replacement only when that exact list is required. If all VLANs are currently allowed, adding 10 and 20 does not restrict the trunk to those two.
 
-**✅ Check it worked:**
+Match the native VLAN and permitted VLANs at both ends. Some multilayer switch models require `switchport trunk encapsulation dot1q` before `switchport mode trunk`; fixed-802.1Q models such as the simulated 2960 do not accept that encapsulation command. Use `?` and the actual model.
 
-~~~text
-show vlan brief
-show interfaces trunk
-show running-config
-~~~
+**Verify:** `show interfaces trunk`, `show vlan brief`, and traffic across the uplink. A trunk port need not appear as an ordinary access port in `show vlan brief`.
 
-If supported, inspect a specific port using **show interfaces fastEthernet 0/5 switchport**.
+**Undo:** Restore the original port mode, native VLAN and allowed list. Preserve required management/voice VLANs.
 
-> [!WARNING]
-> **↩️ Undo:** Restore the exact previous access VLAN, allowed list, native VLAN and port mode from the baseline. Test existing required clients again.
+### 5.5 Give a Layer 2 switch a management address
 
----
+Example assumes VLAN 99 and gateway `192.168.99.1` already belong to the assigned design:
 
-### 6. Inter-VLAN routing
+```text
+configure terminal
+vlan 99
+exit
+interface vlan 99
+ip address 192.168.99.2 255.255.255.0
+no shutdown
+exit
+ip default-gateway 192.168.99.1
+end
+```
 
-- [ ] **🎯 DO THIS —** Selected the correct router-on-a-stick or Layer 3 switch design.
+The management SVI needs its VLAN and an active forwarding Layer 2 member or trunk carrying that VLAN. `no shutdown` alone may not bring the SVI up. This address manages the switch; it does not make a Layer 2 switch route user traffic.
 
-#### 6.1 Router-on-a-stick
+**Verify:** `show ip interface brief`, VLAN/trunk checks and ping/SSH from the authorized management host. On a multilayer switch with `ip routing` enabled, use routing-table routes instead of relying on `ip default-gateway`.
 
-> [!NOTE]
-> **🎯 What:** A router uses 802.1Q subinterfaces on a physical uplink to route between VLANs.
+<a id="routing"></a>
 
-**Before:** Switch-to-router port must be a trunk permitting the VLANs. The physical router interface must not be administratively down. The PC gateways must equal the respective router subinterface IPs.
+## 6. Inter-VLAN and remote-network routing
 
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
+### 6.1 Router-on-a-stick
 
-~~~text
-enable
+Use this design only when the assigned router uplink carries multiple VLANs. Its switch port must be a trunk. Example for VLANs 10 and 20:
+
+```text
 configure terminal
 interface gigabitEthernet 0/0
 no shutdown
@@ -393,112 +295,121 @@ interface gigabitEthernet 0/0.20
 encapsulation dot1Q 20
 ip address 192.168.20.1 255.255.255.0
 end
-~~~
+```
 
-**Verify (router):**
+For this tagged design the parent interface normally has no conflicting LAN IP. Inspect existing addressing before removing anything. A native VLAN subinterface uses the `native` keyword only when required and matched to the switch.
 
-~~~text
-show ip interface brief
-show ip route
-~~~
+**Verify:** `show ip interface brief`, `show ip route`, both PCs' gateways, trunk VLANs and permitted inter-VLAN traffic. Do not add static routes between networks already directly connected to this router.
 
-**Verify (PCs):** PC-A pings 192.168.10.1, PC-B pings 192.168.20.1, then PC-A tests PC-B where allowed. If inter-VLAN traffic fails, inspect the trunk, gateway/mask and ACL before adding random static routes.
+**Undo:** Restore the exact subinterface address/encapsulation and parent state. Removing a subinterface also removes its attached settings.
 
-> [!WARNING]
-> **↩️ Undo:** Restore the old physical/subinterface encapsulation, addresses and shutdown state. Removing an entire subinterface can disrupt an otherwise required VLAN.
+### 6.2 Route on a multilayer switch
 
-#### 6.2 Layer 3 switch SVIs
+This is an alternative gateway design, not an extra copy of the router-on-a-stick gateway:
 
-> [!NOTE]
-> **🎯 What:** A capable multilayer switch can route through a VLAN interface, after routing is enabled.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-enable
+```text
 configure terminal
 ip routing
 vlan 10
 exit
+vlan 20
+exit
 interface vlan 10
 ip address 192.168.10.1 255.255.255.0
 no shutdown
+exit
+interface vlan 20
+ip address 192.168.20.1 255.255.255.0
+no shutdown
 end
-~~~
+```
 
-**✅ Verify:**
+**Verify:** both SVIs are operational, connected routes exist, access/trunk VLAN membership is correct and clients use the appropriate SVI as gateway. Do not duplicate these gateway addresses on another device unless the activity explicitly uses a supported redundancy protocol.
 
-~~~text
-show ip interface brief
-show ip route
-show vlan brief
-~~~
+For an assigned routed physical port on a capable switch, use `no switchport` before its `ip address`; do not convert an existing access/trunk port without checking its dependencies.
 
-A VLAN SVI can be down because the VLAN lacks an active Layer 2 port. On a **Layer 2-only switch**, use an SVI for management and (if appropriate) **ip default-gateway ADDRESS**; **ip routing** may be unsupported.
+### 6.3 Static and default routes
 
----
+Example: R1 reaches remote LAN `192.168.30.0/24` through directly reachable neighbor `10.0.0.2`:
 
-### 7. Static and default routing
-
-- [ ] **🎯 DO THIS —** Verified forward **and return** routes before modifying topology.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-enable
-show ip route
-show ip interface brief
-~~~
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
+```text
 configure terminal
-ip route 192.168.30.0 255.255.255.0 192.168.12.2
+ip route 192.168.30.0 255.255.255.0 10.0.0.2
 end
-~~~
+```
 
-**Default route example** (only if next-hop is genuinely the upstream router):
+A default route is separate and appropriate only toward the assigned upstream:
 
-~~~text
+```text
 configure terminal
-ip route 0.0.0.0 0.0.0.0 192.168.12.2
+ip route 0.0.0.0 0.0.0.0 10.0.0.2
 end
-~~~
+```
 
-**✅ Verify:**
+**Verify:** ping the next hop, inspect `show ip route`, test a remote host and inspect the return route on the other router. The most specific matching prefix wins forwarding; administrative distance compares route sources for the same prefix.
 
-~~~text
-show ip route
-ping 192.168.12.2
-traceroute 192.168.30.10
-~~~
+**Undo:** from global configuration, remove only the exact inserted route, for example `no ip route 192.168.30.0 255.255.255.0 10.0.0.2`, and restore any previous route.
 
-> [!NOTE]
-> **Interpret:** Longest-prefix match chooses the most specific installed route for forwarding. Administrative distance selects between **competing route sources for the same prefix**. A successful forward ping can still fail if the destination network lacks a return route.
+### 6.4 OSPF
 
-> [!WARNING]
-> **↩️ Undo:** Remove only the exact static route inserted, if wrong, e.g. **no ip route 192.168.30.0 255.255.255.0 192.168.12.2** in configuration mode. Reinstall the original if previously present.
+Example: R1 has LAN `192.168.10.0/24` and neighbor link `10.0.0.0/30` on `Gi0/1`, both in area 0:
 
----
+```text
+configure terminal
+router ospf 1
+passive-interface default
+no passive-interface gigabitEthernet 0/1
+network 192.168.10.0 0.0.0.255 area 0
+network 10.0.0.0 0.0.0.3 area 0
+end
+```
 
-### 9. DHCP pools and relay
+Use the assigned process/area/interface values. This example intentionally forms neighbors only on `Gi0/1`; retain any other required neighbor-facing interfaces in an existing topology. The process ID is local to the router; router IDs must be unique. Set an explicitly required router ID carefully because changing an active process may require a disruptive restart before it takes effect.
 
-- [ ] **🎯 DO THIS —** Identified the DHCP server/relay, lease scope, excluded addresses, gateway and DNS.
+**Verify:** `show ip protocols`, `show ip ospf neighbor`, `show ip ospf interface brief` and `show ip route`. Expect FULL for a normal two-router adjacency; some non-DR router pairs on a multiaccess segment legitimately remain 2WAY. Check area, mask, hello/dead timers, authentication and passive state if neighbors fail.
 
-#### 9.1 Router as DHCP server
+**Undo:** restore the changed network/area/passive settings. Do not delete the whole OSPF process or clear every adjacency to fix one mismatch.
 
-**🔁 ALTERNATE OR NEXT STEP — Cisco IOS CLI (as needed by the task):**
+### 6.5 EIGRP and RIPv2, only when assigned
 
-~~~text
-show ip dhcp pool
-show ip dhcp binding
-show running-config
-~~~
+Classic EIGRP example using AS 100:
 
-**Example:**
+```text
+configure terminal
+router eigrp 100
+network 192.168.10.0 0.0.0.255
+network 10.0.0.0 0.0.0.3
+no auto-summary
+end
+```
 
-~~~text
+Check `show ip eigrp neighbors`, `show ip protocols` and `show ip route eigrp`. Peers need compatible AS and interface settings. Use the assigned passive-interface policy rather than advertising indiscriminately.
+
+RIPv2 is a different example, not an addition to the EIGRP recipe:
+
+```text
+configure terminal
+router rip
+version 2
+no auto-summary
+network 192.168.10.0
+network 10.0.0.0
+end
+```
+
+RIP's `network` statements select classful major networks; they do not take the OSPF-style wildcard/area syntax. Inspect `show ip protocols` and `show ip route rip`. RIP counts up to 15 hops; 16 is unreachable.
+
+**Undo:** restore the specific process settings that changed. Do not substitute one routing protocol for the required protocol just because it restores ping.
+
+<a id="services"></a>
+
+## 7. DHCP and server applications
+
+### 7.1 Router DHCP pool
+
+First locate the intended DHCP server. Do not create another server merely because a client has no lease. Example router pool reserves `.1–.20` for fixed devices:
+
+```text
 configure terminal
 ip dhcp excluded-address 192.168.10.1 192.168.10.20
 ip dhcp pool VLAN10
@@ -506,112 +417,115 @@ network 192.168.10.0 255.255.255.0
 default-router 192.168.10.1
 dns-server 192.168.20.10
 end
-~~~
+```
 
-**Explanation:** The excluded range protects fixed addresses. The pool must match the actual subnet and gateway. An excluded range is **not** a firewall rule.
+**Verify:** `show ip dhcp pool`, `show ip dhcp binding`, then a designated PC's **Desktop → IP Configuration → DHCP**. Check its actual IP, mask, gateway and DNS with `ipconfig`. Protect every assigned static address from the pool, not only the gateway.
 
-**✅ Verify:** On a test PC, **Desktop → IP Configuration → DHCP**, then **Desktop → Command Prompt → ipconfig**. Confirm address, mask, gateway and DNS, and ping the gateway.
+### 7.2 Relay to a DHCP server on another subnet
 
-#### 9.2 DHCP relay when server is on another subnet
+Apply the helper on the routed interface receiving the client's broadcasts:
 
-**Before:** The client-facing router interface needs the helper address—not an arbitrary uplink.
-
-~~~text
+```text
 configure terminal
 interface gigabitEthernet 0/0.10
 ip helper-address 192.168.20.10
 end
-~~~
+```
 
-**🔎 Check:**
+The remote server needs a pool for the client's subnet, and both sides need routes. A router acting only as relay will not necessarily show the server's leases in its own `show ip dhcp binding`; inspect the actual server and client instead.
 
-~~~text
-show running-config
-show ip dhcp binding
-~~~
+**Undo for DHCP:** restore the exact pool option or helper address. Do not clear every lease or delete a working pool to correct one DNS value.
 
-If the actual DHCP server is a Packet Tracer **Server**, the router's **show ip dhcp binding** may not contain its leases. Check the server's **Services → DHCP** and the client address instead.
+### 7.3 Configure Packet Tracer Server services
 
-> [!WARNING]
-> **↩️ Undo:** Restore the original pool/helper definition; do not clear all leases, reset the DHCP server, or force a new address from every client.
+Give the server its required fixed address first. In **Services**, enable only assigned services and use the exact records/accounts from the task. [Cisco's server help](https://tutorials.ptnetacad.net/help/default/config_servers.htm) documents these controls.
 
----
-
-<a id="research-expansion-fast-reachability-and-configuration-inspection"></a>
-### 🧩 fast reachability and configuration inspection
-
-- [ ] **🎯 DO THIS —** Check **one task at a time** and retain working neighboring VLANs/routes.
-
-| Task category often seen in learning exercises | Check first | Verify end-to-end |
+| Service | Configuration | Functional verification |
 |---|---|---|
-| IP address / gateway | PC Desktop → IP Configuration; show ip interface brief | PC ping local gateway |
-| Switch access VLAN | show vlan brief; specific interface config | Same-VLAN hosts communicate |
-| Trunk / router-on-a-stick | show interfaces trunk; router subinterface dot1Q | PC reaches each required gateway |
-| Static routes | show ip route, next hop | Destination and **return** route reachability |
-| DHCP | Router pool / Server Services → DHCP | PC receives correct lease, DNS, gateway |
-| DNS / Web | Server Services → DNS / HTTP | Required hostname opens in PC browser |
-| ACL | show access-lists; show ip interface | **Allowed** traffic works; **blocked** traffic fails |
-| SSH | show ip ssh; VTY and local user settings | Approved admin logs in over SSH |
-| Port security | show port-security interface | Allowed PC works without err-disabled port |
+| DHCP | Pool name, gateway, DNS, starting address, mask, maximum users; **Add/Save** | Client receives every required value |
+| DNS | Turn on DNS; add required A/CNAME or other supported records | Client resolves the assigned name |
+| HTTP/HTTPS | Enable required protocol; edit content only if requested | PC **Desktop → Web Browser** loads assigned URL |
+| Email | SMTP/POP3, domain, accounts; configure client **Desktop → Email** | Send and receive between test accounts |
+| FTP | Required user, password and permissions | PC command prompt connects and performs an allowed transfer |
+| TFTP | Enable required file service | Requested device transfer succeeds; confirm filename |
+| NTP/Syslog | Enable assigned server function | Device synchronizes or messages appear as required |
 
-**Why prioritized?** These are prerequisites for many other networking tasks and recur in public training checklists. **They are not a claim about secret Packet Tracer grading criteria.**
+A working page by IP but not by hostname points toward DNS, provided both tests target the same service. Check the client's DNS field, the server record and UDP/TCP filtering. Do not change the gateway to the DNS server's IP unless the task actually uses one device for both roles.
 
-**Common trap:** If the first ping times out because ARP is resolving, try it again after checking layer 2; do not immediately insert random static routes. On a permitted practice file, use **Simulation → Filters (ARP/ICMP/DHCP/DNS)** to see where a packet is lost.
+**Undo:** restore the individual service toggle, record, user permission or pool value. Leave unrelated required applications intact.
 
----
+<a id="security"></a>
 
-<a id="stage-4"></a>
-## Part 4 — Required Applications and Network Security
+## 8. Device access, switch protections and ACLs
 
-> [!TIP]
-> ⚙️ **Practice carefully:** Apply the methods to the actual exercise or study problem.
+### 8.1 Hostnames, secrets, console and SSH
 
-Apply security requirements only after verifying the network path and keeping required access.
+Inspect `show running-config`, `show line` and `show ip ssh`. Preserve the current console session while testing new access. Replace every uppercase placeholder with the exact assigned value; never enter handbook placeholder passwords literally.
 
-### 10. Server and application services
+Example for a device whose task requires local-user SSH authentication:
 
-- [ ] **🎯 DO THIS —** Verified that each required service works at **application level**, not just with ping.
+```text
+configure terminal
+hostname LAB-SW1
+enable secret REPLACE_ENABLE_SECRET
+username labadmin privilege 15 secret REPLACE_USER_SECRET
+ip domain-name lab.example
+end
+```
 
-**Packet Tracer server GUI:** Select **Server → Services**. The available tabs depend on model and simulator version: typically **DNS, DHCP, HTTP, FTP, EMAIL, TFTP**. Use the name/address and user credentials provided by the activity.
+Use privilege 15 only for an assigned full administrator. Keep existing AAA if the activity requires it; do not replace it with local authentication without instructions.
 
-| Service | Where to configure | Verification |
-|---|---|---|
-| DNS | Server → Services → DNS; add A/AAAA records if supported | PC browser opens assigned hostname / available name lookup |
-| DHCP | Server → Services → DHCP; set pool, mask, gateway, DNS | Test PC gets correct lease |
-| HTTP/HTTPS | Server → Services → HTTP; toggle only if required | PC **Desktop → Web Browser** loads expected page |
-| FTP/TFTP | Server → Services → FTP or TFTP | Required authorized transfer works; account/filename exact |
-| EMAIL | Server → Services → EMAIL; add domain/accounts | PC **Desktop → Email** sends/receives expected message |
-| NTP | Compatible Server device → Services → NTP if available | Router/device time checks and service status |
+If a suitable SSH key does not already exist, generate one using the supported syntax. The following is deliberately split at the interactive prompt:
 
-**Worked DNS + HTTP example (only in a matching lab):**
-1. Give Server0 static **192.168.20.10/24**, gateway **192.168.20.1**.
-2. Under **Services → DNS**, enable DNS if required; create **www.lab.example → 192.168.20.10**.
-3. Under **Services → HTTP**, enable HTTP if required; verify the supplied page exists.
-4. Point the test PC's DNS setting to **192.168.20.10**.
-5. In PC browser, open the required hostname. Verify a page loads—not just a ping to the IP.
+```text
+configure terminal
+crypto key generate rsa
+```
 
-**Troubleshooting:** If an IP works but hostname fails, inspect DNS service, record, client DNS address and routing. If ping works but web fails, inspect HTTP state, port, host record, firewall/ACL and relevant service configuration. Do not blindly toggle every service On.
+When asked for the modulus, enter the required supported size; use **2048 bits or stronger** for a practice device that supports it. If the device rejects the command/size, inspect `crypto key generate rsa ?` and its supported options. Do not automatically fall back to a weaker key or replace an existing key just to follow the example. Continue at `(config)#`; if you skipped key generation because a suitable key already exists, enter `configure terminal` first:
 
-> [!WARNING]
-> **↩️ Undo:** Restore the exact original record, service On/Off state and client settings. Do not delete other DNS records or mail accounts.
+```text
+ip ssh version 2
+line vty 0 4
+login local
+transport input ssh
+exec-timeout 5 0
+end
+```
 
----
+This sample covers VTY 0–4. If `show running-config` or `line vty ?` shows additional lines such as 5–15, apply the assigned policy to those as well. When supported, selecting `line vty 0 15` covers that whole range. [Cisco SSH guidance](https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html) confirms the hostname/domain, keys, authentication and VTY requirements.
 
-### 11. Port security and switch edge protections
+For a task requiring a **console line password**, use:
 
-- [ ] **🎯 DO THIS —** Identified **true end-host ports** and required number of endpoint MACs.
+```text
+configure terminal
+line console 0
+password REPLACE_CONSOLE_PASSWORD
+login
+exec-timeout 5 0
+logging synchronous
+end
+```
 
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
+If the task instead requires a **local-user console login**, create the authorized user first and use `login local` on the console. A line `password` and local-user authentication are different mechanisms; follow the required one. `exec-timeout 5 0` means five minutes, zero seconds; use the assigned timeout.
 
-~~~text
-show port-security
-show port-security interface fastEthernet 0/5
-show mac address-table
-~~~
+Other exact-task settings may include `banner motd`, `security passwords min-length` and `service password-encryption`. Use a banner delimiter absent from its required text. Password obfuscation is not equivalent to a strong secret hash, and adding a length policy can interfere with task-specified credentials.
 
-**Example (one-PC access port):**
+**Verify:** inspect all VTY ranges; confirm SSH v2 and a reachable management address. From the authorized simulated PC:
 
-~~~text
+```text
+ssh -l labadmin 192.168.99.2
+```
+
+Test a **new** session and its required privilege. Confirm Telnet is refused if SSH-only access was requested.
+
+**Undo:** use the preserved console session to restore the exact prior login/transport/account settings. Do not remove all users, keys or VTY access as a shortcut.
+
+### 8.2 Port security
+
+Identify a genuine endpoint access port and the required MAC count. Example for one approved PC:
+
+```text
 configure terminal
 interface fastEthernet 0/5
 switchport mode access
@@ -619,320 +533,116 @@ switchport port-security
 switchport port-security maximum 1
 switchport port-security violation restrict
 end
-~~~
+```
 
-**✅ Verify:** Run **show port-security interface fastEthernet 0/5**, confirm PC connectivity and inspect violation counters.
+Use `switchport port-security mac-address sticky` only when sticky learning is requested; learn the authorized endpoint, not an accidental first sender. A phone plus PC can require more than one MAC. Do not apply this example to a switch uplink.
 
-> [!CAUTION]
-> **⚠️** A phone plus PC, shared access port, or uplink may need more than one MAC. **restrict** drops unauthorized traffic while logging/counting; **shutdown** generally error-disables the port. Never apply a single-host policy to a switch uplink.
+**Verify:** `show port-security interface fastEthernet 0/5`, `show mac address-table` and approved-client traffic. `restrict` drops violating traffic while counting/reporting it; `shutdown` can error-disable the port. Use the task's violation mode.
 
-> [!WARNING]
-> **↩️ Undo:** Restore original port security maximum, violation mode and learned/sticky MAC behavior. Do not run **default interface** to undo one setting.
+**Undo/recover:** restore the original maximum, mode and specific secure/sticky MAC entry. Correct the violation before an authorized interface `shutdown` / `no shutdown` recovery; do not clear all switch security.
 
----
+### 8.3 STP, PortFast and BPDU Guard
 
-### 12. STP, EtherChannel and trunk security
+Inspect `show spanning-tree` and identify the intended root and redundant links. A blocking/discarding port can be normal loop prevention.
 
-- [ ] **🎯 DO THIS —** Distinguished switch uplinks from edge ports and recorded the working spanning tree.
+For a confirmed host-facing port, when required:
 
-#### 12.1 STP and BPDU Guard
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-show spanning-tree
-show spanning-tree vlan 10
-~~~
-
-On a **confirmed host-facing** interface only:
-
-~~~text
+```text
 configure terminal
 interface fastEthernet 0/5
 spanning-tree portfast
 spanning-tree bpduguard enable
 end
-~~~
+```
 
-**🔎 Check:** Verify endpoint traffic, spanning-tree topology and error-disable state. BPDU Guard may disable the port if it hears BPDUs; never apply PortFast/BPDU Guard indiscriminately to intentional switch-to-switch links. Restore old settings if wrong.
+**Verify:** the host works, the intended spanning tree remains and the port is not unexpectedly error-disabled. BPDU Guard can disable a port receiving BPDUs. Do not apply endpoint settings indiscriminately to inter-switch links, or disable STP to make every link green.
 
-#### 12.2 EtherChannel / LACP (only if required)
+**Undo:** restore the individual original interface settings. Find and remove the unintended switch/loop before recovering a guard-disabled port.
 
-**Before:** Confirm physical ports, speed/duplex, VLAN/trunk configuration and partner compatibility are consistent. Two cables alone do not mean an EtherChannel should be configured.
+### 8.4 Extended IPv4 ACL: translate the policy first
 
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
+Write down **source → destination → protocol/port → permit/deny → interface/direction**. `in` and `out` are relative to the router interface. ACL entries use first-match order and have an implicit deny at the end. A wildcard `0.0.0.255` matches a `/24`; it is not its subnet mask.
 
-~~~text
+Example policy: block HTTP from VLAN 10 to one server, permit other IP traffic. On this router, VLAN 10 enters `Gi0/0.10`:
+
+```text
+configure terminal
+ip access-list extended STUDENT_HTTP
+deny tcp 192.168.10.0 0.0.0.255 host 192.168.20.10 eq 80
+permit ip any any
+exit
+interface gigabitEthernet 0/0.10
+ip access-group STUDENT_HTTP in
+end
+```
+
+This deliberately allows other IP traffic; it is not a generic policy for every task. Port 443 is separate from port 80. Preserve existing required rules and the previous interface binding before changing either.
+
+**Verify:** `show access-lists`, `show ip interface gigabitEthernet 0/0.10`, a prohibited HTTP attempt and a permitted application test. A blocked ping is not proof that HTTP filtering is correct. Counters can be limited in the simulator.
+
+**Targeted undo:** remove this new binding, then restore the old binding if one existed:
+
+```text
+configure terminal
+interface gigabitEthernet 0/0.10
+no ip access-group STUDENT_HTTP in
+end
+```
+
+Do not delete an ACL still used elsewhere. Ordinary interface ACLs are not automatically stateful; account for required reply traffic and other interfaces' policies.
+
+### 8.5 Standard ACL and VTY management restriction
+
+A standard IPv4 ACL matches source addresses. Example permits management clients from `192.168.99.0/24` on VTY 0–4:
+
+```text
+configure terminal
+ip access-list standard MGMT_SOURCES
+permit 192.168.99.0 0.0.0.255
+exit
+line vty 0 4
+access-class MGMT_SOURCES in
+end
+```
+
+Apply the required policy to every actual VTY range, keep console access and test fresh allowed/denied SSH sessions. A VTY uses `access-class`; a routed interface uses `ip access-group`. An IPv4 ACL does not filter IPv6 traffic.
+
+**Undo:** remove only the new `access-class MGMT_SOURCES in` binding in the affected VTY ranges, then restore the previous policy.
+
+<a id="advanced"></a>
+
+## 9. Additional features when the activity requires them
+
+### 9.1 EtherChannel / LACP
+
+Confirm intended member ports, matching speed/duplex, trunk/native/allowed VLAN configuration and peer settings. Example for an assigned pair of matching Layer 2 trunk ports:
+
+```text
 configure terminal
 interface range fastEthernet 0/1 - 2
+switchport mode trunk
+switchport trunk allowed vlan 10,20
 channel-group 1 mode active
 exit
 interface port-channel 1
 switchport mode trunk
 switchport trunk allowed vlan 10,20
 end
-~~~
+```
 
-**🔎 Check:**
+The example sets an exact allowed list; preserve other required VLANs if adapting an existing channel. Configure the peer consistently. LACP can form with active/active or active/passive; passive/passive does not initiate negotiation. [Cisco's EtherChannel guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_e/configuration/guide/b_1522e_2960_2960c_2960s_2960sf_2960p_cg/m_1522e_layer2_etherchanl_2960_2960s_cg.html) describes compatibility requirements.
 
-~~~text
-show etherchannel summary
-show interfaces trunk
-~~~
+**Verify:** `show etherchannel summary` and `show interfaces trunk`. Read the flag legend; confirm the intended members are bundled, not suspended or operating individually. Test traffic.
 
-> [!NOTE]
-> **🧠 Interpretation:** A bundled Port-channel must actually form with intended members. **LACP active/active** or **active/passive** can negotiate; passive/passive does not form an LACP bundle. Some Packet Tracer models have limited EtherChannel support. Restoring incorrectly applied channels requires returning each member and the port-channel to its recorded configuration.
+**Undo:** restore the recorded member and port-channel configurations together. Removing a channel can change loop prevention and disconnect an uplink.
 
-#### 12.3 DTP and trunk security (when available)
+### 9.2 NAT / PAT
 
-- Set access ports explicitly as access ports rather than leaving them dynamically negotiable.
-- On confirmed static trunks, consider disabling dynamic negotiation where the actual IOS supports it and the activity calls for it.
-- Match native VLAN and allowed VLAN list at both ends. Do not silently prune a management VLAN.
+NAT translates addresses; PAT overload shares an outside address using transport identifiers. It does not create missing routes or real Internet connectivity inside Packet Tracer.
 
-**✅ Verify:** **show interfaces trunk**, **show vlan brief**, **show spanning-tree** and required end-to-end tests.
+Example assumes `Gi0/0` already serves inside `192.168.10.0/24`, and `Gi0/1` already has the assigned outside address and upstream route. First ensure ACL 10 is unused or already the intended NAT selector:
 
----
-
-### 13. IPv4 ACLs and filtering
-
-- [ ] **🎯 DO THIS —** Wrote the required **source, destination, protocol, port and direction** in plain English.
-
-**Key ideas:** Standard IPv4 ACLs mainly match **source address**; extended ACLs can match source, destination, protocol and TCP/UDP ports. ACL entries run **top to bottom**, first match applies, and an **implicit deny** is present if no rule permits traffic. The wildcard mask **0** bits must match while **1** bits are ignored.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-show access-lists
-show ip interface
-show running-config
-~~~
-
-#### 13.1 Standard named ACL example
-
-For a lab that **only allows subnet 192.168.10.0/24** in the specified location:
-
-~~~text
-configure terminal
-ip access-list standard LAB10
-permit 192.168.10.0 0.0.0.255
-exit
-interface gigabitEthernet 0/1
-ip access-group LAB10 out
-end
-~~~
-
-> [!CAUTION]
-> **⚠️ Warning:** This example denies all other IPv4 sources at this interface; use only if it is precisely the task's intended policy and placement. Standard ACLs cannot express a destination TCP port.
-
-#### 13.2 Extended named ACL example
-
-In a lab that must **deny HTTP from 192.168.10.0/24 to host 192.168.20.10 but allow everything else**:
-
-~~~text
-configure terminal
-ip access-list extended LAB_HTTP_BLOCK
-deny tcp 192.168.10.0 0.0.0.255 host 192.168.20.10 eq 80
-permit ip any any
-exit
-interface gigabitEthernet 0/0.10
-ip access-group LAB_HTTP_BLOCK in
-end
-~~~
-
-> [!NOTE]
-> **What the command means:** Denies only matching TCP/80 requests; the final permit allows other IP traffic; **in** means entering this specific router interface. Port 443 is a different service and is not automatically denied.
-
-**✅ Verification:**
-
-~~~text
-show access-lists LAB_HTTP_BLOCK
-show ip interface gigabitEthernet 0/0.10
-~~~
-
-Perform **both** a prohibited HTTP connection test and a permitted connection test from an authorized client. On some devices the hit counter is limited or not updated in Packet Tracer; functional tests matter.
-
-> [!WARNING]
-> **Undo (remove only the new interface binding, then restore any previous binding):**
-
-~~~text
-configure terminal
-interface gigabitEthernet 0/0.10
-no ip access-group LAB_HTTP_BLOCK in
-end
-~~~
-
-Do not delete a named ACL that other interfaces or systems still use. ACL direction, reversed source/destination and wildcard masks are very common scoring mistakes.
-
----
-
-### 17. Secure device management
-
-- [ ] **🎯 DO THIS —** Checked access to console/VTY and required SSH **before** changing authentication.
-
-> [!NOTE]
-> **💡 Why:** Router/switch management is a frequent security configuration skill. Modern SSH is preferred to Telnet; Cisco-supported key algorithms and the Packet Tracer emulator vary by IOS model.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-show running-config
-show ip ssh
-show users
-~~~
-
-**Example practice configuration (replace device name, domain, username, password; avoid putting live secrets in shared docs):**
-
-~~~text
-configure terminal
-hostname S1
-ip domain-name lab.example
-username cpadmin privilege 15 secret ReplaceWithUniqueAuthorizedSecret
-enable secret ReplaceWithDifferentAuthorizedSecret
-crypto key generate rsa
-ip ssh version 2
-line vty 0 4
-login local
-transport input ssh
-end
-~~~
-
-**Important:** On some IOS releases **crypto key generate rsa** opens an interactive question about modulus (choose a supported strong key length); on others syntax differs. Do not paste the literal placeholder passwords on a real or competition device. Some simulators only support smaller RSA sizes than modern equipment. Do not change management credentials if the task provides required ones and you lack recovery access.
-
-**✅ Verification:**
-1. Confirm the management SVI/router interface has an IP and can be reached by the authorized management host.
-2. Use **show ip ssh** to confirm SSH is enabled where supported.
-3. From an authorized client, open the supported SSH client (Packet Tracer PC → Desktop → Command Prompt or available SSH interface) and test authentication.
-4. Confirm Telnet is disabled if the activity requires SSH-only access.
-5. Re-open the console/VTY configuration in **show running-config**.
-
-> [!WARNING]
-> **↩️ Undo:** With console access, restore old account/VTY/SSH configuration from baseline. Do **not** remove all keys, disable all VTY lines or overwrite the enable secret blindly.
-
-**Optional tasks only when assigned:** hostname, MOTD banner, console login policy, login blocking/throttling, password minimum length, service-password-encryption. **service password-encryption is weak obfuscation for some plaintext credentials—not strong hashing.**
-
----
-
-<a id="research-expansion-cisco-command-safety-and-compatibility"></a>
-### 🧩 Cisco command safety and compatibility
-
-- [ ] **🎯 DO THIS —** Confirm the switch/router model before copying an IOS block: FastEthernet and GigabitEthernet port numbering varies.
-- [ ] **🎯 DO THIS —** Check interfaces and VLANs at **both ends**; one enabled trunk cannot compensate for an incorrect far-end allowed VLAN list.
-- [ ] **🎯 DO THIS —** On packet-filtering activities, document source, destination, transport, port and **direction** before applying a standard/extended ACL.
-- [ ] **🎯 DO THIS —** On SSH tasks, preserve console/authorized access first; don't replace provided passwords/keys with a public sample.
-- [ ] **🎯 DO THIS —** Test required server/client functions and save only after validation.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-show version
-show interfaces
-show ip route
-show access-lists
-show running-config
-~~~
-
-**Recovery:** A change made in a session is not necessarily persisted. Restore the exact baseline setting rather than resetting a whole interface or erasing startup configuration. Packet Tracer emulates an IOS subset; unsupported commands should lead you to device/task documentation, not improvisation.
-
----
-
-<a id="stage-5"></a>
-## Part 5 — Advanced Routing, NAT, Wireless, IPv6 and Debugging
-
-> [!NOTE]
-> 🧰 **Deep reference:** Explore advanced cases, troubleshooting and common misconceptions.
-
-Dynamic routing, NAT/PAT, Wi-Fi, IPv6, simulation and full command references follow the high-priority basics.
-
-### 8. Dynamic routing: OSPF, EIGRP and RIP
-
-- [ ] **🎯 DO THIS —** Confirmed the activity's exact routing protocol, area/AS, networks and router IDs.
-
-#### 8.1 OSPF (Open Shortest Path First)
-
-**Before:** Router links need appropriate IP/subnet, routing protocol compatibility, and correct OSPF area. OSPF uses **cost**; an interface's OSPF priority is for certain DR/BDR elections, not the path metric.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-show ip route
-show ip ospf neighbor
-show ip ospf interface brief
-~~~
-
-**Example (R1 advertising two /24 subnets into area 0; match exact topology):**
-
-~~~text
-enable
-configure terminal
-router ospf 1
-network 192.168.10.0 0.0.0.255 area 0
-network 192.168.12.0 0.0.0.255 area 0
-end
-~~~
-
-**✅ Verify:** Confirm expected neighbor state **FULL** when applicable, OSPF-learned routes (often **O**) in **show ip route**, and allowed host traffic. Some network types need different adjacency expectations. Avoid debugging OSPF by changing every router ID at once.
-
-#### 8.2 EIGRP (if assigned)
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-configure terminal
-router eigrp 100
-network 192.168.10.0 0.0.0.255
-network 192.168.12.0 0.0.0.255
-no auto-summary
-end
-~~~
-
-**🔎 Check:**
-
-~~~text
-show ip eigrp neighbors
-show ip route eigrp
-~~~
-
-EIGRP classic behavior varies by IOS/device; default metric primarily considers minimum bandwidth and total delay. The same AS number and compatible network settings are essential for neighbors in this simplified example. Do not replace an assigned OSPF protocol with EIGRP.
-
-#### 8.3 RIPv2 (only if assigned)
-
-~~~text
-configure terminal
-router rip
-version 2
-no auto-summary
-network 192.168.10.0
-network 192.168.12.0
-end
-~~~
-
-This example is **illustrative**: RIP network statements are historically classful selection statements and must be matched to the actual connected networks/implementation. Check **show ip protocols** and **show ip route rip**. RIP's usable hop count ends at **15**; 16 represents unreachable.
-
-**Recovery for any dynamic protocol:** Restore the exact previous network/area/AS/route configuration from baseline. Do not clear all routing processes or delete an area's entire configuration without knowing the required routing design.
-
----
-
-### 14. NAT and PAT
-
-- [ ] **🎯 DO THIS —** Confirmed NAT is **explicitly required** and identified inside/outside interfaces.
-
-> [!NOTE]
-> **💡 Why:** NAT translates IP addresses; **PAT (NAT overload)** lets multiple inside hosts share a translated address via port mappings. NAT is not a substitute for routing, and not every local network activity needs it.
-
-**Topology example:** R1 inside = 192.168.10.0/24 on Gi0/0, outside = Gi0/1 with a valid upstream address and default route from the actual lab. **Do not assume public Internet connectivity exists in Packet Tracer.**
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-show ip interface brief
-show ip route
-show ip nat translations
-show ip nat statistics
-~~~
-
-**Example configuration (only when inside/outside ports are already correctly addressed):**
-
-~~~text
+```text
 configure terminal
 access-list 10 permit 192.168.10.0 0.0.0.255
 interface gigabitEthernet 0/0
@@ -943,1335 +653,151 @@ ip nat outside
 exit
 ip nat inside source list 10 interface gigabitEthernet 0/1 overload
 end
-~~~
+```
 
-**Explanation:** ACL 10 **selects which inside source addresses can be translated**. It is not an inbound Internet firewall ACL. The Gi0/1 address is used as the translated source; the outside route and remote return path still must be valid.
+ACL 10 here selects sources for translation; it is not automatically an interface firewall. See [Cisco NAT configuration](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/13772-12.html).
 
-**✅ Verify:** Generate a permitted client connection to a configured external test host. Then run:
+**Verify:** generate allowed client traffic to the configured external test server, then inspect `show ip nat translations` and `show ip nat statistics`. An idle translation table can be empty. Check upstream and return routes before rewriting NAT.
 
-~~~text
-show ip nat translations
-show ip nat statistics
-~~~
+**Undo:** remove the exact new overload mapping and restore interface NAT roles. Preserve any ACL used by another feature.
 
-An empty translation table without matching traffic doesn't necessarily mean a bad configuration.
+### 9.3 Wireless
 
-> [!WARNING]
-> **↩️ Undo:** Remove only the NAT overload mapping and the interface inside/outside statements you added, restoring any previous settings. Preserve ACL 10 if it is used by other features. [Cisco NAT configuration reference](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/13772-12.html).
+1. Select the assigned AP/wireless router → **Config** or **GUI** as available.
+2. Set the exact SSID, supported task-required security mode and passphrase. Configure LAN/WAN/DHCP only for the device's assigned role.
+3. On the client, confirm a compatible wireless adapter. If a module change is required, follow the device's physical power-off procedure.
+4. Open **Desktop → PC Wireless**, associate with the exact SSID, then check IP/gateway/DNS.
 
----
+WPA2-Personal/AES is common in simplified labs; use the activity's supported requirement. Do not invent a WPA3 option on a device that lacks it. Enterprise authentication also needs the specified server configuration.
 
-### 15. Wireless configuration
+**Verify:** association, correct address, gateway and application access. **Undo:** restore the individual SSID/security/address values and reconnect the test client.
 
-- [ ] **🎯 DO THIS —** Confirmed required SSID, access point/router model, client adapters, security type and IP plan.
+### 9.4 IPv6
 
-**⭐ EASIEST WAY — Packet Tracer GUI / device selection:**
-1. Select the **Wireless Router** or **Access Point** device; use **GUI**, **Config**, or **Wireless** tab as available. These tabs differ across device models.
-2. Set the required **SSID** exactly (case sensitive). On a training wireless router, configure WAN/LAN and DHCP **only if** the exercise assigns that role.
-3. Choose the strongest **supported and task-required** authentication—commonly **WPA2-Personal (AES)** in simplified Packet Tracer labs. Not all Packet Tracer wireless devices support WPA3; do not assume that unavailable options can be forced.
-4. Enter the specified passphrase **only if the activity supplies or authorizes one**. Do not reuse handbook example credentials.
-5. On the laptop/PC, confirm it has a compatible wireless NIC/module (if relevant, check **Physical** view and follow safe power-off/module-change steps).
-6. Open **Desktop → PC Wireless** or the available wireless client utility; select the exact SSID; enter its passphrase and connect.
-7. Check **Desktop → IP Configuration**: DHCP/static address, mask, gateway, DNS as required.
+Example routed LAN using the documentation prefix:
 
-**✅ Verify:** Confirm association, received correct IP settings, ping gateway, and test required HTTP/DNS/application service. Intermittent connection may mean wrong authentication, incorrect channel/coverage, incompatible adapter or IP/gateway error.
-
-**Security concepts:** WEP is obsolete/insecure. Hiding the SSID is not meaningful protection. Guest/client isolation might break required peer connectivity. Enterprise 802.1X/RADIUS requires its corresponding server and supported simulator features.
-
-> [!WARNING]
-> **↩️ Undo:** Restore SSID, security mode, authorized credentials and DHCP settings recorded at baseline, then reconnect the test client.
-
----
-
-### 16. IPv6 addressing and routing
-
-- [ ] **🎯 DO THIS —** Verified actual IPv6 prefixes, gateway and router feature support.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-show ipv6 interface brief
-show ipv6 route
-show running-config
-~~~
-
-**Example only (two-router or LAN IPv6 lab):**
-
-~~~text
+```text
 configure terminal
 ipv6 unicast-routing
 interface gigabitEthernet 0/0
 ipv6 address 2001:DB8:10::1/64
 no shutdown
 end
-~~~
+```
 
-**Verify (router):**
+Example remote-prefix route through an assigned reachable global next hop:
 
-~~~text
-show ipv6 interface brief
-show ipv6 route
-~~~
-
-**Verify (PC):** Desktop → IP Configuration → IPv6 (if supported) and test an assigned IPv6 destination. Router Advertisements can support SLAAC in supported scenarios. IPv6 uses **Neighbor Discovery**, not ARP; a link-local address alone is not proof global routing works.
-
-**Static IPv6 example (only if a remote prefix and correct next-hop are assigned):**
-
-~~~text
+```text
 configure terminal
 ipv6 route 2001:DB8:20::/64 2001:DB8:12::2
 end
-~~~
-
-> [!WARNING]
-> **↩️ Undo:** Restore only the original IPv6 interface address/route and routing switch if changed. Do not disable IPv6 globally on a task that requires it.
-
----
-
-### 18. Logging and management visibility
-
-- [ ] **🎯 DO THIS —** Inspected time, logging, neighbors and active sessions.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-show clock
-show logging
-show cdp neighbors
-show lldp neighbors
-show users
-show running-config
-~~~
-
-**Notes:** CDP is Cisco-originated; LLDP is standards-based. They can reveal connected device identity and interface, but may be disabled; using a neighbor command is not a reason to enable the protocol unless the activity calls for it.
-
-**Optional simple local log settings on supported IOS:**
-
-~~~text
-configure terminal
-service timestamps log datetime msec
-logging buffered 16384 informational
-end
-~~~
-
-**✅ Verify:** **show logging** and **show clock**, then test actual required clients. External syslog, NTP or SNMP configuration requires a correct server/service and allowed ports. SNMP v1/v2c community strings are not equivalent to SNMPv3 authentication/privacy. Never enable an externally accessible management protocol solely because a generic checklist recommends it.
-
----
-
-### 19. Packet Tracer Simulation and activity checks
-
-- [ ] **🎯 DO THIS —** Used Packet Tracer diagnostics appropriately without altering the grader.
-
-**⭐ EASIEST WAY — Packet Tracer GUI / device selection:** In the lower-right Packet Tracer UI, switch between **Realtime** and **Simulation**. In Simulation use **Edit Filters** to show only relevant protocols (ARP, ICMP, DHCP, DNS, HTTP, etc. if available). Click **Capture/Forward** or **Auto Capture/Play** to observe packet progression.
-
-**Worked troubleshooting sequence (PC ping to gateway):**
-1. Confirm PC's **IP Configuration** is correct.
-2. Switch to **Simulation** and filter **ARP** and **ICMP**.
-3. From PC **Command Prompt**, ping its real gateway.
-4. If the first exchange is ARP and it fails, check local VLAN, port, link and gateway interface.
-5. If ARP resolves but ICMP gets dropped, check target address, ACL, router status, return routes and host restrictions.
-6. After solving, return to Realtime and confirm the real application task works.
-
-**Activity completion:** If **Check Results → Assessment Items** exists and its use is permitted, compare each missed objective with the instruction before making changes. Some official activities hide check results or grade after submission. Do not assume the Completion percentage equals your official CyberPatriot competition score. Save through the activity's required method and confirm the submission/upload if the official system calls for it.
-
-**Troubleshooting outcome:** A red envelope in Simulation isn't always proof of bad routing—an intentionally denied ACL flow should fail, while a permitted task flow should succeed.
-
----
-
-### 21. Expanded original configuration reference
-
-These additional configuration steps and full lab procedures are retained from the previous Cisco guide. **Sections 0–20 are the primary workflow**; if a legacy example conflicts with the activity or Cisco device, use the device-specific task requirements and verify before applying.
-
-#### Cisco IOS basics
-
-**IOS** (Internetwork Operating System) is the software on Cisco routers and switches. You talk to it through a command line, the **CLI** (command-line interface). In Packet Tracer, click a device and open the **CLI** tab.
-
-##### Modes and prompts
-
-The prompt tells you which mode you are in. Each mode allows different commands.
-
-| Mode | Prompt | How to get there | What you can do |
-|---|---|---|---|
-| User EXEC | `Router>` | Where you start | A few basic `show` commands, `ping` |
-| Privileged EXEC | `Router#` | `enable` | All `show` commands, save, reload, debug |
-| Global configuration | `Router(config)#` | `configure terminal` | Settings for the whole device |
-| Interface configuration | `Router(config-if)#` | `interface g0/0` | Settings for one port |
-| Line configuration | `Router(config-line)#` | `line console 0` or `line vty 0 4` | Console and remote login settings |
-| VLAN configuration | `Switch(config-vlan)#` | `vlan 10` | Name a VLAN |
-
-```text
-Router> enable
-Router# configure terminal
-Router(config)# interface gigabitEthernet 0/0
-Router(config-if)# exit
-Router(config)# end
-Router#
 ```
 
-- `exit` goes back **one** level. `end` (or **Ctrl+Z**) jumps straight back to privileged EXEC.
-- `disable` goes from privileged EXEC back to user EXEC.
-- `?` lists the commands you can type here. `show ?` lists everything that can follow `show`.
-- **Tab** finishes a command word for you.
-- You can **shorten** any word as long as it's unique: `conf t`, `int g0/0`, `sh ip int br`.
-- `do` runs a privileged EXEC command from any config mode, so you don't have to leave: `do show ip interface brief`.
-- `no` in front of a command undoes it: `no shutdown`, `no ip address`.
+If using a link-local next hop, the route also needs its outgoing interface, for example `ipv6 route 2001:DB8:20::/64 gigabitEthernet 0/1 FE80::2`. Use the actual neighbor and interface.
 
-> [!TIP]
-> Mistyped a word in privileged EXEC and the router freezes for a while "Translating..."? It thinks you typed a host name and tries to look it up. Run `no ip domain-lookup` in global config to stop that.
+**Verify:** `show ipv6 interface brief`, `show ipv6 route`, client IPv6 configuration and an allowed end-to-end IPv6 ping. Neighbor Discovery replaces IPv4 ARP; a link-local address alone does not prove off-link routing. IPv4 success does not verify IPv6.
 
-##### Show commands
+**Undo:** remove only the specific new address/route and restore prior settings. Do not disable IPv6 globally on a required dual-stack network.
 
-All of these run in privileged EXEC (`Router#`), or with `do` in config mode.
+### 9.5 DHCP snooping and Dynamic ARP Inspection
 
-| Command | What it shows |
-|---|---|
-| `show running-config` | The **current** configuration in RAM (memory). Lost on reboot unless you save. |
-| `show startup-config` | The **saved** configuration in NVRAM (non-volatile memory). Loaded at boot. |
-| `show ip interface brief` | Every interface, its IP address and whether it is up. The most useful command. |
-| `show interfaces` | Detailed status and counters for each interface |
-| `show vlan brief` | VLANs on a switch and which ports are in each |
-| `show interfaces trunk` | Which switch ports are trunks and which VLANs they carry |
-| `show ip route` | The routing table: which networks the router knows and how to reach them |
-| `show version` | IOS version, uptime, model, memory and the configuration register |
-| `show mac address-table` | Which MAC address the switch learned on which port |
-| `show cdp neighbors` | Directly connected Cisco devices (CDP = Cisco Discovery Protocol) |
-| `show port-security` | Port security settings and violation counts |
-| `show ip ssh` | Whether SSH is turned on and which version |
-| `show history` | The last commands you typed |
+Use these only on a supported device when assigned. Inspect available `show ip dhcp snooping`, `show ip dhcp snooping binding` and `show ip arp inspection` output first.
 
-##### Reading `show ip interface brief`
+DHCP snooping trusts the path receiving legitimate server messages; trusting every endpoint defeats that boundary. DAI checks IP/MAC bindings, commonly learned from DHCP snooping. Static-address devices need an appropriate supported allowance such as an ARP ACL. Enabling DAI without usable bindings can break legitimate ARP. [Cisco's DAI troubleshooting guide](https://www.cisco.com/c/en/us/support/docs/switches/lan-switch-software/222274-troubleshoot-dynamic-arp-inspection-dai.html) explains these dependencies.
 
-| Status / Protocol | Meaning | Usual fix |
-|---|---|---|
-| up / up | Working | Nothing |
-| administratively down / down | Someone typed `shutdown` (router ports start this way) | `no shutdown` on the interface |
-| down / down | No cable, or the other end is off | Check the cable and the device on the other end |
-| up / down | Cable is fine but the link doesn't work | Check the other side's settings (for example, clock rate on a serial link) |
+**Verify:** approved DHCP renewals and ARP/connectivity for both dynamic and static hosts. **Undo:** restore the exact affected VLAN feature/trust policy; do not solve a bad trust boundary by trusting all client ports.
 
-#### Securing a device
+### 9.6 Logging, NTP and neighbor discovery
 
-These are the classic Packet Tracer security tasks. The examples use simple passwords. Always type exactly the passwords and names the activity instructions give you, because the grader checks for them.
+Inspect `show clock`, `show logging`, `show cdp neighbors`, `show lldp neighbors` and `show users` where supported. Missing CDP/LLDP output can reflect an intentionally disabled protocol.
 
-##### Set the hostname
-
-Gives the device a name. The prompt changes right away.
-
-```text
-Router(config)# hostname R1
-R1(config)#
-```
-
-##### Set the enable secret
-
-Protects privileged EXEC mode. `enable secret` stores the password as a hash.
-
-```text
-R1(config)# enable secret Cl@ss123
-```
-
-> [!WARNING]
-> Don't use `enable password`. It is stored in plain text in the config. If both are set, the device uses `enable secret` and ignores `enable password`.
-
-##### Protect the console line
-
-The console is the physical port you plug a console cable into. `login` makes the device actually ask for the password.
-
-```text
-R1(config)# line console 0
-R1(config-line)# password C0nsole!
-R1(config-line)# login
-R1(config-line)# exec-timeout 5 0
-R1(config-line)# exit
-```
-
-`exec-timeout 5 0` logs out an idle session after 5 minutes and 0 seconds.
-
-##### Protect the VTY lines (remote login)
-
-VTY (virtual terminal) lines are used for remote logins with Telnet or SSH. Routers usually have lines `0 4`. Many switches have `0 15`.
-
-```text
-R1(config)# line vty 0 4
-R1(config-line)# password Vty!pass
-R1(config-line)# login
-R1(config-line)# transport input ssh
-R1(config-line)# exit
-```
-
-`transport input ssh` allows SSH only, so nobody can log in with unencrypted Telnet. To use SSH you also need the setup in the SSH section below.
-
-##### Encrypt the plain-text passwords
-
-Hides the console, VTY and `enable password` passwords in the config.
-
-```text
-R1(config)# service password-encryption
-```
-
-This uses weak "type 7" encryption that's easy to reverse. It only stops someone reading the password over your shoulder. That's why `enable secret` is still needed.
-
-##### Add a login banner
-
-Shows a warning to everyone who connects. The `#` marks the start and end of the message. Any character works as long as it isn't in the message.
-
-```text
-R1(config)# banner motd #Authorized access only. Violators will be prosecuted.#
-```
-
-MOTD means "message of the day".
-
-##### Require a minimum password length
-
-New passwords shorter than this are rejected.
-
-```text
-R1(config)# security passwords min-length 10
-```
-
-##### Block repeated failed logins
-
-Blocks all login attempts for 120 seconds if there are 3 failed attempts within 60 seconds.
-
-```text
-R1(config)# login block-for 120 attempts 3 within 60
-```
-
-##### Shut down unused interfaces
-
-A port that isn't used can't be used by an attacker. `interface range` configures many ports at once.
-
-```text
-S1(config)# interface range fastEthernet 0/10 - 24
-S1(config-if-range)# shutdown
-```
-
-##### Configure SSH
-
-SSH (Secure Shell) is encrypted remote login. It needs a hostname that isn't the default, a domain name, RSA keys and a local user.
-
-```text
-R1(config)# ip domain-name cyberpatriot.local
-R1(config)# crypto key generate rsa
-How many bits in the modulus [512]: 1024
-R1(config)# username admin secret Adm1nPass!
-R1(config)# ip ssh version 2
-R1(config)# line vty 0 4
-R1(config-line)# transport input ssh
-R1(config-line)# login local
-R1(config-line)# exit
-```
-
-- The key must be at least **768 bits** for SSH version 2. Use 1024 or 2048. You can also type it in one line: `crypto key generate rsa general-keys modulus 1024`.
-- `login local` checks the username and password you created with `username`, instead of the line password.
-- Optional extras: `ip ssh time-out 60` and `ip ssh authentication-retries 3`.
-- Test from a PC in Packet Tracer (**Desktop > Command Prompt**):
-
-```powershell
-ssh -l admin 192.168.1.1
-```
-
-##### Save the configuration
-
-Everything you type changes the **running-config** only. If the device reloads, unsaved changes are gone. Save to the **startup-config**:
-
-```text
-R1# copy running-config startup-config
-Destination filename [startup-config]?
-Building configuration...
-[OK]
-```
-
-Press **Enter** at the question. `write memory` (or just `wr`) does the same thing. From config mode, use `do copy running-config startup-config`.
-
-> [!IMPORTANT]
-> Some Packet Tracer activities check the startup-config. Save on **every** device when you're done, and again after any later change.
-
-#### Interfaces and addressing
-
-##### Router interface
-
-Router interfaces are **shut down by default**, so `no shutdown` is required.
-
-```text
-R1(config)# interface gigabitEthernet 0/0
-R1(config-if)# description Link to LAN 1
-R1(config-if)# ip address 192.168.1.1 255.255.255.0
-R1(config-if)# no shutdown
-R1(config-if)# exit
-```
-
-The router's interface address is usually the **default gateway** for the PCs on that LAN.
-
-For IPv6, turn on IPv6 routing once, then give the interface an address:
-
-```text
-R1(config)# ipv6 unicast-routing
-R1(config)# interface gigabitEthernet 0/0
-R1(config-if)# ipv6 address 2001:db8:acad:1::1/64
-```
-
-> [!NOTE]
-> On a serial link between two routers, the end with the **DCE** cable (data communications equipment, shown with a clock icon in Packet Tracer) needs `clock rate 64000` on its interface. Without it, the link shows up / down.
-
-##### Switch management address (SVI)
-
-A switch's ports don't have IP addresses. To manage a switch remotely, give it an address on an **SVI** (switched virtual interface), which is a virtual interface for a VLAN. Switch ports are **up by default**, but the SVI needs `no shutdown`.
-
-```text
-S1(config)# interface vlan 1
-S1(config-if)# ip address 192.168.1.2 255.255.255.0
-S1(config-if)# no shutdown
-S1(config-if)# exit
-S1(config)# ip default-gateway 192.168.1.1
-```
-
-`ip default-gateway` lets the switch answer devices on other networks.
-
-##### PC addressing in Packet Tracer
-
-1. Click the PC, open the **Desktop** tab, then **IP Configuration**.
-2. Choose **Static** and type the IPv4 address, subnet mask, default gateway and DNS server. Or choose **DHCP** to get them from a DHCP server.
-3. Check it in **Desktop > Command Prompt**:
-
-```powershell
-ipconfig /all
-ping 192.168.1.1
-```
-
-#### VLANs and trunks
-
-A **VLAN** (virtual LAN) splits one switch into separate networks. Devices in different VLANs can't talk to each other without a router (or a multilayer switch). VLAN 1 is the default VLAN that every port starts in.
-
-##### Create a VLAN and put ports in it
-
-```text
-S1(config)# vlan 10
-S1(config-vlan)# name Students
-S1(config-vlan)# exit
-S1(config)# interface fastEthernet 0/1
-S1(config-if)# switchport mode access
-S1(config-if)# switchport access vlan 10
-S1(config-if)# exit
-```
-
-An **access** port belongs to one VLAN. Use `interface range fastEthernet 0/1 - 10` to set many ports at once.
-
-##### Trunks
-
-A **trunk** carries traffic for many VLANs over one link, usually between switches or from a switch to a router. It adds an **802.1Q** tag to each frame that says which VLAN it belongs to.
-
-```text
-S1(config)# interface gigabitEthernet 0/1
-S1(config-if)# switchport mode trunk
-S1(config-if)# switchport trunk native vlan 99
-S1(config-if)# switchport trunk allowed vlan 10,20,99
-```
-
-The **native VLAN** is the one VLAN whose traffic crosses the trunk without a tag. It must match on both ends. Changing it away from VLAN 1 is a common security task.
-
-> [!NOTE]
-> On some multilayer switches (such as the 3560), you must type `switchport trunk encapsulation dot1q` before `switchport mode trunk`. On 2960 switches that command doesn't exist, because they only support 802.1Q.
-
-##### Port security
-
-Port security limits which devices (MAC addresses) can use a switch port. It only works on a port set to access (or trunk) mode.
-
-```text
-S1(config)# interface fastEthernet 0/1
-S1(config-if)# switchport mode access
-S1(config-if)# switchport port-security
-S1(config-if)# switchport port-security maximum 2
-S1(config-if)# switchport port-security mac-address sticky
-S1(config-if)# switchport port-security violation shutdown
-```
-
-- `maximum 2` allows at most 2 MAC addresses on the port.
-- `mac-address sticky` remembers the MAC addresses it learns and adds them to the running-config.
-- Violation modes: **shutdown** (the default: the port turns off, "err-disabled"), **restrict** (drops the bad traffic, logs it and counts it), **protect** (drops the bad traffic silently).
-- To turn a shut-down port back on, remove the bad device, then type `shutdown` and `no shutdown` on the interface.
-- Check with `show port-security interface fastEthernet 0/1`.
-
-##### Router-on-a-stick
-
-To let VLANs talk to each other, one router port can route for several VLANs using **subinterfaces**, one per VLAN. The switch port going to the router must be a trunk.
-
-```text
-R1(config)# interface gigabitEthernet 0/0.10
-R1(config-subif)# encapsulation dot1Q 10
-R1(config-subif)# ip address 192.168.10.1 255.255.255.0
-R1(config-subif)# exit
-R1(config)# interface gigabitEthernet 0/0.20
-R1(config-subif)# encapsulation dot1Q 20
-R1(config-subif)# ip address 192.168.20.1 255.255.255.0
-R1(config-subif)# exit
-R1(config)# interface gigabitEthernet 0/0
-R1(config-if)# no shutdown
-```
-
-`encapsulation dot1Q 10` must come **before** the IP address. Each PC uses its own VLAN's subinterface address as its default gateway.
-
-#### Routing and DHCP
-
-##### Static and default routes
-
-A router knows its directly connected networks automatically. For other networks, you add a **static route**: the destination network, its mask, and the next-hop address (the next router's IP).
-
-```text
-R1(config)# ip route 192.168.20.0 255.255.255.0 10.0.0.2
-```
-
-A **default route** matches every destination the router doesn't have a better route for. It's usually pointed at the internet provider.
-
-```text
-R1(config)# ip route 0.0.0.0 0.0.0.0 203.0.113.1
-```
-
-You can also name the exit interface instead of the next hop: `ip route 192.168.20.0 255.255.255.0 serial0/0/0`.
-
-In `show ip route`, the code letter says where each route came from: **C** = directly connected, **L** = local (the router's own address), **S** = static, **S\*** = static default route.
-
-##### DHCP server on a router
-
-```text
-R1(config)# ip dhcp excluded-address 192.168.1.1 192.168.1.10
-R1(config)# ip dhcp pool LAN1
-R1(dhcp-config)# network 192.168.1.0 255.255.255.0
-R1(dhcp-config)# default-router 192.168.1.1
-R1(dhcp-config)# dns-server 192.168.1.5
-R1(dhcp-config)# exit
-```
-
-- `excluded-address` keeps addresses (like the router's own and servers') from being handed out. Type it in global config, not inside the pool.
-- `network` is the range to hand out. `default-router` is the gateway the PCs get. `dns-server` is the DNS server they get.
-- Check which addresses were handed out with `show ip dhcp binding`.
-- If the DHCP server is on a different network, the router interface facing the clients needs `ip helper-address` followed by the server's IP, because routers don't forward the DHCP broadcast otherwise.
-
-#### Troubleshooting checklist
-
-Work from the bottom layer up.
-
-1. **Cables.** In Packet Tracer use a **copper straight-through** cable between different kinds of devices (PC to switch, switch to router). Use a **copper crossover** cable between similar devices (switch to switch, PC to PC, router to router, PC to router). The lightning-bolt cable picks the type for you. A **console** cable connects a PC's RS-232 port to a device's console port, then you use **Desktop > Terminal** on the PC.
-2. **Link lights.** Green = up. Orange (amber) = the switch port is still starting up, wait a few seconds. Red = down.
-3. **Interfaces up/up.** Run `show ip interface brief`. Fix any port that's administratively down with `no shutdown`.
-4. **Addresses.** Check the IP address, subnet mask and default gateway on every PC. The gateway must be the router's address on the **same** network as the PC. A typo in one octet is the most common mistake.
-5. **VLANs.** Check that each port is in the right VLAN with `show vlan brief`, and that trunks are trunks with `show interfaces trunk`.
-6. **Routes.** Check `show ip route` on each router. Every router needs a route to every network, and the replies need a route back.
-7. **Test.** Ping from a PC to its gateway, then further away. Use `tracert` to see where packets stop. On a router, the commands are `ping` and `traceroute`.
-8. **Save** the config on every device, then click **Check Results**.
-
-```powershell
-ping 192.168.1.1
-tracert 192.168.20.10
-arp -a
-```
-
-> [!TIP]
-> The first ping often loses a packet or two while ARP finds the MAC address. On a router you'll see `.!!!!`. Ping again before you start changing things.
-
-#### Packet Tracer tips
-
-- **Read the instructions twice** before you start. Write down every name, password and address. Spelling and capital letters must match exactly.
-- The **Check Results** button in the instructions window shows your completion percentage and which assessment items are correct. Check it often.
-- **Don't click Reset Activity.** It erases all your work.
-- **Save the `.pka` file** often with **File > Save** (Ctrl+S), and save it where your instructions say.
-- Watch the **timer** if the activity has one. Do the tasks you know first, then come back to the hard ones.
-- Click the **Fast Forward Time** button at the bottom of the window to skip ahead in the simulation, for example while links come up or DHCP hands out addresses.
-- Use **Tab** and short commands to type faster, and `do` to run `show` commands without leaving config mode.
-- When a task doesn't score, compare your `show running-config` with the instructions line by line.
-
-For more terms, see the [glossary](../General/glossary.md).
-
-#### Complete manual lab procedures
-
-The earlier tables remain quick references. These procedures add validation, rollback and missing routing/security topics. **All addresses, ports, VLANs and credentials here are lab examples.** Use the activity's actual topology and requirements. On Packet Tracer click the router/switch → **CLI**, press Enter, and answer `no` to the initial setup dialog only if appropriate. On real equipment use an authorized console connection and record the model/IOS version first.
-
-##### C.1 Console baseline, modes and recovery
-
-- [ ] **🎯 DO THIS — C.1 Console baseline, modes and recovery (only when assigned by the activity)**
-
-> [!NOTE]
-> **🎯 What:** Record current configuration and understand which command mode you are using.
-
-> [!NOTE]
-> **💡 Why it matters:** Running configuration changes are immediate. Saving persists mistakes as well as fixes.
-
-> [!CAUTION]
-> **🛑 Before changing anything:** Read activity instructions, map ports and networks, retain console access and save a private copy of the current configuration. Packet Tracer **File → Save As** makes a separate practice copy; follow competition file rules.
-
-**⭐ EASIEST WAY — Packet Tracer GUI / device selection:** On a real console use the terminal settings specified for the hardware (often 9600 baud, 8 data bits, no parity, 1 stop bit, no flow control). Packet Tracer's device CLI bypasses cabling; its PC **Desktop → Terminal** uses the console cable.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):** Enter one command at a time, without typing a displayed `Router#` prompt:
-
-```text
-enable
-show version
-show running-config
-show startup-config
-show ip interface brief
-show interfaces status
-```
-
-The last command is a switch command and may be unsupported on a router. `>` is user EXEC, `#` privileged EXEC, `(config)#` global config, `(config-if)#` interface config. `exit` goes up one level; `end` or **Ctrl+Z** returns to privileged EXEC. `?` shows context-sensitive help. A caret marks where the parser stopped, not necessarily the root cause.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):** Set a required hostname from privileged EXEC:
-
-```text
-configure terminal
-hostname Lab-SW1
-end
-```
-
-The prompt should now use Lab-SW1. To inspect without leaving configuration mode, use `do show running-config` when supported.
-
-**✅ Check it worked:** Run the relevant show command after each small change. Only after function checks save:
-
-```text
-copy running-config startup-config
-```
-
-Press Enter to accept the destination. Check `[OK]` and compare the relevant startup-config lines.
-
-> [!WARNING]
-> **↩️ Undo:** Restore the exact previous hostname/settings. `copy startup-config running-config` **merges**, rather than cleanly replacing, configuration. Supported real IOS may offer `configure replace` with a saved backup; check platform support and impact first. Reloading without saving discards **all** unsaved work and interrupts service; never use it casually or during a timed activity without understanding consequences.
-
-> [!CAUTION]
-> **⚠️ Warnings:** Do not erase startup-config, delete vlan.dat, reset the activity, or paste entire configuration files without reviewing topology and platform support. Save Packet Tracer's `.pka/.pkt` file separately from IOS's startup-config.
-
-##### C.2 Local passwords, console/VTY and SSH
-
-- [ ] **🎯 DO THIS — C.2 Local passwords, console/VTY and SSH (only when assigned by the activity)**
-
-> [!NOTE]
-> **🎯 What:** Authenticate local console and remote access and use SSH instead of cleartext Telnet.
-
-> [!NOTE]
-> **💡 Why it matters:** `service password-encryption` type 7 is reversible obfuscation. It does not make line passwords equivalent to modern secrets.
-
-> [!CAUTION]
-> **🛑 Before changing anything:** Keep console access, record line ranges from `show running-config`, choose unique strong private credentials, and use the required hostname/domain. In the commands below replace the example secrets before entering them; never deploy the printed example.
-
-**⭐ EASIEST WAY — Packet Tracer GUI / device selection:** Packet Tracer device → **CLI**; use a PC **Desktop → Command Prompt** for the SSH test. Real terminal clients should verify the expected device/host key where supported.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):** Privileged EXEC:
-
-```text
-show running-config
-show ip ssh
-show users
-show line
-```
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):** From privileged EXEC, replacing both secret placeholders with private values:
-
-```text
-configure terminal
-enable secret REPLACE_WITH_PRIVATE_ENABLE_SECRET
-username labadmin privilege 15 secret REPLACE_WITH_PRIVATE_USER_SECRET
-ip domain-name lab.example
-line console 0
-login local
-exec-timeout 5 0
-logging synchronous
-exit
-line vty 0 4
-login local
-transport input ssh
-exec-timeout 5 0
-exit
-end
-```
-
-Global commands set secrets and domain; line-mode commands select local login, protocol and idle timeout (minutes/seconds). Repeat VTY settings for every actual range, such as 5–15, if present. Some devices use a single 0–15 range. Create the user **before** `login local`. Privilege 15 grants full control; only use it for an authorized administrator.
-
-Generate a key on a device with no suitable existing SSH key:
-
-```text
-configure terminal
-crypto key generate rsa modulus 2048
-ip ssh version 2
-end
-```
-
-Some Packet Tracer versions prompt for modulus after `crypto key generate rsa` instead. Use `?` to discover support. Avoid replacing an existing key without recording the impact on client trust. On real IOS prefer supported modern secret algorithms (for example type 8/9 where supported); do not claim every simulator supports them.
-
-**✅ Check it worked:** `show ip ssh` should report SSH version 2; inspect all VTY ranges. From an authorized Packet Tracer PC:
-
-```text
-ssh -l labadmin 192.168.99.2
-```
-
-Use the actual reachable management address. Confirm login and authorized privilege. A ping alone does not test SSH authentication.
-
-> [!WARNING]
-> **↩️ Undo:** From the console restore the recorded line login/transport/timeout and account settings. Do not enable Telnet as a permanent workaround. Deleting new RSA keys can break existing sessions/trust; review before changing them.
-
-> [!CAUTION]
-> **⚠️ Warnings:** SSH also needs a reachable interface/SVI, proper mask/gateway/routes and permitted ACLs. A password rejected by a minimum-length policy is not fixed by repeatedly entering it. Never publish real secrets in configuration screenshots.
-
-##### C.3 Addressing, subnetting, VLANs, trunks and inter-VLAN routing
-
-- [ ] **🎯 DO THIS — C.3 Addressing, subnetting, VLANs, trunks and inter-VLAN routing (only when assigned by the activity)**
-
-> [!NOTE]
-> **🎯 What:** Build a consistent Layer 2 VLAN and Layer 3 gateway path.
-
-> [!NOTE]
-> **💡 Why it matters:** Two PCs in different VLANs cannot communicate without routing, even if cabled to one switch. Overlapping IP subnets on different VLANs are not repaired by a trunk.
-
-> [!CAUTION]
-> **🛑 Before changing anything:** Draw a port/VLAN/address table. Example: VLAN 10 uses 192.168.10.0/24, gateway .1; VLAN 20 uses 192.168.20.0/24, gateway .1. For /26, host bits=6, block size=64, ordinary usable hosts=62. The earlier 192.168.10.77/26 example therefore has network .64, broadcast .127, hosts .65–.126. Network and broadcast addresses are not PC addresses. /31 and /32 have special uses outside this ordinary host-count rule.
-
-**⭐ EASIEST WAY — Packet Tracer GUI / device selection:** Packet Tracer PC → **Desktop → IP Configuration**; enter its actual unique host address, mask and own VLAN gateway. Do not put the network or broadcast address in the host field.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):** Privileged switch EXEC:
-
-```text
-show vlan brief
-show interfaces trunk
-show interfaces gigabitEthernet 0/1 switchport
-show ip interface brief
-```
-
-Use actual interfaces from the inventory, such as GigabitEthernet1/0/1 on other models.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):** Switch configuration example, retaining all other required VLANs on the trunk:
-
-```text
-configure terminal
-vlan 10
-name Students
-exit
-vlan 20
-name Staff
-exit
-interface fastEthernet 0/1
-switchport mode access
-switchport access vlan 10
-exit
-interface fastEthernet 0/2
-switchport mode access
-switchport access vlan 20
-exit
-interface gigabitEthernet 0/1
-switchport mode trunk
-switchport trunk allowed vlan add 10,20
-no shutdown
-end
-```
-
-`add` preserves an existing allowed list; using a new list without `add` replaces it. Native VLANs must match at both ends. If changing native VLAN, create the chosen VLAN on both devices and record management dependencies first. On platforms requiring encapsulation selection use the supported `switchport trunk encapsulation dot1q` before mode trunk; 2960 does not accept it.
-
-For router-on-a-stick, router privileged EXEC:
-
-```text
-configure terminal
-interface gigabitEthernet 0/0
-no shutdown
-exit
-interface gigabitEthernet 0/0.10
-encapsulation dot1Q 10
-ip address 192.168.10.1 255.255.255.0
-exit
-interface gigabitEthernet 0/0.20
-encapsulation dot1Q 20
-ip address 192.168.20.1 255.255.255.0
-end
-```
-
-On a supported multilayer switch the alternative is `ip routing` plus gateway addresses on `interface vlan 10` and `interface vlan 20`; do not simultaneously duplicate those gateway IPs on a router. An SVI normally needs the VLAN and an active forwarding member/trunk before its protocol becomes up.
-
-**✅ Check it worked:** On switches check VLAN membership/trunks; on the router check `show ip interface brief` and `show ip route` for connected VLAN networks. Ping the local gateway from each PC, then an authorized host in the other VLAN. If the first ping loses packets, ARP may be resolving; repeat once. Required ACLs may intentionally prevent some cross-VLAN traffic.
-
-> [!WARNING]
-> **↩️ Undo:** Restore the exact original port VLAN, trunk allowed list and interface address; remove only newly created unused subinterfaces/VLANs. Do not `default interface` on a live uplink as a generic repair.
-
-> [!CAUTION]
-> **⚠️ Warnings:** Real hardware may support auto-MDI/MDIX; Packet Tracer cable behavior/model support varies. Diagnose link state before assuming a red link is an IP problem.
-
-##### C.4 Port security, STP and BPDU Guard
-
-- [ ] **🎯 DO THIS — C.4 Port security, STP and BPDU Guard (only when assigned by the activity)**
-
-> [!NOTE]
-> **🎯 What:** Limit endpoint MAC addresses and prevent an unplanned switch on a true edge port from influencing spanning tree.
-
-> [!NOTE]
-> **💡 Why it matters:** STP prevents Layer 2 loops. PortFast skips listening/learning delay for endpoints; BPDU Guard disables a PortFast edge port receiving a BPDU.
-
-> [!CAUTION]
-> **🛑 Before changing anything:** Identify end-user ports versus switch/router uplinks, IP phones and virtualization hosts. Record existing secure/sticky MACs, expected MAC count and STP root. Never apply an endpoint template to every interface.
-
-**⭐ EASIEST WAY — Packet Tracer GUI / device selection:** In Packet Tracer inspect both cable endpoints and attached devices. Use the CLI for explicit port-security/STP behavior; a green link does not prove the VLAN policy is right.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):** Privileged EXEC:
-
-```text
-show spanning-tree vlan 10
-show port-security interface fastEthernet 0/1
-show interfaces status
-```
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):** For one actual endpoint port:
-
-```text
-configure terminal
-interface fastEthernet 0/1
-switchport mode access
-switchport access vlan 10
-switchport port-security
-switchport port-security maximum 1
-switchport port-security mac-address sticky
-switchport port-security violation restrict
-spanning-tree portfast
-spanning-tree bpduguard enable
-end
-```
-
-Choose the scenario's count and violation mode; phones/VMs may need more than one MAC. Restrict drops violating traffic and counts/logs violations; shutdown err-disables the port. Do not connect the endpoint until ready to learn its intended MAC; sticky learning can capture an attacker's address first.
-
-**✅ Check it worked:** `show port-security interface fastEthernet 0/1` should show the intended maximum/count/mode, and `show spanning-tree interface fastEthernet 0/1 detail` should reflect edge behavior. Test the approved endpoint. Verify the intended root bridge, forwarding and blocked redundant links; blocked links can be healthy STP behavior.
-
-> [!WARNING]
-> **↩️ Undo:** Restore the recorded per-port settings. If err-disabled, first remove the unexpected switch/loop or violating MAC source; then in that interface use `shutdown` followed by `no shutdown`. Clear only the stale authorized sticky MAC using the actual platform-supported command after inspection, not all switch security state.
-
-> [!CAUTION]
-> **⚠️ Warnings:** Do not enable PortFast/BPDU Guard on ordinary inter-switch trunks or disable STP to make every link forward. That can produce a broadcast storm.
-
-##### C.5 Static routes and OSPF
-
-- [ ] **🎯 DO THIS — C.5 Static routes and OSPF (only when assigned by the activity)**
-
-> [!NOTE]
-> **🎯 What:** Route between networks either explicitly or through the OSPF link-state routing protocol.
-
-> [!NOTE]
-> **💡 Why it matters:** Every path needs a return route. OSPF `network` selects participating interfaces using a wildcard mask, not a subnet mask.
-
-> [!CAUTION]
-> **🛑 Before changing anything:** Record the topology, next hops, area design and existing routing table. Example link: R1 10.0.0.1/30 to R2 10.0.0.2/30; each router has its own nonoverlapping LAN. Do not add routes that bypass required segmentation.
-
-**⭐ EASIEST WAY — Packet Tracer GUI / device selection:** In Packet Tracer inspect each router/interface and PC gateway. Use CLI for routing and Simulation mode to see where an authorized test packet stops.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):** Privileged EXEC:
-
-```text
-show ip route
-show ip protocols
-show ip ospf neighbor
-show ip interface brief
-```
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):** Static-route example on R1:
-
-```text
-configure terminal
-ip route 192.168.20.0 255.255.255.0 10.0.0.2
-end
-```
-
-The next hop must be reachable. R2 also needs its return route. Use a default route only toward the actual intended gateway, not an arbitrary documentation address.
-
-For an OSPF lab instead, R1 example:
-
-```text
-configure terminal
-router ospf 1
-router-id 1.1.1.1
-passive-interface default
-no passive-interface gigabitEthernet 0/1
-network 10.0.0.0 0.0.0.3 area 0
-network 192.168.10.0 0.0.0.255 area 0
-end
-```
-
-Process ID 1 is locally significant; router ID must be unique. Replace Gi0/1 with the actual router-to-router link. Passive-interface advertises the LAN but avoids forming neighbors with endpoint devices. Configure R2 consistently with a different router ID and its own LAN. Do not run `clear ip ospf process` merely to refresh a lab; it interrupts adjacencies.
-
-**✅ Check it worked:** On both routers inspect neighbors and routes. Neighbors normally reach FULL on a simple two-router link; some multiaccess non-DR pairs can legitimately remain 2WAY. Remote OSPF routes show `O`. Ping an authorized remote LAN host and trace the path; check return routing, ACLs and host gateways.
-
-> [!WARNING]
-> **↩️ Undo:** For the example static route, global configuration `no ip route 192.168.20.0 255.255.255.0 10.0.0.2` removes only that route. For OSPF restore the specific changed network/passive setting. Do not `no router ospf 1` on an existing production/lab process with other required networks.
-
-> [!CAUTION]
-> **⚠️ Warnings:** Neighbor failures often come from area, mask, timer, authentication, MTU or passive-interface mismatch. Authentication syntax varies across IOS/Packet Tracer; follow platform guidance and activity requirements rather than pasting an unsupported modern command.
-
-##### C.6 Extended ACLs and management access
-
-- [ ] **🎯 DO THIS — C.6 Extended ACLs and management access (only when assigned by the activity)**
-
-> [!NOTE]
-> **🎯 What:** Apply ordered Layer 3/4 rules at the intended interface/direction or VTY access path.
-
-> [!NOTE]
-> **💡 Why it matters:** ACLs have an implicit deny at the end, and the first match wins. A rule can block your management session as soon as it is attached.
-
-> [!CAUTION]
-> **🛑 Before changing anything:** Keep a console, record the existing ACL and binding, and list all traffic that must remain. Interface ACLs normally are stateless; do not assume automatic reply allowances like a host stateful firewall.
-
-**⭐ EASIEST WAY — Packet Tracer GUI / device selection:** In Packet Tracer use CLI and test from separate authorized/unauthorized lab PCs; Simulation mode can help identify the drop location.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):** Privileged EXEC:
-
-```text
-show access-lists
-show ip interface gigabitEthernet 0/0
-show running-config
-```
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):** Example policy permits HTTPS from Students to one server and denies other Students traffic to Staff while preserving unrelated routed traffic. Adapt the entire policy to the actual requirements:
-
-```text
-configure terminal
-ip access-list extended STUDENT-IN
-10 permit tcp 192.168.10.0 0.0.0.255 host 192.168.20.10 eq 443
-20 deny ip 192.168.10.0 0.0.0.255 192.168.20.0 0.0.0.255
-30 permit ip any any
-exit
-interface gigabitEthernet 0/0.10
-ip access-group STUDENT-IN in
-end
-```
-
-The example is attached where Students traffic **enters** the router. Wildcard `0.0.0.255` matches a /24. The last permit preserves other flows for this teaching example; omit or narrow it only after explicitly defining all required paths. Do not replace an existing required ACL without preserving its rules.
-
-For VTY source restriction, use a standard ACL separately, after confirming the management subnet:
-
-```text
-configure terminal
-ip access-list standard MGMT-SOURCES
-permit 192.168.99.0 0.0.0.255
-exit
-line vty 0 4
-access-class MGMT-SOURCES in
-end
-```
-
-Apply to every actual VTY range as needed. IPv6 requires separate supported IPv6 controls; an IPv4 ACL does not cover it.
-
-**✅ Check it worked:** Run `show access-lists` and confirm relevant counters increase during authorized lab tests. Verify the correct interface/direction in `show ip interface`. Test HTTPS, intended denials and a **new** management SSH session. Packet Tracer may not implement every counter/logging detail.
-
-> [!WARNING]
-> **↩️ Undo:** From the console, remove only the binding you added with `no ip access-group STUDENT-IN in` in the same interface, or `no access-class MGMT-SOURCES in` in the same VTY range. Restore the previous binding immediately if one existed. Remove unused ACL definitions only after checking references.
-
-> [!CAUTION]
-> **⚠️ Warnings:** An `established` TCP keyword is not a complete stateful firewall. Do not paste `deny ip any any` as the first rule, assume an ACL acts before it is attached, or test a security policy solely with ping.
-
-##### C.7 DHCP, logging and final troubleshooting
-
-- [ ] **🎯 DO THIS — C.7 DHCP, logging and final troubleshooting (only when assigned by the activity)**
-
-> [!NOTE]
-> **🎯 What:** Verify address allocation, event visibility and saved device state.
-
-> [!NOTE]
-> **💡 Why it matters:** DHCP needs correct excluded ranges/gateway/DNS, and a server on a different network needs a relay. Logging without accurate time is hard to correlate.
-
-> [!CAUTION]
-> **🛑 Before changing anything:** Record DHCP bindings/pools, required relay addresses, logging destinations and time configuration. Do not clear live leases or logs as a first troubleshooting step.
-
-**⭐ EASIEST WAY — Packet Tracer GUI / device selection:** Packet Tracer PC → **Desktop → IP Configuration → DHCP** on a noncritical test client. Use **Simulation** to inspect Discover/Offer/Request/Ack if allocation fails. On real hardware use the approved monitoring/logging system.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):** Privileged EXEC:
-
-```text
-show ip dhcp pool
-show ip dhcp binding
-show ip dhcp conflict
-show logging
-show clock
-show running-config
-```
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):** Use the DHCP pool example earlier with the real subnet, exclusions, gateway and DNS. Where the DHCP server is remote, on the **client-facing** router interface:
-
-```text
-configure terminal
-interface gigabitEthernet 0/0.10
-ip helper-address 192.168.20.5
-end
-```
-
-Use the actual server; a helper may relay other UDP broadcasts depending on IOS, so inspect platform behavior. Do not put the helper arbitrarily on every link.
-
-A basic local logging example on supported IOS:
+Example uses assigned lab server `192.168.20.10` for time and logs:
 
 ```text
 configure terminal
 service timestamps log datetime msec
 logging buffered 16384 informational
+logging 192.168.20.10
+ntp server 192.168.20.10
 end
 ```
 
-Configure approved NTP/syslog destinations only when supplied; never point lab devices at an unapproved real service. Some Packet Tracer models implement only a subset.
+Configure only required destinations/features. Packet Tracer support varies. **Verify:** routing to the server, enabled services, `show logging`, `show clock` and `show ntp associations` when available. Accurate time alone does not prove a remote syslog message arrived; inspect the server.
 
-**✅ Check it worked:** A test client receives an address in the intended pool, correct mask/gateway/DNS and resolves/reaches required destinations. Inspect DHCP bindings and logging. Work through layers: link → interface up/up → VLAN/trunk → host address/gateway → route/return route → ACL → application. Save running-config and the Packet Tracer file after successful tests.
+**Undo:** remove only the new server/log setting and restore the old one. Avoid clearing logs. Enable SNMP or discovery protocols only if required; use supported task-specific security settings.
 
-> [!WARNING]
-> **↩️ Undo:** Restore the recorded specific pool option/helper/log setting. Do not clear all leases, erase startup-config or Reset Activity to undo one command.
+<a id="troubleshooting"></a>
 
-> [!CAUTION]
-> **⚠️ Warnings:** A failed unsupported command may be a simulator limitation; use `?`, `show version` and the activity instructions. Do not claim a real IOS feature was tested merely because a simplified Packet Tracer equivalent worked.
+## 10. Diagnose the symptom and test the actual requirement
 
----
+### Find the first broken dependency
 
-### 22. Consolidated troubleshooting reference
-
-The former separate switching, VLAN, routing, ACL and troubleshooting document is reproduced here as a detailed **secondary reference**. The examples below are independent scenarios, not instructions to run every command in one topology.
-
-Use alongside the [main Cisco guide](packet-tracer.md). These are **manual examples**, not scripts. Commands vary by model and simulator image. Preserve the Packet Tracer activity file using **File → Save As** when allowed; obey the specific activity requirements.
-
-#### 1. Begin with a baseline
-
-- [ ] **🎯 DO THIS —** Recorded interfaces, version, routes, VLANs and configuration.
-
-**⭐ EASIEST WAY — Packet Tracer GUI / device selection:** Select router or switch → **CLI**. Press Enter to reach the prompt. Enter privileged EXEC mode.
-
-**⭐ EASIEST WAY — Cisco IOS CLI (device configuration):**
-
-~~~text
-enable
-show version
-show running-config
-show ip interface brief
-~~~
-
-> [!NOTE]
-> **💡 Why:** You need original settings before making a reversible change. Never erase the entire startup configuration to fix one port.
-
-#### 2. PC cannot reach its gateway: check access VLAN and trunk
-
-- [ ] **🎯 DO THIS —** Checked PC IP/mask/gateway and correct switch port VLAN.
-
-**⭐ EASIEST WAY — Packet Tracer GUI / device selection:** PC → **Desktop → IP Configuration**. Record IP address, mask, gateway. Switch → **CLI**.
-
-**🔁 ALTERNATE OR NEXT STEP — Cisco IOS CLI (as needed by the task):**
-
-~~~text
-show vlan brief
-show interfaces trunk
-show spanning-tree
-show interfaces status
-~~~
-
-Some Packet Tracer platforms do not support every show command; use show interfaces and show running-config as alternatives.
-
-**Example modification — ONLY if the task requires VLAN 20 on FastEthernet 0/5:**
-
-~~~text
-enable
-configure terminal
-vlan 20
- name STUDENTS
-exit
-interface fastEthernet 0/5
- switchport mode access
- switchport access vlan 20
- no shutdown
-end
-~~~
-
-**✅ Verify:**
-
-~~~text
-show vlan brief
-show interfaces fastEthernet 0/5 switchport
-~~~
-
-Test the correct gateway from PC → **Desktop → Command Prompt** using ping. An access port must not be reconfigured as a trunk. **↩️ Undo:** Restore the original interface VLAN and mode recorded in your baseline.
-
-#### 3. Trunk missing a VLAN
-
-- [ ] **🎯 DO THIS —** Confirmed exact VLANs required on both ends before changing allowed lists.
-
-~~~text
-show interfaces trunk
-show spanning-tree vlan 20
-~~~
-
-**Example modification — only for an approved trunk carrying VLANs 10, 20, and 99:**
-
-~~~text
-enable
-configure terminal
-interface gigabitEthernet 0/1
- switchport mode trunk
- switchport trunk allowed vlan 10,20,99
- no shutdown
-end
-~~~
-
-> [!CAUTION]
-> **⚠️** The allowed list is restrictive; it can remove access for VLANs not listed. Check both ends and restore the previous list if clients lose connectivity. Packet Tracer support varies.
-
-#### 4. Inter-VLAN routing via router-on-a-stick
-
-- [ ] **🎯 DO THIS —** Checked router's physical interface, subinterfaces, switch trunk, and PC gateway.
-
-~~~text
-show ip interface brief
-show ip route
-show running-config
-~~~
-
-**Example only — Router subinterface for VLAN 20:**
-
-~~~text
-enable
-configure terminal
-interface gigabitEthernet 0/0
- no shutdown
-exit
-interface gigabitEthernet 0/0.20
- encapsulation dot1Q 20
- ip address 192.168.20.1 255.255.255.0
-end
-~~~
-
-The switch uplink must permit VLAN 20 and the client gateway must match the router subinterface. **Verify** with show ip interface brief and ping the real test host. **↩️ Undo:** Restore the original subinterface encapsulation and address; do not remove the physical interface's other legitimate subinterfaces.
-
-#### 5. Port security: identify a legitimate edge port first
-
-- [ ] **🎯 DO THIS —** Recorded existing port-security state and authorized MAC count.
-
-~~~text
-show port-security
-show port-security interface fastEthernet 0/5
-show mac address-table interface fastEthernet 0/5
-~~~
-
-**Example — one PC on a confirmed access port:**
-
-~~~text
-enable
-configure terminal
-interface fastEthernet 0/5
- switchport mode access
- switchport port-security
- switchport port-security maximum 1
- switchport port-security violation restrict
-end
-~~~
-
-**✅ Verify:**
-
-~~~text
-show port-security interface fastEthernet 0/5
-show interfaces fastEthernet 0/5
-~~~
-
-Maximum 1 is inappropriate for some phone-plus-PC ports. Violation shutdown can place a port into err-disabled state. **↩️ Undo:** Restore only the previous port-security commands and MAC behavior, not an entire default interface.
-
-#### 6. STP / BPDU Guard: edge ports are not uplinks
-
-- [ ] **🎯 DO THIS —** Identified the physical topology and switch-to-switch ports.
-
-~~~text
-show spanning-tree
-show spanning-tree vlan 20
-~~~
-
-**Example — only for a verified end-host access interface:**
-
-~~~text
-enable
-configure terminal
-interface fastEthernet 0/5
- spanning-tree portfast
- spanning-tree bpduguard enable
-end
-~~~
-
-> [!WARNING]
-> **💡 Why:** PortFast avoids standard convergence delays on edge ports; BPDU Guard protects against unexpected BPDUs. Applying this to an inter-switch port can disable a required connection. **✅ Verify:** Test end-host connectivity, STP state and err-disabled status. **↩️ Undo:** Revert the two settings if applied to the wrong port.
-
-#### 7. Extended ACLs: direction and wildcard mask
-
-- [ ] **🎯 DO THIS —** Listed required allowed/blocked flows before applying an ACL.
-
-~~~text
-show access-lists
-show ip interface
-show ip route
-~~~
-
-**Illustrative policy only:** Block TCP HTTP from subnet 192.168.10.0/24 to server 192.168.20.10 while permitting other IP traffic. Replace addressing and policy based on the activity.
-
-~~~text
-enable
-configure terminal
-ip access-list extended LAB_HTTP_FILTER
- deny tcp 192.168.10.0 0.0.0.255 host 192.168.20.10 eq 80
- permit ip any any
-exit
-interface gigabitEthernet 0/0.10
- ip access-group LAB_HTTP_FILTER in
-end
-~~~
-
-The 0.0.0.255 value is an ACL wildcard mask. The in direction is relative to the interface. An ACL has an implicit deny after the last statement. **✅ Verify:**
-
-~~~text
-show ip interface gigabitEthernet 0/0.10
-show access-lists LAB_HTTP_FILTER
-~~~
-
-Test both a prohibited flow and a **required permitted** flow. Counters may be limited in Packet Tracer. **↩️ Undo:** Remove only the new interface binding and restore any former ACL:
-
-~~~text
-enable
-configure terminal
-interface gigabitEthernet 0/0.10
- no ip access-group LAB_HTTP_FILTER in
-end
-~~~
-
-Do not delete a shared ACL before checking other interface bindings.
-
-#### 8. DHCP, DHCP snooping and DAI
-
-- [ ] **🎯 DO THIS —** Checked service location, DHCP pool, relay address and trust boundaries.
-
-~~~text
-show ip dhcp pool
-show ip dhcp binding
-show ip dhcp snooping
-show ip dhcp snooping binding
-show ip arp inspection
-~~~
-
-Not all commands work on every Packet Tracer device.
-
-**Troubleshooting sequence:**
-
-1. PC → **Desktop → IP Configuration → DHCP**. Record any address assigned.
-2. Check the access VLAN and trunk.
-3. Check router gateway / subinterface.
-4. Check pool subnet, excluded addresses and available leases.
-5. If DHCP server is elsewhere, inspect any helper address on the **client-facing routed interface**.
-6. For DHCP snooping, trust only the legitimate server-facing path.
-7. For Dynamic ARP Inspection, confirm DHCP snooping bindings or static ARP ACLs exist before enabling it.
-
-> [!NOTE]
-> **💡 Why:** Incorrect trust placement can block legitimate DHCP and ARP, while over-trusting edge ports weakens protection. Test real clients before and after a configuration change.
-
-#### 9. SSH management and save procedure
-
-- [ ] **🎯 DO THIS —** Confirmed approved access, remote management authentication and final connections.
-
-~~~text
-show ip ssh
-show running-config
-show startup-config
-show logging
-~~~
-
-See [main Cisco guide: configure SSH](packet-tracer.md#17-secure-device-management) for complete hostname, RSA key, VTY/local authentication and SSH transport steps. Use the actual authorized credentials and device capabilities.
-
-After successful verification, save:
-
-~~~text
-copy running-config startup-config
-~~~
-
-**Do not save a broken state just because commands were accepted.**
-
-#### Fast diagnosis table
-
-| Symptom | Check first | Check next |
+| Symptom | First checks | Next checks |
 |---|---|---|
-| Link is down | Cable and shutdown status | Connected interface/device |
-| PCs in one VLAN cannot talk | PC IP/mask and access VLAN | Trunks, port security, STP |
-| PC cannot ping gateway | VLAN and router subinterface | ACL and host gateway |
-| Inter-VLAN communication fails | Routes and gateway | ACL direction and return path |
-| DHCP fails | VLAN, pool and relay | Snooping trust, scope exhaustion |
-| SSH fails | Management IP reachability | Keys, VTY lines, users and transport |
+| Link down | Correct cable/port, power, `shutdown` state at both ends | Module/media, error-disable or serial clock/encapsulation |
+| Same-VLAN peers fail | Unique IP/mask and access VLAN | Trunk carries VLAN, STP, port security |
+| Gateway unreachable | Host subnet and connected VLAN | SVI/subinterface, parent link, ACL |
+| Remote network fails | Own gateway, route and next-hop reachability | Return route, destination gateway, ACL |
+| DHCP fails | Server location, pool, VLAN, available addresses | Client-facing helper, routing, snooping trust |
+| Name fails but IP works | Client DNS field and server record/service | DNS filtering and same destination/protocol |
+| SSH fails | Management reachability | RSA/SSH status, user, all VTY ranges, transport/access-class |
+| Port suddenly disabled | Port-security/BPDU Guard cause | Correct violation before targeted recovery |
+| Trunk/channel incomplete | Both ends' mode/native/allowed VLANs | LACP compatibility and member flags |
+| IPv4 works, IPv6 fails | IPv6 address/prefix/gateway | IPv6 forwarding, neighbor discovery, routes and IPv6 ACL |
+| Commands accepted but task incomplete | Exact device, hostname, interface and task values | Required method, missing dependency, saved activity |
 
-#### References
+### Use Simulation for one specific flow
 
-- [Cisco Support: Switches](https://www.cisco.com/c/en/us/support/switches/index.html)
-- [Cisco Support: Routers](https://www.cisco.com/c/en/us/support/routers/index.html)
-- [Cisco Networking Academy / Packet Tracer](https://www.netacad.com/)
-- [CyberPatriot Toolkit](https://github.com/Ripper1004/CyberPatriot-Toolkit/tree/main/docs)
-- [CyberPatriot community checklists](https://github.com/chessischess/cyberpatriot-checklist)
+Switch from **Realtime** to **Simulation** if available. Filter for the relevant protocols, such as ARP/ICMP for a gateway ping or DHCP for a lease. Generate one test from the actual source client, then use **Capture/Forward** or **Auto Capture/Play** to locate the first failed step. Return to Realtime and retest the application afterward.
 
-**All examples are defensive lab instructions. Match every command to the activity requirements, interface names, supported IOS version and required connectivity.**
+A red PDU can be the correct result for intentionally denied traffic. A successful generic ping can miss a wrong service port, DNS record, account or security policy.
 
----
+### Read activity feedback correctly
 
-<a id="stage-6"></a>
-## Part 6 — Final Verification and Sources
+Use **Check Results / Assessment Items** only when those controls exist and their use is allowed. They may be hidden or limited. A visible completion percentage is not necessarily the official competition score. Inspect the assigned task and the relevant configuration instead of editing or trying to reveal assessment data.
 
-> [!TIP]
-> ✅ **Final review:** Recheck objectives, answers, configuration and any submission rules.
+For each completed task, record **device/interface → changed value → functional test → result**. Test required permitted traffic and required denials, inspect the final running state, and save with **Ctrl+S** inside the managed activity. Then use the [submission procedure](#finish).
 
-Troubleshoot from physical/link to routing and application before saving and submitting.
+<a id="finish"></a>
 
-### 20. Symptom-first troubleshooting
+## 11. Verify, save and submit
 
-- [ ] **🎯 DO THIS —** Diagnosed from lower layers upward; fixed one cause at a time.
+### Check the actual requirements
 
-| Symptom | First investigation | Then check |
-|---|---|---|
-| Link red/down | Correct physical port/cable; **show ip interface brief** | Both ends shutdown, model/modules |
-| PC cannot ping gateway | PC IP/mask/gateway; access VLAN | Trunk, router subinterface, port security, STP |
-| Same-VLAN peers cannot ping | Ports in same VLAN | Host IP/mask, security, cabling |
-| Two VLANs cannot reach each other | Router-on-stick/L3 SVI gateway | Trunk VLAN list, ACL, routes |
-| Network behind R2 unreachable | R1 and R2 routing tables | Next-hop, return route, mask, ACL |
-| DHCP failure | Server/pool, client VLAN, excluded addresses | Relay/helper, DHCP snooping/trust |
-| DNS fails but IP works | DNS IP, record, server On | Routing, UDP/TCP 53, ACL |
-| HTTP fails but ping works | HTTP server state, target URL | DNS, server address, ACL/port |
-| SSH fails | IP route and management interface | Username/secret, RSA key, SSH version, VTY |
-| Port error-disabled | **show port-security**; STP/BPDU logs | MAC limit, unexpected BPDU, physical topology |
-| NAT never translates | Inside/outside, ACL match | Outside address, return/default route, actual traffic |
-| Wireless client gets no connection | SSID and security/passphrase | Adapter, signal, DHCP, gateway |
+- Match each requested hostname, IP/prefix, VLAN, interface and service to the activity text.
+- Test local links/gateways, required remote destinations and the actual application. Test allowed and blocked traffic where filtering is assigned.
+- Recheck management access and any settings you changed during troubleshooting.
+- Save the verified IOS configuration on each changed device when required. Reach privileged EXEC (`#`) first: use `end` from configuration mode or `enable` from user EXEC (`>`).
 
-**Before final submission:**
-- [ ] **🎯 DO THIS —** Every explicitly required router/switch/PC/server interface has correct **status, address and subnet**.
-- [ ] **🎯 DO THIS —** VLAN membership, trunks and management VLAN are checked from both ends.
-- [ ] **🎯 DO THIS —** Routes **and return routes** are present; dynamic neighbors behave as expected.
-- [ ] **🎯 DO THIS —** DHCP leases and DNS/HTTP/FTP/mail reachability are tested if required.
-- [ ] **🎯 DO THIS —** Each ACL is tested with a **denied** and an **allowed** flow.
-- [ ] **🎯 DO THIS —** Switch port-security, STP, EtherChannel and wireless settings meet the actual exercise.
-- [ ] **🎯 DO THIS —** Remote management works as required without accidentally exposing Telnet/weak access.
-- [ ] **🎯 DO THIS —** Changes are saved with **copy running-config startup-config** after verifying; activity file saved/submitted as instructed.
-- [ ] **🎯 DO THIS —** No unsupported commands were guessed, no assessment metadata modified, no unrelated settings deleted.
-
-**Save only after successful verification:**
-
-~~~text
-enable
+```text
 copy running-config startup-config
-~~~
+```
 
-Some tasks grade running configuration directly; use the actual submission instructions. The CLI save operation does **not** replace saving the Packet Tracer activity file.
+At the destination-filename prompt, accept the default when appropriate. This saves IOS state; the activity still needs its own save.
 
----
+### Complete the assessment
 
-### 23. Sources and scope
+1. Save the activity with **Ctrl+S**.
+2. Close Packet Tracer and accept its save prompt if shown.
+3. In the assessment launcher, select **End Test**.
+4. Wait for the upload result. Privately retain the permitted confirmation/receipt, including submission ID and session information.
+5. After confirmed completion, use **Exit Application**. If upload fails, follow [the recovery section](#vm-recovery) immediately. [2]
 
-**Official/current sources**
-- [CyberPatriot XIX competition challenge schedule and maximum point values](https://www.uscyberpatriot.org/competition/current-competition/challenges-by-round)
-- [CyberPatriot official Cisco quiz and Packet Tracer training description](https://www.uscyberpatriot.org/competition/training-materials)
-- [Cisco NetAcad: Getting Started with Packet Tracer](https://www.netacad.com/courses/getting-started-cisco-packet-tracer/1000)
-- [Cisco NetAcad: Exploring Networking with Packet Tracer](https://www.netacad.com/courses/exploring-networking-cisco-packet-tracer?courseLang=en-US)
-- [Cisco: Configure SSH on Routers](https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html)
-- [Cisco: Configure NAT and PAT](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/13772-12.html)
-- [Cisco: Access Control Lists](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/security/acls/acls-configuration-guide/access-control-lists.html)
-- [Cisco: PortFast and BPDU Guard](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/10586-65.html)
+Reserve several minutes of your permitted period for this process. Treat **End Test** as final submission, not a progress check. Browser closure alone does not confirm a submitted activity.
 
-**Independent educational references**
-- [Cyber4Youth Cisco learning track](https://cyber4youth.com/learn/cyberpatriot)
-- [Ripper1004 CyberPatriot Toolkit](https://github.com/Ripper1004/CyberPatriot-Toolkit/tree/main/docs)
-- [CCA CyberPatriot resources](https://sites.google.com/view/cca-cyberpatriot/program-info/cyberpatriot)
+<a id="sources"></a>
 
-**Limitations:** Cisco device/IOS/Packet Tracer versions differ; a correct IOS concept may have a different supported syntax or be absent on a simulator device. The point totals above are **published maximums for the challenge**, not scores earned by these procedures, and no example guarantees any individual grading item. We have **not** executed or tested these commands against an actual competition PKA. Only use authorized training and follow current competition rules.
+## 12. Sources and maintenance notes
 
-### Final Packet Tracer handoff checklist
+**Competition and delivery sources, checked December 5, 2026:**
 
-- [ ] **🎯 DO THIS —** Every task-required link and router interface state verified.
-- [ ] **🎯 DO THIS —** Client IP/mask, gateway, DNS, VLAN, trunk, subinterface and route checked.
-- [ ] **🎯 DO THIS —** Required application-level transactions (web, DNS, DHCP, FTP, email, SSH) tested.
-- [ ] **🎯 DO THIS —** ACLs tested with a permitted and prohibited flow.
-- [ ] **🎯 DO THIS —** No authorized client was accidentally blocked by port-security, STP or trunk changes.
-- [ ] **🎯 DO THIS —** Saved working IOS running configuration and the **correct activity file** following instructions.
-- [ ] **🎯 DO THIS —** No activity grading assets, password placeholders or unrelated configurations modified.
-- [ ] **🎯 DO THIS —** Any issue not resolved is documented specifically, not hidden by broad resets.
+1. [CyberPatriot CP-18 Round 2 Download Instructions](https://myemail.constantcontact.com/CP-18-Round-2-Download-Instructions.html?aid=Ux928r7WGlk&soid=1103877561963), November 13-16, 2025 round: official dCloud rollout instructions and the explicitly temporary scheduling exception. Historical context, not the current schedule.
+2. [Cisco NetAcad CyberPatriot HelpDocument: dCloud registration and Packet Tracer](https://files.constantcontact.com/b6eda340101/02aca5b0-6f41-4f76-856c-41bff4f84f98.pdf), distributed with that announcement: illustrated launch, completion and session recovery; see PDF pages 6-15.
+3. [CP-19 Rules Book](https://www.uscyberpatriot.org/documents/rules-book), signed September 2, 2026: sections 3002-3003 for support and timing, and 4002 for score correction; current rules and round communications control. [Rules landing page](https://www.uscyberpatriot.org/rules-book/).
+4. [CyberPatriot Technical Specifications](https://www.uscyberpatriot.org/technical-specifications/): current software requirements and venue website access.
+5. [Cisco dCloud Video Guide & Troubleshooting](https://files.constantcontact.com/b6eda340101/1b7e6780-d6e6-4f37-93fb-0ca239195bec.pdf): Save versus Save As, Relaunch PT, window recovery and submission. [Linked walkthrough video](https://youtu.be/2whhIVrXfP8).
+6. [Cisco: browser-based dCloud Remote Desktop client](https://content.ciscodcloud.com/content/cisco-dcloud/us/en/home/support/help/using-dcloud/access_demo_wkstn.html): general remote-session navigation and display controls. Follow the CyberPatriot launch link for your assigned assessment.
+7. [CyberPatriot Challenges and Scoring Values](https://www.uscyberpatriot.org/challenges-and-scoring-values/): live round/module scope; subject to change.
+8. [Cisco Packet Tracer: Running Activity Files](https://tutorials.ptnetacad.net/help/default/activityWizard_run.htm): activity instructions, file behavior and assessment interface. Its general local-file advice does not override the dCloud managed-file workflow.
+
+The guide uses original practice examples and public documentation. It does not contain a competition topology, answer file, team credential, UID or grading modification. Packet Tracer implements a subset of IOS; confirm commands against the selected device's help and assigned course.

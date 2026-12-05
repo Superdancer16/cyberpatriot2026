@@ -11,7 +11,7 @@
 **Purpose:** A comprehensive, searchable, open-ended **question → correct answer** bank for studying CyberPatriot Cisco **multiple-choice concepts**. There are **no A–D answer choices**, no proprietary NetAcad test questions, and no Packet Tracer lab exercises here. Read the question, try to answer from memory, then check the answer. During permitted reference-based study, press **Ctrl+F** to find a term.
 
 > [!IMPORTANT]
-> **Official training takes priority.** The CyberPatriot XIX (2026–27) [round-specific topic schedule](https://www.uscyberpatriot.org/competition/current-competition/challenges-by-round) identifies the NetAcad modules that count in each round. These questions are independently written practice, not official quiz wording or an answer key. The exact live quiz, question count and permitted references must follow the current rules and competition instructions, not a third-party web page.
+> **Official training takes priority.** The CyberPatriot XIX (2026–27) [round-specific topic schedule](https://www.uscyberpatriot.org/challenges-and-scoring-values/) identifies the NetAcad modules that count in each round. These questions are independently written practice, not official quiz wording or an answer key. The exact live quiz, question count and permitted references must follow the current rules and competition instructions, not a third-party web page.
 
 
 > **Guide order:** Basics and vocabulary → First study tasks → Common fundamentals and ports → Intermediate concepts → Advanced scenarios and protocol details → Final review. These are priority study topics, **not** a prediction of secret quiz items.
@@ -19,6 +19,7 @@
 ---
 
 <a id="stage-1"></a>
+
 ## Part 1 — Basics / Information Needed
 
 > [!TIP]
@@ -45,6 +46,7 @@ Know the difference between a **term**, a **protocol**, an **OSI layer**, a **po
 ---
 
 <a id="stage-2"></a>
+
 ## Part 2 — First Things to Do
 
 > [!IMPORTANT]
@@ -55,23 +57,24 @@ Review official modules and the study workflow; this section links to all topic 
 
 ### The fastest way to study for the CyberPatriot Cisco Networking Quiz
 
-**Use this as an original searchable Q&A study guide.** It organizes concepts from the [official CyberPatriot training description](https://www.uscyberpatriot.org/competition/training-materials), the [NetAcad CyberPatriot Content Course](https://www.netacad.com/courses/cyberpatriot-content) and public community study references. The assigned **NetAcad Content Course** is the primary source for your round; the **Competition Course** is where its graded quiz and Packet Tracer exercise are delivered.
+**Use this as an original searchable Q&A study guide.** It organizes concepts from the [official CyberPatriot training description](https://www.uscyberpatriot.org/competition/training-materials), the [NetAcad CyberPatriot Content Course](https://www.netacad.com/courses/cyberpatriot-content) and public community study references. The assigned **NetAcad Content Course** is the primary source for your round. The **Competition Course** supplies the quiz and, for dCloud rounds, the hosted Packet Tracer launch link. Follow the [VM launch and submission guide](packet-tracer.md#vm-start) for that practical; it has a separate completion workflow from the quiz.
+
+<a id="quiz-scope"></a>
 
 #### 2026–27 official scope and point values
 
-The published [CyberPatriot XIX challenge schedule](https://www.uscyberpatriot.org/competition/current-competition/challenges-by-round) lists:
+The live [CyberPatriot XIX Challenges and Scoring Values](https://www.uscyberpatriot.org/challenges-and-scoring-values/) page lists the following **networking quiz** scope, checked December 5, 2026:
 
 | Division and round | Networking **quiz** modules | Published quiz points |
 |---|---|---:|
-| Practice | 1–2 | Unscored |
-| High-school Round 1 | 3–7 | 10 |
-| High-school Round 2 | 8–11 and 21–22 | 10 |
-| High-school State | 12–17 | 30 |
-| High-school Semifinals, Platinum | 18–20 and 23 | 72 |
-| High-school Semifinals, Gold/Silver | 18–20 and 23 | 30 |
-| Middle-school introductory | 3–7 | 10 |
-| Middle-school State | 8–11 and 21–22 | 10 |
-| Middle-school Semifinals | 12–17 | 10 |
+| Practice | 1 | Unscored |
+| High-school Round 1 | 2–4 | 10 |
+| High-school Round 2 | 5–7 | 10 |
+| High-school State | 8–11 | 30 |
+| High-school Semifinals, all tiers | 12–16 | 30 |
+| Middle-school introductory | 2–4 | 10 |
+| Middle-school State | 5–7 | 10 |
+| Middle-school Semifinals | 8–11 | 10 |
 
 Module ranges are **official round scopes**, not a claim that a particular Q number below comes from a particular module. The schedule is subject to change. **Do not assume the quiz is open-book or that outside references/collaboration are allowed**; follow the current rulebook and instructions for the competition. Prepare a searchable reference during training where permitted.
 
@@ -115,7 +118,7 @@ Module ranges are **official round scopes**, not a claim that a particular Q num
 
 #### Official and community reading priorities
 
-1. [CyberPatriot XIX official challenges and modules](https://www.uscyberpatriot.org/competition/current-competition/challenges-by-round) and [CyberPatriot training materials](https://www.uscyberpatriot.org/competition/training-materials)
+1. [CyberPatriot XIX official challenges and modules](https://www.uscyberpatriot.org/challenges-and-scoring-values/) and [CyberPatriot training materials](https://www.uscyberpatriot.org/competition/training-materials)
 2. [Cisco NetAcad CyberPatriot Content Course](https://www.netacad.com/courses/cyberpatriot-content) and [Getting Started with Packet Tracer](https://www.netacad.com/courses/getting-started-cisco-packet-tracer/1000)
 3. [Networking for CyberPatriot Quizlet](https://quizlet.com/846446350/networking-for-cyberpatriot-flash-cards/) and [additional CyberPatriot study Quizlet](https://quizlet.com/212436050/cyber-patriot-study-guide-flash-cards/) — **independent, potentially outdated**
 4. [CCA CyberPatriot site](https://sites.google.com/view/cca-cyberpatriot/program-info/cyberpatriot), [Cyber4Youth course](https://cyber4youth.com/learn/cyberpatriot) and [Discovery Middle School training materials](https://dms.madisoncity.k12.al.us/cyberpatriot-training-materials)
@@ -128,18 +131,7 @@ Module ranges are **official round scopes**, not a claim that a particular Q num
 
 ### CyberPatriot XIX: which NetAcad modules to study?
 
-| Round / division | Networking quiz scope listed in official CP-19 schedule |
-|---|---|
-| Practice round (all) | Modules **1–2** |
-| High-school Round 1 | Modules **3–7** |
-| High-school Round 2 | Modules **8–11, 21–22** |
-| High-school State Round | Modules **12–17** |
-| High-school Semifinals | Modules **18–20, 23** |
-| Middle-school introductory round | Modules **3–7** |
-| Middle-school State Round | Modules **8–11, 21–22** |
-| Middle-school Semifinals | Modules **12–17** |
-
-The official [CyberPatriot training page](https://www.uscyberpatriot.org/competition/training-materials) states that quiz and Packet Tracer activities are based on assigned NetAcad **Content Course** materials. Coaches/mentors can enroll teams using [NetAcad's CyberPatriot Content Course](https://www.netacad.com/courses/cyberpatriot-content). **Module numbers here come from the published round schedule; they are not asserted as precise tags for individual questions below.**
+Use the [dated quiz scope above](#quiz-scope), then confirm it against the current round instructions and [live official scope](https://www.uscyberpatriot.org/challenges-and-scoring-values/). **Packet Tracer has its own module range.** Study the assigned **Content Course** modules; the questions below are a broader practice bank, not a module-by-module reproduction of the assessment.
 
 ---
 
@@ -161,7 +153,7 @@ The official [CyberPatriot training page](https://www.uscyberpatriot.org/competi
 
 ### First things to do for an efficient Cisco networking study session
 
-1. Check the [official CyberPatriot XIX module schedule](https://www.uscyberpatriot.org/competition/current-competition/challenges-by-round) and the coach-assigned NetAcad Content Course modules for your division/round.
+1. Check the [official CyberPatriot XIX module schedule](https://www.uscyberpatriot.org/challenges-and-scoring-values/) and the coach-assigned NetAcad Content Course modules for your division/round.
 2. Read each assigned module's explanations and diagrams; take notes about **definitions, layer functions, standard ports, addressing and device roles**.
 3. Answer at least 10 short-answer questions **without seeing the answers**; then review missed items.
 4. Study protocols as comparisons (ARP vs DNS, switch vs router, access vs trunk, standard vs extended ACL).
@@ -176,6 +168,7 @@ The questions below contain answers; cover them while practicing so you learn co
 ---
 
 <a id="stage-3"></a>
+
 ## Part 3 — Common Networking Fundamentals and Vocabulary
 
 > [!IMPORTANT]
@@ -690,6 +683,7 @@ These high-frequency fundamentals help answer direct-recall and short scenario q
 ---
 
 <a id="stage-4"></a>
+
 ## Part 4 — Intermediate IPv6, Switching, Services and Security
 
 > [!TIP]
@@ -1143,6 +1137,7 @@ Study service behavior, protocol distinctions, switch security, IPv6 and command
 ---
 
 <a id="stage-5"></a>
+
 ## Part 5 — Advanced Routing, Scenarios and Expanded Question Bank
 
 > [!NOTE]
@@ -1768,13 +1763,13 @@ These are **new, original**, short-answer practice items supplementing Q001–Q2
 
 **Answer:** A single negative result cannot tell whether the ACL correctly filters only unwanted traffic or breaks everything.
 
-**Q359. Why is Save As useful before changing a Packet Tracer activity?**
+**Q359. Is Save As appropriate in the managed dCloud assessment?**
 
-**Answer:** It can preserve a working copy for comparison/recovery when the activity allows it; follow competition file handling rules.
+**Answer:** Use Ctrl+S there. Save As is for permitted separate practice copies; see the [managed activity saving instructions](packet-tracer.md#work-in-vm).
 
 **Q360. What should be done after successful device running-config verification?**
 
-**Answer:** Save via copy running-config startup-config when appropriate, and save/submit the Packet Tracer activity by the prescribed method.
+**Answer:** Save IOS state when required, save the activity, and complete the [assessment submission workflow](packet-tracer.md#finish). These are separate actions.
 
 **Q361. How should an unknown Cisco CLI option be approached during the quiz or practice lab?**
 
@@ -2091,6 +2086,7 @@ The following new questions are original and reinforce the network topics emphas
 ---
 
 <a id="stage-6"></a>
+
 ## Part 6 — Final Review and Sources
 
 > [!TIP]
@@ -2124,7 +2120,7 @@ Review all missed terms, official course modules and the permitted reference pol
 
 ### Where to study more (public references)
 
-1. **Official first:** [CyberPatriot current competition challenges](https://www.uscyberpatriot.org/competition/current-competition/challenges-by-round), [CyberPatriot training materials](https://www.uscyberpatriot.org/competition/training-materials), [Cisco NetAcad CyberPatriot Content Course](https://www.netacad.com/courses/cyberpatriot-content). The official Content Course should be used for the exact assigned module material.
+1. **Official first:** [CyberPatriot current competition challenges](https://www.uscyberpatriot.org/challenges-and-scoring-values/), [CyberPatriot training materials](https://www.uscyberpatriot.org/competition/training-materials), [Cisco NetAcad CyberPatriot Content Course](https://www.netacad.com/courses/cyberpatriot-content). The official Content Course should be used for the exact assigned module material.
 2. **Community starting point:** [Networking for CyberPatriot Quizlet](https://quizlet.com/846446350/networking-for-cyberpatriot-flash-cards/) (protocols, OSI/TCP models, standards bodies; independently verify details), [CyberPatriot Study Guide Quizlet](https://quizlet.com/212436050/cyber-patriot-study-guide-flash-cards/) (additional historical study terms; not an official answer bank).
 3. **CyberPatriot training overviews:** [CCA CyberPatriot](https://sites.google.com/view/cca-cyberpatriot/program-info/cyberpatriot), [Cyber4Youth CyberPatriot Cisco training](https://cyber4youth.com/learn/cyberpatriot) (independent), [Discovery Middle School CyberPatriot training materials](https://dms.madisoncity.k12.al.us/cyberpatriot-training-materials).
 4. **Technical fact-checking:** [Cisco support documentation](https://www.cisco.com/c/en/us/support/), [Cisco routing administrative distance](https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html), [IANA port-number registry](https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml).
@@ -2136,7 +2132,7 @@ Review all missed terms, official course modules and the permitted reference pol
 ### Related guides in this repository
 
 - [Cisco CLI, concepts and Packet Tracer](packet-tracer.md)
-- [Cisco switching, routing and troubleshooting](packet-tracer.md#22-consolidated-troubleshooting-reference)
+- [Cisco switching, routing and troubleshooting](packet-tracer.md#troubleshooting)
 - [Cisco folder index](../README.md)
 
 ---
