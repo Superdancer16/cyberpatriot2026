@@ -952,6 +952,9 @@ Run the FPM command only if FPM is installed. Inspect any custom filename set by
 
 </details>
 
+🟩 **VERIFY — Client test**
+
+From an approved client, complete the real README-required transaction for this service (connect/authenticate, then read/write/query/resolve as required). Confirm it remains available after reload, inspect logs for new errors, and refresh the Scoring Report. A syntax check alone is not completion.
 <a id="d20"></a>
 
 ### D20 — FTP / FTPS
@@ -1038,6 +1041,9 @@ Read `include` files, each required share, `valid users`, `guest ok`/`public`, `
 
 </details>
 
+🟩 **VERIFY — Client test**
+
+From an approved client, complete the real README-required transaction for this service (connect/authenticate, then read/write/query/resolve as required). Confirm it remains available after reload, inspect logs for new errors, and refresh the Scoring Report. A syntax check alone is not completion.
 <a id="d22"></a>
 
 ### D22 — Databases
@@ -1158,6 +1164,9 @@ sudo named-checkconf -z /etc/bind/named.conf
 
 </details>
 
+🟩 **VERIFY — Client test**
+
+From an approved client, complete the real README-required transaction for this service (connect/authenticate, then read/write/query/resolve as required). Confirm it remains available after reload, inspect logs for new errors, and refresh the Scoring Report. A syntax check alone is not completion.
 <a id="d24"></a>
 
 ### D24 — DHCP
@@ -1271,6 +1280,9 @@ Inspect `!include` files, passdb/userdb definitions, service listeners, mailbox 
 
 </details>
 
+🟩 **VERIFY — Client test**
+
+From an approved client, complete the real README-required transaction for this service (connect/authenticate, then read/write/query/resolve as required). Confirm it remains available after reload, inspect logs for new errors, and refresh the Scoring Report. A syntax check alone is not completion.
 <a id="d40"></a>
 
 ## D40 — SSH trust files, forced commands and user startup hooks
