@@ -10,6 +10,8 @@ Use the [80-check tracker](Checklists/debian-checklist.md). Complete GNOME check
 
 ### D01 — Read the README and protect evidence
 
+- [ ] **🎯 DO THIS — Read the README and protect evidence** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 - [ ] Record authorized **administrators**, **ordinary users**, required groups, protected passwords, required services/ports and prohibited software/media. Record the starting score and report timestamp.
 - [ ] Open the forensic questions **before** deleting files, users, packages, history or logs. Answer them or preserve the exact evidence they need. Use the separate [Linux forensic guide](../forensics.md) if necessary; return here afterward.
@@ -20,6 +22,8 @@ Use the [80-check tracker](Checklists/debian-checklist.md). Complete GNOME check
 <a id="d02"></a>
 
 ### D02 — Confirm Debian 12, administrator access and one backup
+
+- [ ] **🎯 DO THIS — Confirm Debian 12, administrator access and one backup** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 Before privileged commands, check command resolution:
@@ -53,6 +57,18 @@ sudo test -f /root/cp-backup/etc/passwd
 <a id="stage-3"></a>
 <a id="accounts"></a>
 
+> **🧭 Jump to a stage:** [Start](#d01) · [Accounts](#d03) · [Password/PAM](#d09) · [Software and media](#d13) · [Desktop](#d15) · [Required services](#d17) · [Network roles](#d23) · [Firewall](#d26) · [Permissions](#d27) · [Persistence](#d30) · [Logging and protection](#d35) · [Advanced checks](#d68) · [Final verification](#d80)
+
+## How to use this guide
+
+- [ ] **🎯 DO THIS:** Read the image README and answer/preserve forensic questions before removing anything.
+- [ ] **🎯 DO THIS:** Complete each applicable check in order: CHECK → FIX → VERIFY → refresh the Scoring Report.
+- **⭐ EASIEST WAY — GUI:** Use GNOME/desktop settings when available; use the service-specific console or terminal for server roles.
+- **🔁 ALTERNATE — Terminal:** Commands are the primary route for many Debian server tasks. If a GUI route and command alternative are both shown, choose one method, not both.
+- **↩️ UNDO:** Save the original config file or value before editing. Keep the D02 root console open during PAM, sudo, firewall, SSH, boot and systemd changes.
+- **⚠️ STOP:** Do not assume the desktop is GNOME, replace Debian 12 repositories with another release, or remove a service/role required by the README.
+- **Point tracking:** Refresh the Scoring Report after each completed fix and record the actual delta; a checklist item is not a guaranteed scoring item.
+
 ## Accounts and privileges
 
 ## 02 · Accounts, groups and administrator access
@@ -60,6 +76,8 @@ sudo test -f /root/cp-backup/etc/passwd
 <a id="d03"></a>
 
 ### D03 — Remove unauthorized accounts
+
+- [ ] **🎯 DO THIS — Remove unauthorized accounts** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK**
 ~~~bash
@@ -90,6 +108,8 @@ The unauthorized account is locked/expired or absent; approved users still work.
 
 ### D04 — Create required users and correct group memberships
 
+- [ ] **🎯 DO THIS — Create required users and correct group memberships** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK**
 ~~~bash
 getent passwd
@@ -118,6 +138,8 @@ The required membership is shown. Log out/in to refresh the user's group list.
 <a id="d05"></a>
 
 ### D05 — Remove unauthorized sudo and polkit grants
+
+- [ ] **🎯 DO THIS — Remove unauthorized sudo and polkit grants** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK**
 ~~~bash
@@ -154,6 +176,8 @@ The unauthorized grant is gone; approved admin sudo and normal desktop authentic
 
 ### D06 — Repair repositories and package-manager overrides
 
+- [ ] **🎯 DO THIS — Repair repositories and package-manager overrides** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 Inspect before running package operations:
 
@@ -181,6 +205,8 @@ Use `apt-config dump` to verify effective options and any custom `Dir::Etc` conf
 <a id="d07"></a>
 
 ### D07 — Install available updates and needed policy tools
+
+- [ ] **🎯 DO THIS — Install available updates and needed policy tools** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 ```bash
@@ -215,6 +241,8 @@ sudo apt install libpam-pwquality unattended-upgrades acl libcap2-bin
 <a id="d08"></a>
 
 ### D08 — Enable automatic security updates
+
+- [ ] **🎯 DO THIS — Enable automatic security updates** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 Edit `/etc/apt/apt.conf.d/20auto-upgrades`:
@@ -254,6 +282,8 @@ Use README-specified numbers. When none are given, this guide uses **12 characte
 
 ### D09 — Check the active PAM path for bypasses
 
+- [ ] **🎯 DO THIS — Check the active PAM path for bypasses** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ```bash
 dpkg-query -W libpam-runtime libpam-modules libpam-pwquality
@@ -270,6 +300,8 @@ Remove a **confirmed injected** early authentication bypass or unapproved progra
 <a id="d10"></a>
 
 ### D10 — Enforce password quality and history
+
+- [ ] **🎯 DO THIS — Enforce password quality and history** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 ```bash
@@ -308,6 +340,8 @@ Preserve legitimate trailing modules and existing secure Unix options. Do not ap
 
 ### D11 — Enable failed-password lockout in the actual PAM stack
 
+- [ ] **🎯 DO THIS — Enable failed-password lockout in the actual PAM stack** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 Edit `/etc/security/faillock.conf`:
 
@@ -339,6 +373,8 @@ If authentication breaks, use the retained root console to restore the changed `
 <a id="d12"></a>
 
 ### D12 — Set strong passwords, aging and root policy
+
+- [ ] **🎯 DO THIS — Set strong passwords, aging and root policy** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 **Test before setting minimum age:** in the eligible ordinary user's session from D11, run `passwd`. Try one weak candidate to confirm rejection, then set that account's intended final strong password. If its old minimum-age setting blocks the test, temporarily run `sudo chage -m 0 USER` for this account from the administrator terminal; the final aging command below restores the policy. Skip this test on a README-protected password.
@@ -383,6 +419,8 @@ If direct root-password login is prohibited, first verify a separate approved ad
 <a id="d61"></a>
 ### D61 — su access and PAM group restriction
 
+- [ ] **🎯 DO THIS — su access and PAM group restriction** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -402,6 +440,8 @@ Inspect /etc/pam.d/su and pam_wheel.so. Restrict su only if the image policy req
 <a id="d64"></a>
 ### D64 — root console and securetty policy
 
+- [ ] **🎯 DO THIS — root console and securetty policy** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -420,6 +460,8 @@ Refresh the Scoring Report and record the point change.
 
 <a id="d65"></a>
 ### D65 — default umask and inherited ACLs
+
+- [ ] **🎯 DO THIS — default umask and inherited ACLs** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 🟦 **CHECK**
@@ -441,6 +483,8 @@ Refresh the Scoring Report and record the point change.
 <a id="d13"></a>
 
 ### D13 — Remove prohibited applications
+
+- [ ] **🎯 DO THIS — Remove prohibited applications** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 ```bash
@@ -468,6 +512,8 @@ Open **Menu → Administration → Software Manager** (or the installed app mana
 <a id="d14"></a>
 
 ### D14 — Remove prohibited media and disguised files
+
+- [ ] **🎯 DO THIS — Remove prohibited media and disguised files** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 Search once, including hidden folders and Trash:
@@ -497,6 +543,8 @@ Open **File Manager → each user's Home → Music / Videos / Downloads / Deskto
 
 ### D15 — Disable automatic and guest login
 
+- [ ] **🎯 DO THIS — Disable automatic and guest login** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ```bash
 systemctl status display-manager --no-pager
@@ -517,6 +565,8 @@ Remove a conflicting override instead of adding repeated settings. A headless im
 <a id="d16"></a>
 
 ### D16 — Lock the desktop and remove unsafe browser settings
+
+- [ ] **🎯 DO THIS — Lock the desktop and remove unsafe browser settings** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 Use the authorized user's desktop, not the root console:
@@ -579,6 +629,8 @@ Inspect each actual Firefox ESR profile and enterprise policy source. user.js ca
 <a id="d66"></a>
 ### D66 — home dotfiles, symlinks and permissions
 
+- [ ] **🎯 DO THIS — home dotfiles, symlinks and permissions** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -596,6 +648,8 @@ Refresh the Scoring Report and record the point change.
 
 <a id="d67"></a>
 ### D67 — X11/Xorg local display exposure
+
+- [ ] **🎯 DO THIS — X11/Xorg local display exposure** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 🟦 **CHECK**
@@ -615,6 +669,8 @@ Refresh the Scoring Report and record the point change.
 
 <a id="d70"></a>
 ### D70 — USB/udisks authorization and automount rules
+
+- [ ] **🎯 DO THIS — USB/udisks authorization and automount rules** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 🟦 **CHECK**
@@ -637,6 +693,8 @@ Refresh the Scoring Report and record the point change.
 <a id="d17"></a>
 
 ### D17 — Stop unauthorized listeners and services
+
+- [ ] **🎯 DO THIS — Stop unauthorized listeners and services** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 ```bash
@@ -678,6 +736,8 @@ Do each required card once; skip only unrequired roles. A required role that is 
 <a id="d18"></a>
 
 ### D18 — SSH
+
+- [ ] **🎯 DO THIS — SSH** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 <details>
@@ -726,6 +786,8 @@ From an approved client, complete the real README-required transaction for this 
 <a id="d19"></a>
 
 ### D19 — Websites and PHP
+
+- [ ] **🎯 DO THIS — Websites and PHP** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 <details>
@@ -810,6 +872,8 @@ From an approved client, complete the real README-required transaction for this 
 
 ### D20 — FTP / FTPS
 
+- [ ] **🎯 DO THIS — FTP / FTPS** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 <details>
 <summary>Open the vsftpd steps</summary>
@@ -851,6 +915,8 @@ that account must write, upload and delete a disposable test file in its require
 
 ### D21 — Samba file shares
 
+- [ ] **🎯 DO THIS — Samba file shares** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 <details>
 <summary>Open the Samba steps</summary>
@@ -890,6 +956,8 @@ From an approved client, complete the real README-required transaction for this 
 <a id="d22"></a>
 
 ### D22 — Databases
+
+- [ ] **🎯 DO THIS — Databases** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 <details>
@@ -968,6 +1036,8 @@ t remove required app roles blindly.
 
 ### D23 — DNS
 
+- [ ] **🎯 DO THIS — DNS** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 <details>
 <summary>Open the BIND steps</summary>
@@ -1005,6 +1075,8 @@ From an approved client, complete the real README-required transaction for this 
 <a id="d24"></a>
 
 ### D24 — DHCP
+
+- [ ] **🎯 DO THIS — DHCP** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 <details>
@@ -1050,6 +1122,8 @@ From an approved client, complete the real README-required transaction for this 
 <a id="d25"></a>
 
 ### D25 — Mail
+
+- [ ] **🎯 DO THIS — Mail** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 <details>
@@ -1221,6 +1295,8 @@ Check the active resolver manager, per-link DNS domains and split-DNS routing. A
 <a id="d68"></a>
 ### D68 — D-Bus policy, activation files and systemd service ownership
 
+- [ ] **🎯 DO THIS — D-Bus policy, activation files and systemd service ownership** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find the exact files and expected baseline**
 
 Run:
@@ -1271,6 +1347,8 @@ No unexplained wildcard grant or untrusted writable parent remains. Required des
 <a id="d69"></a>
 ### D69 — NTP/time synchronization configuration
 
+- [ ] **🎯 DO THIS — NTP/time synchronization configuration** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find the active daemon and time source**
 
 ~~~bash
@@ -1302,6 +1380,8 @@ The clock reports synchronized, the active daemon uses the approved source, and 
 <a id="d76"></a>
 ### D76 — NetworkManager autoconnect and stored secrets
 
+- [ ] **🎯 DO THIS — NetworkManager autoconnect and stored secrets** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -1320,6 +1400,8 @@ Refresh the Scoring Report and record the point change.
 
 <a id="d77"></a>
 ### D77 — IPv6 firewall parity and exposed listeners
+
+- [ ] **🎯 DO THIS — IPv6 firewall parity and exposed listeners** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 🟦 **CHECK**
@@ -1345,6 +1427,8 @@ Refresh the Scoring Report and record the point change.
 <a id="d26"></a>
 
 ### D26 — Enable the firewall without blocking required services
+
+- [ ] **🎯 DO THIS — Enable the firewall without blocking required services** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 Keep VM console access. Identify the current rule manager:
@@ -1411,6 +1495,8 @@ Apply only after the syntax check passes and the file has been reviewed. An exis
 
 ### D27 — Repair sensitive-file ownership and permissions
 
+- [ ] **🎯 DO THIS — Repair sensitive-file ownership and permissions** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ```bash
 sudo stat -c '%a %U:%G %n' /etc/passwd /etc/group /etc/shadow /etc/gshadow /etc/sudoers /etc/sudoers.d /root /tmp /var/tmp
@@ -1444,6 +1530,8 @@ A named ACL can grant unexpected access. Remove the **specific** unauthorized us
 
 ### D28 — Protect home folders and files executed by root
 
+- [ ] **🎯 DO THIS — Protect home folders and files executed by root** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ```bash
 sudo ls -ld /home/*
@@ -1468,6 +1556,8 @@ Run namei -l /actual/file and getfacl -p /actual/file /actual/parent. If an ordi
 <a id="d29"></a>
 
 ### D29 — Remove planted SUID/SGID bits and capabilities
+
+- [ ] **🎯 DO THIS — Remove planted SUID/SGID bits and capabilities** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 ```bash
@@ -1578,6 +1668,8 @@ The shared temporary directories normally need the sticky bit (often mode 1777).
 <a id="d60"></a>
 ### D60 — sudo logging and timestamp policy
 
+- [ ] **🎯 DO THIS — sudo logging and timestamp policy** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -1597,6 +1689,8 @@ Refresh the Scoring Report and record the point change.
 <a id="d72"></a>
 ### D72 — alternatives and command resolution integrity
 
+- [ ] **🎯 DO THIS — alternatives and command resolution integrity** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -1615,6 +1709,8 @@ Refresh the Scoring Report and record the point change.
 
 <a id="d78"></a>
 ### D78 — package ownership of startup/executable files
+
+- [ ] **🎯 DO THIS — package ownership of startup/executable files** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 🟦 **CHECK**
@@ -1639,6 +1735,8 @@ Refresh the Scoring Report and record the point change.
 
 ### D30 — Remove unauthorized cron and at jobs
 
+- [ ] **🎯 DO THIS — Remove unauthorized cron and at jobs** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ```bash
 sudo crontab -l
@@ -1659,6 +1757,8 @@ Inspect each human/service crontab that exists, including a retained orphan from
 <a id="d31"></a>
 
 ### D31 — Remove malicious systemd units, drop-ins and user timers
+
+- [ ] **🎯 DO THIS — Remove malicious systemd units, drop-ins and user timers** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 ```bash
@@ -1693,6 +1793,8 @@ Use `sudo loginctl disable-linger USER` only when that user must not retain back
 
 ### D32 — Remove shell and desktop startup backdoors
 
+- [ ] **🎯 DO THIS — Remove shell and desktop startup backdoors** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ```bash
 sudo ls -la /etc/profile.d /etc/xdg/autostart
@@ -1708,6 +1810,8 @@ Remove the confirmed injected line or unauthorized startup entry. Remove `.` or 
 <a id="d33"></a>
 
 ### D33 — Repair name-resolution redirects
+
+- [ ] **🎯 DO THIS — Repair name-resolution redirects** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 ```bash
@@ -1732,6 +1836,8 @@ Keep console access during a connection reconfiguration. Do not overwrite a mana
 <a id="d34"></a>
 
 ### D34 — Repair tampered binaries, diversions and preload hooks
+
+- [ ] **🎯 DO THIS — Repair tampered binaries, diversions and preload hooks** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 Use this task for suspicious files found earlier or unexplained command behavior:
@@ -1774,6 +1880,8 @@ The first command removes the diversion record without moving either file; the a
 
 ### D35 — Restore logging and audit collection
 
+- [ ] **🎯 DO THIS — Restore logging and audit collection** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ```bash
 systemctl is-active systemd-journald
@@ -1814,6 +1922,8 @@ If `rsyslog` is installed/required, validate with `sudo rsyslogd -N1`, then enab
 
 ### D36 — Restore AppArmor protection
 
+- [ ] **🎯 DO THIS — Restore AppArmor protection** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ```bash
 sudo aa-status
@@ -1832,6 +1942,8 @@ If boot configuration explicitly disables AppArmor, remove the disabling argumen
 <a id="d37"></a>
 
 ### D37 — Fix insecure kernel and network settings
+
+- [ ] **🎯 DO THIS — Fix insecure kernel and network settings** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 Inspect existing assignments in `/etc/sysctl.conf` and `/etc/sysctl.d` before editing. Correct an insecure assignment at its source; use a single `/etc/sysctl.d/99-cp.conf` for missing settings. Remove conflicting local overrides rather than adding the same key repeatedly.
@@ -1892,6 +2004,8 @@ sysctl kernel.randomize_va_space fs.suid_dumpable net.ipv4.tcp_syncookies net.ip
 <a id="d38"></a>
 
 ### D38 — Apply a required core-dump restriction to the actual mechanism
+
+- [ ] **🎯 DO THIS — Apply a required core-dump restriction to the actual mechanism** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 Use this when the image policy requires core dumps disabled. `fs.suid_dumpable=0` from D37 does not disable every ordinary process's core dump.
@@ -2001,6 +2115,8 @@ Look for an unexpected install MODULE /bin/false, shell command in an install/re
 <a id="d62"></a>
 ### D62 — cron allow/deny controls
 
+- [ ] **🎯 DO THIS — cron allow/deny controls** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -2019,6 +2135,8 @@ Refresh the Scoring Report and record the point change.
 
 <a id="d63"></a>
 ### D63 — at job access controls
+
+- [ ] **🎯 DO THIS — at job access controls** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 🟦 **CHECK**
@@ -2039,6 +2157,8 @@ Refresh the Scoring Report and record the point change.
 <a id="d71"></a>
 ### D71 — APT/dpkg maintainer scripts and package hooks
 
+- [ ] **🎯 DO THIS — APT/dpkg maintainer scripts and package hooks** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -2057,6 +2177,8 @@ Refresh the Scoring Report and record the point change.
 
 <a id="d73"></a>
 ### D73 — kernel Secure Boot and module-signing state
+
+- [ ] **🎯 DO THIS — kernel Secure Boot and module-signing state** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 🟦 **CHECK**
@@ -2078,6 +2200,8 @@ Refresh the Scoring Report and record the point change.
 <a id="d74"></a>
 ### D74 — auditd rules and watch coverage
 
+- [ ] **🎯 DO THIS — auditd rules and watch coverage** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -2098,6 +2222,8 @@ Refresh the Scoring Report and record the point change.
 <a id="d75"></a>
 ### D75 — remote log forwarding and journal retention
 
+- [ ] **🎯 DO THIS — remote log forwarding and journal retention** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -2115,6 +2241,8 @@ Refresh the Scoring Report and record the point change.
 
 <a id="d79"></a>
 ### D79 — final fresh-session and reboot persistence test
+
+- [ ] **🎯 DO THIS — final fresh-session and reboot persistence test** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 🟦 **CHECK**
@@ -2153,6 +2281,8 @@ Research basis: public CyberPatriot practice-image fixtures explicitly plant exa
 
 <a id="d80"></a>
 ### D80 — Final unresolved-only pass
+
+- [ ] **🎯 DO THIS — Final unresolved-only pass** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 Refresh the report and confirm timestamp, score and penalties. Work only unresolved items. Test fresh authorized login, sudo, required client transactions, DNS/network, systemctl --failed and listeners. Reboot only if necessary, permitted and enough time remains; retest affected services and scoring after reboot. Keep credentials and evidence private.

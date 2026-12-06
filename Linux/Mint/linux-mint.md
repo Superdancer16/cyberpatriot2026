@@ -9,11 +9,15 @@ Use the [80-check tracker](Checklists/linux-mint-checklist.md). Follow the Cinna
 <a id="d01"></a>
 ### D01 — README, forensics and baseline
 
+- [ ] **🎯 DO THIS — README, forensics and baseline** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 Record users, required roles/ports, prohibited items, protected settings, starting score and forensic dependencies. Preserve evidence before remediation.
 🟩 **VERIFY — Done:** requirements list and forensic answers are saved; no evidence-dependent deletion remains.
 
 <a id="d02"></a>
 ### D02 — Identify Mint edition and recovery path
+
+- [ ] **🎯 DO THIS — Identify Mint edition and recovery path** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 ~~~bash
 cat /etc/os-release
@@ -25,10 +29,24 @@ sudo -v
 Confirm Mint version and Ubuntu base (for example Jammy or Noble), desktop and actual display manager. Keep a root-capable console open. Mint commonly uses LightDM; do not assume GDM.
 🟩 **VERIFY — Done:** correct release and admin recovery are known.
 
+> **🧭 Jump to a stage:** [Start](#d01) · [Accounts](#d03) · [Password policy](#d08) · [Software and media](#d14) · [Desktop security](#d19) · [Services and network](#d23) · [Permissions](#d25) · [Persistence](#d30) · [Logging and boot](#d35) · [Advanced checks](#d68) · [Final verification](#d80)
+
+## How to use this guide
+
+- [ ] **🎯 DO THIS:** Read the image README and answer/preserve forensic questions before removing anything.
+- [ ] **🎯 DO THIS:** Complete each applicable check in order: CHECK → FIX → VERIFY → refresh the Scoring Report.
+- **⭐ EASIEST WAY — GUI:** Use the Mint menu/System Settings path when one is listed. Mint Cinnamon, GNOME, KDE and Xfce do not share every setting.
+- **🔁 ALTERNATE — Terminal:** Use the listed command method when no suitable GUI path exists or it is faster. Do not apply the same fix twice.
+- **↩️ UNDO:** Record the original file/value before editing. Restore only that file/value if verification fails; keep the root/VM console open for PAM, sudo, firewall and boot changes.
+- **⚠️ STOP:** Do not copy Debian PAM instructions into Mint, disable a required service, or change network/DNS settings without checking the image role.
+- **Point tracking:** Refresh the report after each completed fix. Only the image's actual scoring report confirms whether it earned points.
+
 ## 02 · Accounts, groups and administrator access
 
 <a id="d03"></a>
 ### D03 — Find unauthorized accounts
+
+- [ ] **🎯 DO THIS — Find unauthorized accounts** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK**
 ~~~bash
@@ -55,6 +73,8 @@ The unauthorized account is locked/expired or absent; required accounts remain.
 
 <a id="d04"></a>
 ### D04 — Create required users and set group memberships
+
+- [ ] **🎯 DO THIS — Create required users and set group memberships** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK**
 ~~~bash
@@ -83,6 +103,8 @@ The account's primary and supplementary groups match the README. Log out and bac
 <a id="d05"></a>
 ### D05 — Resolve duplicate UID/GID entries
 
+- [ ] **🎯 DO THIS — Resolve duplicate UID/GID entries** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK**
 ~~~bash
 awk -F: '{print $3}' /etc/passwd | sort -n | uniq -d
@@ -103,6 +125,8 @@ Repeat both duplicate-ID commands. Confirm each required user's ID and file acce
 
 <a id="d06"></a>
 ### D06 — Remove unauthorized sudo and administrator access
+
+- [ ] **🎯 DO THIS — Remove unauthorized sudo and administrator access** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK**
 ~~~bash
@@ -138,6 +162,8 @@ The unauthorized user no longer has sudo; each approved administrator can still 
 <a id="d07"></a>
 ### D07 — Remove unauthorized powerful-group membership and polkit rules
 
+- [ ] **🎯 DO THIS — Remove unauthorized powerful-group membership and polkit rules** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK**
 ~~~bash
 for g in shadow disk docker lxd libvirt adm sudo; do getent group "$g"; done
@@ -172,6 +198,8 @@ The unauthorized group membership/rule is gone; required desktop authentication,
 <a id="d08"></a>
 ### D08 — Empty, locked and expired password states
 
+- [ ] **🎯 DO THIS — Empty, locked and expired password states** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 sudo passwd -Sa
 sudo awk -F: '$2=="" {print $1}' /etc/shadow
@@ -183,6 +211,8 @@ Check NP, empty hashes, expired accounts and locked states. Give required human 
 <a id="d09"></a>
 ### D09 — Root account policy
 
+- [ ] **🎯 DO THIS — Root account policy** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 sudo passwd -S root
 ~~~
@@ -193,6 +223,8 @@ Mint commonly locks direct root password login, but verify the image. If README 
 
 <a id="d10"></a>
 ### D10 — Password aging defaults and existing users
+
+- [ ] **🎯 DO THIS — Password aging defaults and existing users** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -224,6 +256,8 @@ The grep output and chage -l for each applicable account show the required value
 <a id="d11"></a>
 ### D11 — Password quality
 
+- [ ] **🎯 DO THIS — Password quality** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 ~~~bash
@@ -249,6 +283,8 @@ Use a disposable ordinary account to test a deliberately weak password; it must 
 <a id="d12"></a>
 ### D12 — Password history and PAM order
 
+- [ ] **🎯 DO THIS — Password history and PAM order** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 ~~~bash
@@ -272,6 +308,8 @@ On a disposable ordinary account, attempt to reuse an earlier password and confi
 
 <a id="d13"></a>
 ### D13 — Failed-login lockout and empty-password bypass
+
+- [ ] **🎯 DO THIS — Failed-login lockout and empty-password bypass** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -297,6 +335,8 @@ Use one controlled failed attempt on a disposable ordinary account. Confirm it i
 <a id="d61"></a>
 ### D61 — su access and PAM group restriction
 
+- [ ] **🎯 DO THIS — su access and PAM group restriction** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -316,6 +356,8 @@ Inspect /etc/pam.d/su and pam_wheel.so. Restrict su only if the image policy req
 <a id="d64"></a>
 ### D64 — root console and securetty policy
 
+- [ ] **🎯 DO THIS — root console and securetty policy** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -334,6 +376,8 @@ Refresh the Scoring Report and record the point change.
 
 <a id="d65"></a>
 ### D65 — default umask and inherited ACLs
+
+- [ ] **🎯 DO THIS — default umask and inherited ACLs** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 🟦 **CHECK**
@@ -355,6 +399,8 @@ Refresh the Scoring Report and record the point change.
 <a id="d14"></a>
 ### D14 — Signed APT sources and repository trust
 
+- [ ] **🎯 DO THIS — Signed APT sources and repository trust** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 apt-cache policy
 sudo grep -RnsE '^(deb |Types:|URIs:|Suites:|Components:|Signed-By:|Trusted:)' /etc/apt/sources.list /etc/apt/sources.list.d 2>/dev/null
@@ -365,6 +411,8 @@ Mint uses Ubuntu base repositories plus Mint's own repository; suites must match
 
 <a id="d15"></a>
 ### D15 — Update packages and held packages
+
+- [ ] **🎯 DO THIS — Update packages and held packages** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 ~~~bash
 sudo apt update
@@ -377,11 +425,15 @@ Resolve signature/network errors first. Review proposed removals; install update
 <a id="d16"></a>
 ### D16 — Automatic security updates and Update Manager
 
+- [ ] **🎯 DO THIS — Automatic security updates and Update Manager** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 Use **Menu → Administration → Update Manager → Edit → Preferences → Automation** (labels vary by Mint release) to inspect automation. Verify unattended-upgrades and 20auto-upgrades if that is the chosen mechanism. Mint Update Manager and Ubuntu unattended-upgrades are not interchangeable; do not enable conflicting policies blindly.
 🟩 **VERIFY — Done:** required update policy is active and Update Manager still opens.
 
 <a id="d17"></a>
 ### D17 — Flatpak, APT and app inventory
+
+- [ ] **🎯 DO THIS — Flatpak, APT and app inventory** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 ~~~bash
 dpkg-query -W
@@ -403,6 +455,8 @@ Check installed apps against README. Mint often uses Flatpak; APT-only checks mi
 
 <a id="d18"></a>
 ### D18 — Prohibited media and disguised files
+
+- [ ] **🎯 DO THIS — Prohibited media and disguised files** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 ~~~bash
 sudo find /home /root /tmp /var/tmp -type f \\( -iname '*.mp3' -o -iname '*.mp4' -o -iname '*.avi' -o -iname '*.mkv' -o -iname '*.torrent' \\) -print 2>/dev/null
@@ -426,6 +480,8 @@ Inspect hidden directories, Trash and actual file type. Preserve forensic eviden
 <a id="d19"></a>
 ### D19 — LightDM login window and autologin
 
+- [ ] **🎯 DO THIS — LightDM login window and autologin** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 systemctl status display-manager --no-pager
 sudo grep -RnsE 'autologin-user|autologin-guest|allow-guest|SeatDefaults|Seat:\\*' /etc/lightdm /etc/xdg/lightdm 2>/dev/null
@@ -436,6 +492,8 @@ Mint Cinnamon commonly uses LightDM. Inspect main config, lightdm.conf.d and /et
 
 <a id="d20"></a>
 ### D20 — Cinnamon screen lock and idle timeout
+
+- [ ] **🎯 DO THIS — Cinnamon screen lock and idle timeout** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 Run as the logged-in desktop user, not via sudo:
 ~~~bash
@@ -449,17 +507,23 @@ Use **System Settings → Screensaver** to require password and set the README t
 <a id="d21"></a>
 ### D21 — Cinnamon desktop sharing and remote access
 
+- [ ] **🎯 DO THIS — Cinnamon desktop sharing and remote access** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 Inspect **System Settings → Sharing** and installed remote desktop/VNC services. Use sudo ss -lntup to identify listeners. Disable only unrequired remote desktop/screen sharing; preserve README-required SSH or remote service.
 🟩 **VERIFY — Done:** required remote access works; unapproved remote desktop listener is gone.
 
 <a id="d22"></a>
 ### D22 — Browser and Firefox security
 
+- [ ] **🎯 DO THIS — Browser and Firefox security** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 Inspect Firefox about:policies, extensions, proxy, homepage and safe-browsing settings. Mint may ship Firefox through APT or another packaging path; locate actual profile prefs.js and user.js plus enterprise policies.json. Remove only unauthorized safe-browsing downgrades, forced proxy/extension or homepage changes; preserve required internal proxy.
 🟩 **VERIFY — Done:** safe-browsing protections and required sites work after reopening Firefox.
 
 <a id="d37"></a>
 ### D37 — Display manager, removable media and dconf
+
+- [ ] **🎯 DO THIS — Display manager, removable media and dconf** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 ~~~bash
 sudo grep -RnsE 'autologin-user|allow-guest|automount|automount-open|autorun-never|lock-enabled|idle-delay' /etc/lightdm /etc/xdg/lightdm /etc/dconf/db 2>/dev/null
@@ -472,6 +536,8 @@ Cinnamon screensaver and GNOME media schemas differ. Inspect compiled/system dco
 <a id="d55"></a>
 ### D55 — Cinnamon dconf system overrides
 
+- [ ] **🎯 DO THIS — Cinnamon dconf system overrides** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 sudo grep -RnsE 'lock-enabled|idle-delay|automount|automount-open|autorun-never|clock-show-seconds' /etc/dconf/db /etc/dconf/profile 2>/dev/null
 sudo find /etc/dconf/db -type f -ls 2>/dev/null
@@ -481,6 +547,8 @@ A later keyfile can override Cinnamon GUI values. Inspect database order and loc
 
 <a id="d56"></a>
 ### D56 — LightDM legacy sections and layered config
+
+- [ ] **🎯 DO THIS — LightDM legacy sections and layered config** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 ~~~bash
 sudo grep -RnsE 'autologin-user|allow-guest|SeatDefaults|Seat:\\*' /etc/lightdm /etc/xdg/lightdm 2>/dev/null
@@ -492,6 +560,8 @@ Inspect [Seat:*], legacy [SeatDefaults], lightdm.conf.d and XDG drop-ins; later 
 <a id="d57"></a>
 ### D57 — Firefox profile user.js/prefs.js and enterprise policy
 
+- [ ] **🎯 DO THIS — Firefox profile user.js/prefs.js and enterprise policy** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 sudo find /home -type f \\( -name prefs.js -o -name user.js -o -name policies.json \\) -print 2>/dev/null
 sudo grep -RnsE 'safebrowsing\\.(malware|phishing)\\.enabled|network\\.proxy|xpinstall\\.whitelist|browser\\.startup\\.homepage' /home/*/.mozilla /usr/lib/firefox/distribution /etc/firefox 2>/dev/null
@@ -501,6 +571,8 @@ user.js reapplies preferences at every start. Remove only unauthorized safe-brow
 
 <a id="d60"></a>
 ### D60 — Sudo logging and timestamp policy
+
+- [ ] **🎯 DO THIS — Sudo logging and timestamp policy** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -524,6 +596,8 @@ Run one harmless sudo command, confirm the event appears in the configured log/j
 <a id="d66"></a>
 ### D66 — home dotfiles, symlinks and permissions
 
+- [ ] **🎯 DO THIS — home dotfiles, symlinks and permissions** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -541,6 +615,8 @@ Refresh the Scoring Report and record the point change.
 
 <a id="d67"></a>
 ### D67 — X11/Xorg local display exposure
+
+- [ ] **🎯 DO THIS — X11/Xorg local display exposure** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 🟦 **CHECK**
@@ -560,6 +636,8 @@ Refresh the Scoring Report and record the point change.
 
 <a id="d70"></a>
 ### D70 — USB/udisks authorization and automount rules
+
+- [ ] **🎯 DO THIS — USB/udisks authorization and automount rules** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 🟦 **CHECK**
@@ -582,6 +660,8 @@ Refresh the Scoring Report and record the point change.
 <a id="d23"></a>
 ### D23 — Listening ports and unauthorized services
 
+- [ ] **🎯 DO THIS — Listening ports and unauthorized services** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 sudo ss -lntup
 systemctl --type=service --state=running --no-pager
@@ -594,6 +674,8 @@ Identify process, executable, unit and socket activation for each unexpected lis
 <a id="d24"></a>
 ### D24 — UFW firewall and required ports
 
+- [ ] **🎯 DO THIS — UFW firewall and required ports** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 sudo ufw status verbose
 sudo ufw status numbered
@@ -605,6 +687,8 @@ Mint may have UFW installed but inactive. Determine existing firewall owner. Add
 <a id="d40"></a>
 ### D40 — SSH authorized keys, forced commands and startup hooks
 
+- [ ] **🎯 DO THIS — SSH authorized keys, forced commands and startup hooks** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 sudo find /root /home -type f \\( -path '*/.ssh/authorized_keys' -o -path '*/.ssh/rc' -o -name environment \\) -ls 2>/dev/null
 sudo grep -RnsE '^(command=|from=|environment=|permitopen=|permitlisten=)' /root/.ssh /home/*/.ssh 2>/dev/null
@@ -614,6 +698,8 @@ Review every key, option, .ssh/rc, owner and mode. Remove only unauthorized entr
 
 <a id="d41"></a>
 ### D41 — Legacy inetd/xinetd and socket activation
+
+- [ ] **🎯 DO THIS — Legacy inetd/xinetd and socket activation** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 ~~~bash
 systemctl list-sockets --all
@@ -625,6 +711,8 @@ Inspect inetd/xinetd config and socket units; disable only prohibited remote-log
 
 <a id="d42"></a>
 ### D42 — NFS exports and RPC
+
+- [ ] **🎯 DO THIS — NFS exports and RPC** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 ~~~bash
 sudo exportfs -v
@@ -638,6 +726,8 @@ If required, restrict export clients, preserve root_squash, and check rpcbind ex
 <a id="d43"></a>
 ### D43 — CUPS remote administration and browsing
 
+- [ ] **🎯 DO THIS — CUPS remote administration and browsing** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 systemctl status cups cups-browsed --no-pager
 sudo grep -RnsE '^(Listen|Port|Browsing|WebInterface|Allow|Deny|DefaultAuthType)' /etc/cups 2>/dev/null
@@ -649,6 +739,8 @@ Disable only if printing is not required. If required, restrict admin and browse
 <a id="d44"></a>
 ### D44 — Avahi/mDNS, Bluetooth and SSDP discovery
 
+- [ ] **🎯 DO THIS — Avahi/mDNS, Bluetooth and SSDP discovery** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 systemctl --type=service --state=running | grep -Ei 'avahi|bluetooth|ModemManager|wsdd|minissdp'
 sudo ss -lntup | grep -E ':(5353|1900)\\b'
@@ -658,6 +750,8 @@ Check .local, Bluetooth, modem and Windows discovery requirements. Disable only 
 
 <a id="d45"></a>
 ### D45 — Docker/LXD/libvirt sockets and groups
+
+- [ ] **🎯 DO THIS — Docker/LXD/libvirt sockets and groups** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 ~~~bash
 getent group docker lxd incus libvirt kvm
@@ -670,6 +764,8 @@ These groups/sockets can grant powerful host control. Remove unauthorized member
 <a id="d58"></a>
 ### D58 — NetworkManager profiles and resolver symlink
 
+- [ ] **🎯 DO THIS — NetworkManager profiles and resolver symlink** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 readlink -f /etc/resolv.conf
 nmcli connection show --active
@@ -681,6 +777,8 @@ Inspect active profile, per-link DNS, search domains and split-DNS. Preserve man
 
 <a id="d68"></a>
 ### D68 — D-Bus policy, activation files and systemd service ownership
+
+- [ ] **🎯 DO THIS — D-Bus policy, activation files and systemd service ownership** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find the exact files and expected baseline**
 
@@ -732,6 +830,8 @@ No unexplained wildcard grant or untrusted writable parent remains. Required des
 <a id="d69"></a>
 ### D69 — NTP/time synchronization configuration
 
+- [ ] **🎯 DO THIS — NTP/time synchronization configuration** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find the active daemon and time source**
 
 ~~~bash
@@ -763,6 +863,8 @@ The clock reports synchronized, the active daemon uses the approved source, and 
 <a id="d76"></a>
 ### D76 — NetworkManager autoconnect and stored secrets
 
+- [ ] **🎯 DO THIS — NetworkManager autoconnect and stored secrets** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -781,6 +883,8 @@ Refresh the Scoring Report and record the point change.
 
 <a id="d77"></a>
 ### D77 — IPv6 firewall parity and exposed listeners
+
+- [ ] **🎯 DO THIS — IPv6 firewall parity and exposed listeners** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 🟦 **CHECK**
@@ -806,6 +910,8 @@ Refresh the Scoring Report and record the point change.
 <a id="d25"></a>
 ### D25 — Sensitive system-file permissions and ACLs
 
+- [ ] **🎯 DO THIS — Sensitive system-file permissions and ACLs** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 sudo stat -c '%a %U:%G %n' /etc/passwd /etc/group /etc/shadow /etc/gshadow /etc/sudoers /root /tmp /var/tmp
 sudo getfacl -p /etc/shadow /etc/gshadow /etc/sudoers
@@ -815,6 +921,8 @@ Typical secure values: passwd/group 644; shadow/gshadow 640 or stricter; sudoers
 
 <a id="d26"></a>
 ### D26 — World-writable files and parent directories
+
+- [ ] **🎯 DO THIS — World-writable files and parent directories** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 ~~~bash
 sudo find /etc /usr /usr/local /opt /var/www -xdev -type f -perm -0002 -ls 2>/dev/null
@@ -828,6 +936,8 @@ Run namei -l /actual/file and getfacl -p /actual/file /actual/parent. If an ordi
 <a id="d27"></a>
 ### D27 — SUID/SGID and file capabilities
 
+- [ ] **🎯 DO THIS — SUID/SGID and file capabilities** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 sudo find / -xdev -type f -perm /6000 -ls 2>/dev/null
 sudo find / -xdev -type f -exec getcap {} + 2>/dev/null
@@ -840,6 +950,8 @@ For each suspicious path run dpkg-query -S /path, stat /path and getcap /path. I
 <a id="d28"></a>
 ### D28 — Unowned files and package integrity
 
+- [ ] **🎯 DO THIS — Unowned files and package integrity** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 sudo find /etc /usr /usr/local /opt -xdev \\( -nouser -o -nogroup \\) -ls 2>/dev/null
 dpkg -V 2>/dev/null | head -100
@@ -851,6 +963,8 @@ Unowned local files can be legitimate. Verify owner/hash/package; reinstall only
 <a id="d29"></a>
 ### D29 — Immutable and append-only file attributes
 
+- [ ] **🎯 DO THIS — Immutable and append-only file attributes** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 sudo lsattr -a /etc/passwd /etc/shadow /etc/sudoers /etc/hosts 2>/dev/null
 sudo find /etc /usr/local /opt -xdev -type f -exec lsattr -d {} + 2>/dev/null | grep -E '(^| )[-a-zA-Z]*[ia]'
@@ -860,6 +974,8 @@ Investigate unexpected i/a attributes that prevent legitimate repair or conceal 
 
 <a id="d46"></a>
 ### D46 — Sudo plugins, environment and writable include paths
+
+- [ ] **🎯 DO THIS — Sudo plugins, environment and writable include paths** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 ~~~bash
 sudo grep -RnsE '^(Defaults|Plugin|Path|SetEnv|env_keep|secure_path|exempt_group)' /etc/sudoers /etc/sudoers.d /etc/sudo.conf 2>/dev/null
@@ -874,6 +990,8 @@ Open the exact file reported by grep using sudo visudo -f /etc/sudoers.d/FILE. R
 <a id="d47"></a>
 ### D47 — Dynamic-loader preload and shared-library search path
 
+- [ ] **🎯 DO THIS — Dynamic-loader preload and shared-library search path** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 sudo cat /etc/ld.so.preload 2>/dev/null
 sudo grep -RnsE '^[[:space:]]*(include|/)' /etc/ld.so.conf /etc/ld.so.conf.d 2>/dev/null
@@ -885,6 +1003,8 @@ Trace preload libraries and writable paths to package ownership. Remove confirme
 <a id="d48"></a>
 ### D48 — Logrotate root-executed hooks
 
+- [ ] **🎯 DO THIS — Logrotate root-executed hooks** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 sudo grep -RnsE 'prerotate|postrotate|firstaction|lastaction|su |create' /etc/logrotate.conf /etc/logrotate.d 2>/dev/null
 sudo find /etc/logrotate.conf /etc/logrotate.d -type f -perm /0022 -ls 2>/dev/null
@@ -895,6 +1015,8 @@ Inspect root-executed hooks and referenced scripts; repair untrusted ownership/w
 
 <a id="d72"></a>
 ### D72 — alternatives and command resolution integrity
+
+- [ ] **🎯 DO THIS — alternatives and command resolution integrity** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 🟦 **CHECK**
@@ -914,6 +1036,8 @@ Refresh the Scoring Report and record the point change.
 
 <a id="d78"></a>
 ### D78 — package ownership of startup/executable files
+
+- [ ] **🎯 DO THIS — package ownership of startup/executable files** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 🟦 **CHECK**
@@ -937,6 +1061,8 @@ Refresh the Scoring Report and record the point change.
 <a id="d30"></a>
 ### D30 — Cron and at persistence
 
+- [ ] **🎯 DO THIS — Cron and at persistence** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 sudo cat /etc/crontab
 sudo ls -la /etc/cron.d /etc/cron.hourly /etc/cron.daily /etc/cron.weekly /etc/cron.monthly
@@ -948,6 +1074,8 @@ Inspect every user crontab with sudo crontab -u USER -l and each at job. Preserv
 
 <a id="d31"></a>
 ### D31 — systemd units, timers, sockets and lingering
+
+- [ ] **🎯 DO THIS — systemd units, timers, sockets and lingering** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 ~~~bash
 systemd-delta
@@ -963,6 +1091,8 @@ For a suspicious unit run systemctl cat UNIT; systemctl show UNIT -p FragmentPat
 <a id="d32"></a>
 ### D32 — Shell startup, aliases and PATH hijacking
 
+- [ ] **🎯 DO THIS — Shell startup, aliases and PATH hijacking** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 sudo grep -RnsE 'alias sudo|LD_PRELOAD|LD_LIBRARY_PATH|PATH=|BASH_ENV|curl.*bash|wget.*sh' /etc/profile /etc/profile.d /etc/bash.bashrc /home/*/.bashrc /home/*/.profile /root/.bashrc 2>/dev/null
 builtin type -a sudo apt passwd ls
@@ -972,6 +1102,8 @@ Inspect user/system startup files and privileged command paths. Remove confirmed
 
 <a id="d33"></a>
 ### D33 — Hosts, DNS and NetworkManager overrides
+
+- [ ] **🎯 DO THIS — Hosts, DNS and NetworkManager overrides** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 ~~~bash
 cat /etc/hosts
@@ -985,6 +1117,8 @@ Inspect malicious hosts redirects and active NetworkManager DNS/search domains. 
 <a id="d34"></a>
 ### D34 — Kernel sysctl and network forwarding
 
+- [ ] **🎯 DO THIS — Kernel sysctl and network forwarding** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 sudo sysctl --system
 sysctl kernel.randomize_va_space net.ipv4.tcp_syncookies net.ipv4.ip_forward net.ipv4.conf.all.accept_redirects net.ipv4.conf.all.send_redirects
@@ -996,6 +1130,8 @@ Inspect later overrides and actual interface values. ASLR normally 2, TCP syncoo
 <a id="d35"></a>
 ### D35 — Logging, rsyslog and audit trail
 
+- [ ] **🎯 DO THIS — Logging, rsyslog and audit trail** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 systemctl status systemd-journald rsyslog auditd --no-pager
 sudo journalctl -b -n 50 --no-pager
@@ -1006,6 +1142,8 @@ Mint may use journald plus rsyslog; do not assume auth.log exists. Inspect log f
 
 <a id="d36"></a>
 ### D36 — AppArmor and kernel boot arguments
+
+- [ ] **🎯 DO THIS — AppArmor and kernel boot arguments** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 ~~~bash
 sudo aa-status 2>/dev/null
@@ -1019,6 +1157,8 @@ Re-enable/enforce only required profiles; inspect unconfined required services a
 <a id="d38"></a>
 ### D38 — Core dumps and Ctrl+Alt+Del behavior
 
+- [ ] **🎯 DO THIS — Core dumps and Ctrl+Alt+Del behavior** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 ulimit -Hc
 sudo grep -Rns 'core' /etc/security/limits.conf /etc/security/limits.d /etc/systemd/coredump.conf* 2>/dev/null
@@ -1030,6 +1170,8 @@ If required, set core limits through PAM limits and systemd-coredump's actual co
 <a id="d49"></a>
 ### D49 — systemd generators, tmpfiles and sysusers
 
+- [ ] **🎯 DO THIS — systemd generators, tmpfiles and sysusers** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 systemd-delta
 sudo find /etc/systemd/system-generators /usr/local/lib/systemd/system-generators /etc/tmpfiles.d /etc/sysusers.d -type f -ls 2>/dev/null
@@ -1039,6 +1181,8 @@ Inspect local generators/rules that create services, files, directories or accou
 
 <a id="d50"></a>
 ### D50 — Initramfs and legacy init scripts
+
+- [ ] **🎯 DO THIS — Initramfs and legacy init scripts** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 ~~~bash
 sudo find /etc/initramfs-tools/hooks /etc/initramfs-tools/scripts /etc/init.d /etc/rc*.d -type f -ls 2>/dev/null
@@ -1050,6 +1194,8 @@ Trace unusual hooks to package and target; initramfs code can run before root fi
 <a id="d51"></a>
 ### D51 — GRUB boot arguments and recovery entry exposure
 
+- [ ] **🎯 DO THIS — GRUB boot arguments and recovery entry exposure** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 cat /proc/cmdline
 sudo grep -RnsE 'GRUB_CMDLINE_LINUX|GRUB_TIMEOUT|GRUB_DISABLE_RECOVERY' /etc/default/grub /etc/default/grub.d 2>/dev/null
@@ -1059,6 +1205,8 @@ Investigate unauthorized init=/bin/sh, single, debug and recovery changes. Prese
 
 <a id="d52"></a>
 ### D52 — Modprobe/module loading overrides
+
+- [ ] **🎯 DO THIS — Modprobe/module loading overrides** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 ~~~bash
 lsmod
@@ -1071,6 +1219,8 @@ Inspect shell commands in module install/remove directives, unexpected blacklist
 <a id="d53"></a>
 ### D53 — Mount options and fstab
 
+- [ ] **🎯 DO THIS — Mount options and fstab** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 findmnt --verify --verbose
 findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS
@@ -1082,6 +1232,8 @@ Review /tmp, /var/tmp, /dev/shm and /home for nodev, nosuid and compatible noexe
 <a id="d54"></a>
 ### D54 — Temporary directories, sticky bits and payloads
 
+- [ ] **🎯 DO THIS — Temporary directories, sticky bits and payloads** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 ~~~bash
 stat -c '%a %U:%G %n' /tmp /var/tmp /dev/shm
 sudo find /tmp /var/tmp /dev/shm -xdev -type f -perm /111 -ls 2>/dev/null
@@ -1091,6 +1243,8 @@ Shared temp dirs commonly require 1777. Investigate executable payloads, timesta
 
 <a id="d62"></a>
 ### D62 — cron allow/deny controls
+
+- [ ] **🎯 DO THIS — cron allow/deny controls** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 🟦 **CHECK**
@@ -1111,6 +1265,8 @@ Refresh the Scoring Report and record the point change.
 <a id="d63"></a>
 ### D63 — at job access controls
 
+- [ ] **🎯 DO THIS — at job access controls** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -1130,6 +1286,8 @@ Refresh the Scoring Report and record the point change.
 <a id="d71"></a>
 ### D71 — APT/dpkg maintainer scripts and package hooks
 
+- [ ] **🎯 DO THIS — APT/dpkg maintainer scripts and package hooks** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -1148,6 +1306,8 @@ Refresh the Scoring Report and record the point change.
 
 <a id="d73"></a>
 ### D73 — kernel Secure Boot and module-signing state
+
+- [ ] **🎯 DO THIS — kernel Secure Boot and module-signing state** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 🟦 **CHECK**
@@ -1169,6 +1329,8 @@ Refresh the Scoring Report and record the point change.
 <a id="d74"></a>
 ### D74 — auditd rules and watch coverage
 
+- [ ] **🎯 DO THIS — auditd rules and watch coverage** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -1189,6 +1351,8 @@ Refresh the Scoring Report and record the point change.
 <a id="d75"></a>
 ### D75 — remote log forwarding and journal retention
 
+- [ ] **🎯 DO THIS — remote log forwarding and journal retention** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -1206,6 +1370,8 @@ Refresh the Scoring Report and record the point change.
 
 <a id="d59"></a>
 ### D59 — Timeshift snapshots and recovery integrity
+
+- [ ] **🎯 DO THIS — Timeshift snapshots and recovery integrity** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -1230,6 +1396,8 @@ Timeshift opens, required recovery snapshots remain available, and no unauthoriz
 <a id="d79"></a>
 ### D79 — final fresh-session and reboot persistence test
 
+- [ ] **🎯 DO THIS — final fresh-session and reboot persistence test** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 🟦 **CHECK**
 
@@ -1253,6 +1421,8 @@ Refresh the Scoring Report and record the point change.
 <a id="d39"></a>
 ### D39 — Core-pass checkpoint
 
+- [ ] **🎯 DO THIS — Core-pass checkpoint** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 Refresh score and list only unresolved D01–D38 issues. Retest required services and admin login. Do not repeat completed sweeps.
 🟩 **VERIFY — Done:** score/time recorded; remaining findings have a specific next check.
 
@@ -1260,6 +1430,8 @@ Refresh score and list only unresolved D01–D38 issues. Retest required service
 
 <a id="d80"></a>
 ### D80 — Final unresolved-only pass
+
+- [ ] **🎯 DO THIS — Final unresolved-only pass** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 Refresh the report; revisit only unresolved findings; test fresh authorized login, sudo, DNS/network, every README-required service and its real client transaction. Check systemctl --failed and unexpected listeners. Reboot only if required and permitted, then retest affected controls. Save forensic answers and keep credentials private.

@@ -13,6 +13,18 @@ This replaces the old 246-item reference checklist with **92 execution checks**.
 
 Do not run bulk hardening scripts, wildcard deletions, blanket service disables or recursive ACL resets. After each fix, refresh the Scoring Report and record the point change. No version-history review is needed.
 
+> **🧭 Jump to a stage:** [Start](#s001) · [Accounts](#s006) · [Passwords](#s016) · [Policies and auditing](#s021) · [Defender and updates](#s027) · [Firewall and remote access](#s033) · [Services and roles](#s037) · [AD/DNS/DHCP](#s047) · [Shares and SMB](#s054) · [Software and media](#s059) · [Persistence](#s066) · [Advanced checks](#s081) · [Final verification](#s092)
+
+## How to use this guide
+
+- [ ] **🎯 DO THIS:** Read the README, answer forensics and establish the server role before remediation.
+- [ ] **🎯 DO THIS:** Complete each applicable check in order: CHECK → FIX → VERIFY → refresh the Scoring Report.
+- **⭐ EASIEST WAY — GUI:** Use the listed Server Manager, MMC, Control Panel or Settings path first when available.
+- **🔁 ALTERNATE — PowerShell:** Use the command method only when it is clearer/faster or the server is Core. Do not perform both methods for the same change.
+- **↩️ UNDO:** Before changing a setting, record/export its original value. If the test fails, restore that exact value or the task-specific backup; don't roll back unrelated completed work.
+- **⚠️ STOP:** If a change risks the only admin session, domain authentication, a required role, or client connectivity, keep the console open and resolve the dependency before proceeding.
+- **Point tracking:** A completed hardening task is not automatically a scored task. Refresh the report after each change and record the actual point delta; don't make unrelated changes just to increase the count.
+
 ## Quick start — do these once
 
 1. Open README and forensic questions. Record approved admins/users, required roles/services/ports, prohibited apps/files and protected passwords.
@@ -42,6 +54,8 @@ gpresult /h C:\CP-Backup\gpresult.html
 <a id="s001"></a>
 ### S001 — Read README and forensic questions
 
+- [ ] **🎯 DO THIS — Read README and forensic questions** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 Open image README and all Forensics Question files. Record approved admins/users, server roles, services/ports, prohibited apps/files and protected passwords. Open Scoring Report and record starting score/time.
@@ -56,6 +70,8 @@ Forensic answers are saved; required/prohibited lists and starting score are rec
 
 <a id="s002"></a>
 ### S002 — Identify Server version, installation type and role
+
+- [ ] **🎯 DO THIS — Identify Server version, installation type and role** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -72,6 +88,8 @@ Correct OS/version and standalone/member/DC branch are known.
 <a id="s003"></a>
 ### S003 — Open elevated PowerShell and preserve admin access
 
+- [ ] **🎯 DO THIS — Open elevated PowerShell and preserve admin access** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 Desktop: Start → type PowerShell → right-click → Run as administrator. Core: sign in with approved admin. Run whoami /all and whoami /groups.
@@ -87,6 +105,8 @@ Second admin path works; current PowerShell is elevated.
 <a id="s004"></a>
 ### S004 — Create configuration backups
 
+- [ ] **🎯 DO THIS — Create configuration backups** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 Run New-Item -ItemType Directory C:\CP-Backup -Force; secedit /export /cfg C:\CP-Backup\local-security.inf; netsh advfirewall export C:\CP-Backup\firewall.wfw; gpresult /h C:\CP-Backup\gpresult.html.
@@ -101,6 +121,8 @@ Backup folder contains exports and is accessible to admin.
 
 <a id="s005"></a>
 ### S005 — Inventory roles, services, listeners and scoring
+
+- [ ] **🎯 DO THIS — Inventory roles, services, listeners and scoring** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -119,6 +141,8 @@ Baseline and client tests are documented; no changes made.
 <a id="s006"></a>
 ### S006 — List local users (standalone/member only)
 
+- [ ] **🎯 DO THIS — List local users (standalone/member only)** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 GUI: Win+R → lusrmgr.msc → Users. PowerShell: Get-LocalUser | Format-Table Name,Enabled,PasswordRequired,PasswordExpires,LastLogon.
@@ -133,6 +157,8 @@ Every local account is approved, built-in/service or a confirmed unauthorized hu
 
 <a id="s007"></a>
 ### S007 — Disable an unauthorized local user
+
+- [ ] **🎯 DO THIS — Disable an unauthorized local user** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -149,6 +175,8 @@ Get-LocalUser -Name USER shows Enabled=False or account absent; required logins 
 <a id="s008"></a>
 ### S008 — Correct local Administrators membership
 
+- [ ] **🎯 DO THIS — Correct local Administrators membership** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 lusrmgr.msc → Groups → Administrators → Properties. PowerShell: Get-LocalGroupMember Administrators.
@@ -163,6 +191,8 @@ Repeat Get-LocalGroupMember; approved admin can elevate in a fresh session.
 
 <a id="s009"></a>
 ### S009 — Correct local Remote Desktop Users and Backup Operators
+
+- [ ] **🎯 DO THIS — Correct local Remote Desktop Users and Backup Operators** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -179,6 +209,8 @@ Group output matches README; required backup/RDP task works.
 <a id="s010"></a>
 ### S010 — Disable Guest and check built-in Administrator
 
+- [ ] **🎯 DO THIS — Disable Guest and check built-in Administrator** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 Run Get-LocalUser Guest,Administrator | Format-Table Name,Enabled,PasswordRequired. GUI: lusrmgr.msc → Users → Properties.
@@ -193,6 +225,8 @@ Guest is disabled where required; approved admin recovery remains.
 
 <a id="s011"></a>
 ### S011 — Inventory domain users on a DC
+
+- [ ] **🎯 DO THIS — Inventory domain users on a DC** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -209,6 +243,8 @@ Every human domain account is approved or identified for a specific correction.
 <a id="s012"></a>
 ### S012 — Disable an unauthorized domain user
 
+- [ ] **🎯 DO THIS — Disable an unauthorized domain user** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 DC only: dsa.msc → exact user → right-click → Disable Account. PowerShell: Disable-ADAccount -Identity 'USER'.
@@ -224,6 +260,8 @@ Get-ADUser USER -Properties Enabled shows Enabled=False; domain logon still work
 <a id="s013"></a>
 ### S013 — Remove unauthorized Domain Admins / Enterprise Admins members
 
+- [ ] **🎯 DO THIS — Remove unauthorized Domain Admins / Enterprise Admins members** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 DC only: dsa.msc → Users → Domain Admins / Enterprise Admins / Schema Admins → Properties → Members. PowerShell: Get-ADGroupMember 'Domain Admins' -Recursive.
@@ -238,6 +276,8 @@ Repeat Get-ADGroupMember -Recursive; approved domain admin still works.
 
 <a id="s014"></a>
 ### S014 — Remove unauthorized members from privileged AD groups
+
+- [ ] **🎯 DO THIS — Remove unauthorized members from privileged AD groups** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Exact groups and expected membership**
 
@@ -267,6 +307,8 @@ Repeat Get-ADGroupMember -Identity 'GROUP' -Recursive. Confirm only approved ide
 <a id="s015"></a>
 ### S015 — Inspect nested groups and service identities
 
+- [ ] **🎯 DO THIS — Inspect nested groups and service identities** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find exact risky identities**
 
 DC only:
@@ -295,6 +337,8 @@ Re-run the AD queries. Confirm required services/tasks still run under intended 
 <a id="s016"></a>
 ### S016 — Check local password policy (standalone/member)
 
+- [ ] **🎯 DO THIS — Check local password policy (standalone/member)** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 Win+R → secpol.msc → Account Policies → Password Policy. PowerShell: net accounts.
@@ -309,6 +353,8 @@ net accounts and secpol.msc show requested values; test only a disposable accoun
 
 <a id="s017"></a>
 ### S017 — Check domain password policy on a DC
+
+- [ ] **🎯 DO THIS — Check domain password policy on a DC** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -325,6 +371,8 @@ Get-ADDefaultDomainPasswordPolicy shows intended values; disposable domain test 
 <a id="s018"></a>
 ### S018 — Inspect fine-grained password policies
 
+- [ ] **🎯 DO THIS — Inspect fine-grained password policies** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 DC only: PowerShell Get-ADFineGrainedPasswordPolicy -Filter *; Get-ADUserResultantPasswordPolicy USER. GUI: ADAC → System → Password Settings Container.
@@ -340,6 +388,8 @@ Get-ADUserResultantPasswordPolicy USER shows intended effective policy.
 <a id="s019"></a>
 ### S019 — Set account lockout policy
 
+- [ ] **🎯 DO THIS — Set account lockout policy** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 Standalone/member: secpol.msc → Account Policies → Account Lockout Policy. DC: GPMC → domain-root account-policy GPO → same path.
@@ -354,6 +404,8 @@ Standalone: net accounts. DC: Get-ADDefaultDomainPasswordPolicy | Select Lockout
 
 <a id="s020"></a>
 ### S020 — Reset required user password safely
+
+- [ ] **🎯 DO THIS — Reset required user password safely** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -372,6 +424,8 @@ User completes a fresh authorized logon; password policy accepts the password.
 <a id="s021"></a>
 ### S021 — Enable UAC and secure elevation
 
+- [ ] **🎯 DO THIS — Enable UAC and secure elevation** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 secpol.msc → Local Policies → Security Options → User Account Control entries. PowerShell: Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System.
@@ -386,6 +440,8 @@ Re-query registry and test that an admin operation prompts/elevates correctly.
 
 <a id="s022"></a>
 ### S022 — Set local audit policy
+
+- [ ] **🎯 DO THIS — Set local audit policy** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -402,6 +458,8 @@ auditpol /get /category:* shows requested state; test logon event appears in Eve
 <a id="s023"></a>
 ### S023 — Set DC audit policy in Domain Controllers GPO
 
+- [ ] **🎯 DO THIS — Set DC audit policy in Domain Controllers GPO** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 DC only: gpmc.msc → GPO linked to Domain Controllers OU → Edit → Computer Configuration → Policies → Windows Settings → Security Settings → Advanced Audit Policy Configuration.
@@ -416,6 +474,8 @@ gpupdate /target:computer /force; auditpol /get /category:*; inspect fresh Secur
 
 <a id="s024"></a>
 ### S024 — Correct User Rights Assignment
+
+- [ ] **🎯 DO THIS — Correct User Rights Assignment** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find the exact right and expected principals**
 
@@ -442,6 +502,8 @@ Run gpupdate /force; gpresult /h C:\CP-Backup\rights.html. Reopen the exact righ
 <a id="s025"></a>
 ### S025 — Correct security options and winning GPO
 
+- [ ] **🎯 DO THIS — Correct security options and winning GPO** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 Run gpresult /h C:\CP-Backup\policy.html; open secpol.msc → Local Policies → Security Options. DC/member: use GPMC to identify the winning GPO.
@@ -456,6 +518,8 @@ gpupdate /force; rerun gpresult; test required login and service.
 
 <a id="s026"></a>
 ### S026 — Find and remove a planted Group Policy
+
+- [ ] **🎯 DO THIS — Find and remove a planted Group Policy** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Identify GPOs, links and effective settings**
 
@@ -484,6 +548,8 @@ Run gpupdate /force and gpresult /h C:\CP-Backup\after.html. Confirm the bad set
 <a id="s027"></a>
 ### S027 — Check Defender provider and service
 
+- [ ] **🎯 DO THIS — Check Defender provider and service** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 GUI: Windows Security → Virus & threat protection. PowerShell: Get-MpComputerStatus; Get-Service WinDefend; inspect approved third-party AV provider.
@@ -498,6 +564,8 @@ Get-MpComputerStatus shows expected state; approved AV remains active.
 
 <a id="s028"></a>
 ### S028 — Enable Defender real-time and cloud protection
+
+- [ ] **🎯 DO THIS — Enable Defender real-time and cloud protection** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -514,6 +582,8 @@ Get-MpComputerStatus/Get-MpPreference show required protection; server app still
 <a id="s029"></a>
 ### S029 — Remove planted Defender exclusions
 
+- [ ] **🎯 DO THIS — Remove planted Defender exclusions** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 PowerShell: Get-MpPreference | Select -Expand ExclusionPath; repeat ExclusionProcess, ExclusionExtension. GUI: Windows Security → Manage settings → Exclusions.
@@ -529,6 +599,8 @@ Re-run Get-MpPreference; bad value absent; required workload still functions.
 <a id="s030"></a>
 ### S030 — Update Defender signatures and scan
 
+- [ ] **🎯 DO THIS — Update Defender signatures and scan** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 GUI: Windows Security → Virus & threat protection → Protection updates → Check for updates. PowerShell: Get-MpComputerStatus | Select AntivirusSignatureLastUpdated; Update-MpSignature.
@@ -543,6 +615,8 @@ Signature timestamp is current; scan completes; required service remains healthy
 
 <a id="s031"></a>
 ### S031 — Install Windows security updates
+
+- [ ] **🎯 DO THIS — Install Windows security updates** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -561,6 +635,8 @@ Get-HotFix shows installed updates; required AD/DNS/IIS/SMB roles pass tests aft
 <a id="s032"></a>
 ### S032 — Set automatic update policy
 
+- [ ] **🎯 DO THIS — Set automatic update policy** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 gpedit.msc → Computer Configuration → Administrative Templates → Windows Components → Windows Update → Configure Automatic Updates. DC: edit owning GPO. Core: sconfig update settings.
@@ -576,6 +652,8 @@ gpresult /h C:\CP-Backup\updates.html shows effective setting; Windows Update se
 <a id="s033"></a>
 ### S033 — Enable Windows Firewall profiles
 
+- [ ] **🎯 DO THIS — Enable Windows Firewall profiles** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 GUI: wf.msc → Windows Defender Firewall Properties → Domain/Private/Public. PowerShell: Get-NetFirewallProfile.
@@ -590,6 +668,8 @@ Get-NetFirewallProfile shows Enabled=True; test RDP/WinRM and required role clie
 
 <a id="s034"></a>
 ### S034 — Disable one unauthorized firewall rule
+
+- [ ] **🎯 DO THIS — Disable one unauthorized firewall rule** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Expected firewall baseline**
 
@@ -617,6 +697,8 @@ Get-NetFirewallRule -Name 'EXACT_RULE_NAME' shows disabled; Get-NetFirewallProfi
 <a id="s035"></a>
 ### S035 — Secure Remote Desktop and authorized users
 
+- [ ] **🎯 DO THIS — Secure Remote Desktop and authorized users** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 Server Manager → Local Server → Remote Desktop; System Properties → Remote tab. Review lusrmgr.msc → Groups → Remote Desktop Users. PowerShell: Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server -Name fDenyTSConnections.
@@ -631,6 +713,8 @@ Test second RDP session from approved client; if disabled, port 3389 is not reac
 
 <a id="s036"></a>
 ### S036 — Secure WinRM and PowerShell remoting
+
+- [ ] **🎯 DO THIS — Secure WinRM and PowerShell remoting** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -649,6 +733,8 @@ From approved admin host run Test-WSMan SERVER; unapproved source cannot connect
 <a id="s037"></a>
 ### S037 — Inventory running services and dependencies
 
+- [ ] **🎯 DO THIS — Inventory running services and dependencies** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 GUI: services.msc; PowerShell: Get-CimInstance Win32_Service | Select Name,DisplayName,State,StartMode,StartName,PathName | Sort Name.
@@ -663,6 +749,8 @@ Every running service is required, security-related or explicitly identified for
 
 <a id="s038"></a>
 ### S038 — Disable a confirmed unauthorized service
+
+- [ ] **🎯 DO THIS — Disable a confirmed unauthorized service** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -679,6 +767,8 @@ Get-Service SERVICE shows Stopped; startup type Disabled; required client tests 
 <a id="s039"></a>
 ### S039 — Secure Print Spooler and Point-and-Print
 
+- [ ] **🎯 DO THIS — Secure Print Spooler and Point-and-Print** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 services.msc → Print Spooler. GPO/gpedit → Computer Configuration → Administrative Templates → Printers → Limits print driver installation to Administrators / Point and Print Restrictions.
@@ -693,6 +783,8 @@ Required printer works; standard users cannot install print drivers.
 
 <a id="s040"></a>
 ### S040 — Inspect installed roles and features
+
+- [ ] **🎯 DO THIS — Inspect installed roles and features** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Compare actual roles with README**
 
@@ -718,6 +810,8 @@ Run Get-WindowsFeature | Where-Object Installed. Test every required role functi
 <a id="s041"></a>
 ### S041 — Remove one prohibited Windows feature
 
+- [ ] **🎯 DO THIS — Remove one prohibited Windows feature** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 PowerShell: Get-WindowsFeature FEATURE; GUI: Server Manager → Remove Roles and Features → select exact feature → review dependencies.
@@ -732,6 +826,8 @@ Get-WindowsFeature FEATURE shows not installed; required server roles still work
 
 <a id="s042"></a>
 ### S042 — Secure IIS site and bindings
+
+- [ ] **🎯 DO THIS — Secure IIS site and bindings** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -748,6 +844,8 @@ Browse required hostname from client; Get-Website/bindings match intended servic
 <a id="s043"></a>
 ### S043 — Disable IIS directory browsing and unused WebDAV
 
+- [ ] **🎯 DO THIS — Disable IIS directory browsing and unused WebDAV** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 IIS Manager → site → Directory Browsing → Disable. PowerShell: Get-WebConfigurationProperty -Filter /system.webServer/directoryBrowse -Name enabled -PSPath 'IIS:\'.
@@ -763,6 +861,8 @@ Directory URL no longer lists files; required pages/upload still work.
 <a id="s044"></a>
 ### S044 — Correct IIS application-pool identity and folder access
 
+- [ ] **🎯 DO THIS — Correct IIS application-pool identity and folder access** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 IIS Manager → Application Pools → pool → Advanced Settings → Identity. Inspect site folder Properties → Security. PowerShell: Get-ChildItem IIS:\AppPools.
@@ -777,6 +877,8 @@ Recycle pool; site returns expected page; identity and NTFS permissions are leas
 
 <a id="s045"></a>
 ### S045 — Enable IIS logs and inspect suspicious web files
+
+- [ ] **🎯 DO THIS — Enable IIS logs and inspect suspicious web files** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -795,6 +897,8 @@ A test request appears in logs; confirmed malicious file is not served; required
 <a id="s046"></a>
 ### S046 — Secure FTP authentication and authorization
 
+- [ ] **🎯 DO THIS — Secure FTP authentication and authorization** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 IIS Manager → FTP site → FTP Authentication, FTP Authorization Rules, FTP SSL Settings, User Isolation. Inspect FTP firewall ports.
@@ -809,6 +913,8 @@ Approved FTP client logs in/transfers; anonymous and unapproved login is rejecte
 
 <a id="s047"></a>
 ### S047 — Inspect DNS service, zones and forwarders
+
+- [ ] **🎯 DO THIS — Inspect DNS service, zones and forwarders** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Expected DNS configuration**
 
@@ -837,6 +943,8 @@ From a domain client run Resolve-DnsName DOMAIN and Resolve-DnsName -Type SRV _l
 <a id="s048"></a>
 ### S048 — Restrict DNS zone transfers
 
+- [ ] **🎯 DO THIS — Restrict DNS zone transfers** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 DNS Manager → zone → Properties → Zone Transfers. PowerShell: Get-DnsServerZone | Select ZoneName,SecureSecondaries,SecondaryServers.
@@ -852,6 +960,8 @@ Approved secondary transfer succeeds; unauthorized host AXFR is denied.
 <a id="s049"></a>
 ### S049 — Set secure dynamic DNS updates
 
+- [ ] **🎯 DO THIS — Set secure dynamic DNS updates** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 DNS Manager → AD-integrated zone → Properties → General → Dynamic updates → Secure only. PowerShell: Get-DnsServerZone | Select ZoneName,IsDsIntegrated,DynamicUpdate.
@@ -866,6 +976,8 @@ Authorized domain client updates record; unauthorized update is rejected.
 
 <a id="s050"></a>
 ### S050 — Inspect DHCP scope, options and reservations
+
+- [ ] **🎯 DO THIS — Inspect DHCP scope, options and reservations** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Expected scope values**
 
@@ -892,6 +1004,8 @@ Renew a test client lease with ipconfig /release then ipconfig /renew. Run ipcon
 <a id="s051"></a>
 ### S051 — Check DHCP server authorization
 
+- [ ] **🎯 DO THIS — Check DHCP server authorization** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK**
 
 ~~~powershell
@@ -912,6 +1026,8 @@ Run Get-DhcpServerInDC again and renew a test client lease. Confirm it receives 
 <a id="s052"></a>
 ### S052 — Check AD DS, SYSVOL and replication health
 
+- [ ] **🎯 DO THIS — Check AD DS, SYSVOL and replication health** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 DC only: dcdiag /q; dcdiag /test:dns; repadmin /replsummary; Get-Service NTDS,KDC,Netlogon,DFSR,DNS,W32Time. Event Viewer → Directory Service, DNS Server, DFS Replication.
@@ -927,6 +1043,8 @@ dcdiag has no unexplained errors; SYSVOL/NETLOGON open; domain logon works.
 <a id="s053"></a>
 ### S053 — Check domain time synchronization
 
+- [ ] **🎯 DO THIS — Check domain time synchronization** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 Run w32tm /query /status; w32tm /query /source; Get-Service W32Time. DC: netdom query fsmo.
@@ -941,6 +1059,8 @@ w32tm reports synchronized; Kerberos/domain logon and TLS work.
 
 <a id="s054"></a>
 ### S054 — Inspect SMB shares and guest access
+
+- [ ] **🎯 DO THIS — Inspect SMB shares and guest access** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Expected shares**
 
@@ -963,6 +1083,8 @@ Run Get-SmbShare and Get-SmbServerConfiguration again. Test approved client acce
 <a id="s055"></a>
 ### S055 — Correct share permissions
 
+- [ ] **🎯 DO THIS — Correct share permissions** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 Share Properties → Share Permissions. PowerShell: Get-SmbShareAccess -Name SHARE.
@@ -977,6 +1099,8 @@ Get-SmbShareAccess shows intended entries; approved read/write succeeds; unautho
 
 <a id="s056"></a>
 ### S056 — Correct NTFS permissions on share folder
+
+- [ ] **🎯 DO THIS — Correct NTFS permissions on share folder** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -993,6 +1117,8 @@ Test as approved and unapproved accounts; effective access matches README.
 <a id="s057"></a>
 ### S057 — Require SMB signing when compatible
 
+- [ ] **🎯 DO THIS — Require SMB signing when compatible** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 Run Get-SmbServerConfiguration | Select EnableSecuritySignature,RequireSecuritySignature; identify required clients.
@@ -1007,6 +1133,8 @@ Re-query setting; test every required SMB client.
 
 <a id="s058"></a>
 ### S058 — Disable SMB1 when no required legacy dependency
+
+- [ ] **🎯 DO THIS — Disable SMB1 when no required legacy dependency** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -1023,6 +1151,8 @@ SMB1 disabled; SMB2/3 share access works.
 <a id="s059"></a>
 ### S059 — Remove prohibited installed applications
 
+- [ ] **🎯 DO THIS — Remove prohibited installed applications** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 GUI: appwiz.cpl → select exact README-banned app → Uninstall. Inventory: Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*,HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Select DisplayName,UninstallString.
@@ -1037,6 +1167,8 @@ App absent from Programs and Features; required applications still launch.
 
 <a id="s060"></a>
 ### S060 — Remove prohibited games
+
+- [ ] **🎯 DO THIS — Remove prohibited games** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -1055,6 +1187,8 @@ Game and launcher absent; server roles and required apps work.
 <a id="s061"></a>
 ### S061 — Remove prohibited music/audio files
 
+- [ ] **🎯 DO THIS — Remove prohibited music/audio files** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 File Explorer: each C:\Users\USER\Music, Downloads, Desktop, Public and Recycle Bin; View → Show → Hidden items. Search: Get-ChildItem C:\Users,C:\Public,C:\Temp -Recurse -Force -File -Include *.mp3,*.wav,*.flac,*.m4a,*.aac,*.ogg -ErrorAction SilentlyContinue.
@@ -1069,6 +1203,8 @@ Repeat search; prohibited audio absent from profiles and Recycle Bin.
 
 <a id="s062"></a>
 ### S062 — Remove prohibited videos and media archives
+
+- [ ] **🎯 DO THIS — Remove prohibited videos and media archives** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -1085,6 +1221,8 @@ Repeat search; prohibited files absent; required app/content folders remain.
 <a id="s063"></a>
 ### S063 — Remove prohibited portable tools and archives
 
+- [ ] **🎯 DO THIS — Remove prohibited portable tools and archives** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 File Explorer: View → Show → Hidden items; inspect Downloads, Desktop, Public, ProgramData and Temp. PowerShell: Get-ChildItem C:\Users,C:\ProgramData,C:\Temp -Recurse -Force -File -Include *.exe,*.ps1,*.bat,*.cmd,*.zip -ErrorAction SilentlyContinue.
@@ -1100,6 +1238,8 @@ Prohibited portable tools absent; required management utilities remain.
 <a id="s064"></a>
 ### S064 — Remove prohibited torrent and remote-control applications
 
+- [ ] **🎯 DO THIS — Remove prohibited torrent and remote-control applications** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 appwiz.cpl; inspect services: Get-Service | Where DisplayName -Match 'TeamViewer|AnyDesk|VNC|RustDesk|torrent'.
@@ -1114,6 +1254,8 @@ Prohibited app/service absent or disabled; approved remote admin works.
 
 <a id="s065"></a>
 ### S065 — Inspect browser policies and extensions
+
+- [ ] **🎯 DO THIS — Inspect browser policies and extensions** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Expected browser baseline**
 
@@ -1138,6 +1280,8 @@ Open edge://policy → Reload policies. Confirm unwanted extension/policy is abs
 
 <a id="s066"></a>
 ### S066 — Inspect startup applications and Run/RunOnce keys
+
+- [ ] **🎯 DO THIS — Inspect startup applications and Run/RunOnce keys** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Exact locations and expected baseline**
 
@@ -1167,6 +1311,8 @@ Repeat the four registry queries and Win32_StartupCommand. Sign out/in and confi
 <a id="s067"></a>
 ### S067 — Disable a planted scheduled task
 
+- [ ] **🎯 DO THIS — Disable a planted scheduled task** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — What a normal task looks like**
 
 GUI: taskschd.msc → Task Scheduler Library → select task → General, Triggers, Actions, Conditions, Settings. PowerShell:
@@ -1190,6 +1336,8 @@ Repeat Get-ScheduledTask for the exact path/name; confirm Disabled/absent. Check
 
 <a id="s068"></a>
 ### S068 — Inspect suspicious service binaries and service accounts
+
+- [ ] **🎯 DO THIS — Inspect suspicious service binaries and service accounts** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Expected service baseline**
 
@@ -1225,6 +1373,8 @@ Run sc.exe qc SERVICE_NAME and Get-Service SERVICE_NAME. The unauthorized servic
 <a id="s069"></a>
 ### S069 — Check WMI permanent event subscriptions
 
+- [ ] **🎯 DO THIS — Check WMI permanent event subscriptions** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find filters, consumers and bindings**
 
 Elevated PowerShell:
@@ -1255,6 +1405,8 @@ Re-run all three queries. The planted binding/consumer/filter is gone; legitimat
 <a id="s070"></a>
 ### S070 — Check Sticky Keys / Utility Manager debugger backdoor
 
+- [ ] **🎯 DO THIS — Check Sticky Keys / Utility Manager debugger backdoor** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 Inspect HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\sethc.exe and utilman.exe; query Debugger values.
@@ -1269,6 +1421,8 @@ Query both keys; no unauthorized Debugger value; accessibility tools work normal
 
 <a id="s071"></a>
 ### S071 — Correct hosts file redirects
+
+- [ ] **🎯 DO THIS — Correct hosts file redirects** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -1285,6 +1439,8 @@ ipconfig /flushdns; Resolve-DnsName REQUIRED_HOST returns intended address.
 <a id="s072"></a>
 ### S072 — Inventory listening ports and owning processes
 
+- [ ] **🎯 DO THIS — Inventory listening ports and owning processes** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 PowerShell: Get-NetTCPConnection -State Listen | Select LocalAddress,LocalPort,OwningProcess; map PID with Get-Process -Id PID. UDP: Get-NetUDPEndpoint. GUI: Resource Monitor → Network → Listening Ports.
@@ -1299,6 +1455,8 @@ Repeat listener inventory; only required services listen; required client ports 
 
 <a id="s073"></a>
 ### S073 — Enable required PowerShell logging
+
+- [ ] **🎯 DO THIS — Enable required PowerShell logging** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -1315,6 +1473,8 @@ Run harmless PowerShell command; inspect Event Viewer → Applications and Servi
 <a id="s074"></a>
 ### S074 — Protect Security/System event log retention
 
+- [ ] **🎯 DO THIS — Protect Security/System event log retention** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 Event Viewer → Windows Logs → Security → Properties; inspect maximum size and overwrite policy. PowerShell: wevtutil gl Security; wevtutil gl System.
@@ -1330,6 +1490,8 @@ wevtutil gl Security shows intended values; new test logon event is recorded.
 <a id="s075"></a>
 ### S075 — Disable LLMNR when required
 
+- [ ] **🎯 DO THIS — Disable LLMNR when required** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 GPO: Computer Configuration → Policies → Administrative Templates → Network → DNS Client → Turn off multicast name resolution. Registry query: Get-ItemProperty HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient.
@@ -1344,6 +1506,8 @@ Registry/GPO shows LLMNR disabled; required DNS resolution works.
 
 <a id="s076"></a>
 ### S076 — Disable NetBIOS over TCP/IP only if compatible
+
+- [ ] **🎯 DO THIS — Disable NetBIOS over TCP/IP only if compatible** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -1362,6 +1526,8 @@ TcpipNetbiosOptions shows 2 on intended adapters; domain/SMB connectivity works.
 <a id="s077"></a>
 ### S077 — Disable AutoPlay/AutoRun
 
+- [ ] **🎯 DO THIS — Disable AutoPlay/AutoRun** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 GPO: Computer Configuration → Administrative Templates → Windows Components → AutoPlay Policies → Turn off AutoPlay. GUI: Settings → Bluetooth & devices → AutoPlay.
@@ -1376,6 +1542,8 @@ Test permitted media; it does not auto-run; keyboard and approved storage work.
 
 <a id="s078"></a>
 ### S078 — Enable password-protected screen lock
+
+- [ ] **🎯 DO THIS — Enable password-protected screen lock** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
@@ -1392,6 +1560,8 @@ Win+L; unlock requires password; policy remains after sign-in.
 <a id="s079"></a>
 ### S079 — Enable SmartScreen and IE ESC where available
 
+- [ ] **🎯 DO THIS — Enable SmartScreen and IE ESC where available** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 Edge: edge://settings/privacyAndServices → Microsoft Defender SmartScreen. IE ESC: Server Manager → Local Server → IE Enhanced Security Configuration.
@@ -1407,6 +1577,8 @@ Edge policy shows SmartScreen on; IE ESC state matches policy; required manageme
 <a id="s080"></a>
 ### S080 — Restrict removable-media access only when required
 
+- [ ] **🎯 DO THIS — Restrict removable-media access only when required** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 GPO: Computer Configuration → Administrative Templates → System → Removable Storage Access. Inspect Device Installation Restrictions and AutoPlay policies.
@@ -1421,6 +1593,8 @@ Approved input/storage works; prohibited write/execute behavior is blocked.
 
 <a id="s081"></a>
 ### S081 — Check LDAP signing on Domain Controllers
+
+- [ ] **🎯 DO THIS — Check LDAP signing on Domain Controllers** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Expected setting and client compatibility**
 
@@ -1440,6 +1614,8 @@ Check the effective GPO and Directory Service events after client tests. Require
 
 <a id="s082"></a>
 ### S082 — Check LDAP channel binding on Domain Controllers
+
+- [ ] **🎯 DO THIS — Check LDAP channel binding on Domain Controllers** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Read current value and inspect clients**
 
@@ -1466,6 +1642,8 @@ Test each required LDAPS application with its real certificate and bind operatio
 <a id="s083"></a>
 ### S083 — Check NTLM and LAN Manager restrictions
 
+- [ ] **🎯 DO THIS — Check NTLM and LAN Manager restrictions** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find current effective values**
 
 Open secpol.msc → Local Policies → Security Options. Inspect:
@@ -1490,6 +1668,8 @@ Run gpupdate /force; confirm effective policy with gpresult. Test domain logon, 
 <a id="s084"></a>
 ### S084 — Check Netlogon secure RPC / Zerologon protection
 
+- [ ] **🎯 DO THIS — Check Netlogon secure RPC / Zerologon protection** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 DC only: Get-HotFix; inspect Netlogon event log and HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters for unsafe exceptions.
@@ -1504,6 +1684,8 @@ Domain logon and secure-channel operations succeed; required updates are present
 
 <a id="s085"></a>
 ### S085 — Restrict DNS forwarders and recursion
+
+- [ ] **🎯 DO THIS — Restrict DNS forwarders and recursion** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Expected resolver configuration**
 
@@ -1525,6 +1707,8 @@ From a domain client test Resolve-DnsName internal-host and Resolve-DnsName exam
 
 <a id="s086"></a>
 ### S086 — Check DNS scavenging and stale records
+
+- [ ] **🎯 DO THIS — Check DNS scavenging and stale records** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Expected aging configuration**
 
@@ -1549,6 +1733,8 @@ Check required A/PTR/SRV records and renew a test DHCP client lease. Confirm dyn
 <a id="s087"></a>
 ### S087 — Enable DHCP audit logging
 
+- [ ] **🎯 DO THIS — Enable DHCP audit logging** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Expected audit log state**
 
 GUI: DHCP Manager → IPv4 → Properties → General/Advanced → Enable DHCP audit logging. PowerShell:
@@ -1572,6 +1758,8 @@ Generate a test lease renewal and confirm a new entry appears in the DHCP audit 
 <a id="s088"></a>
 ### S088 — Secure IIS and role-service dependencies before removing roles
 
+- [ ] **🎯 DO THIS — Secure IIS and role-service dependencies before removing roles** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Find it**
 
 Server Manager → Manage → Remove Roles and Features → inspect role services/dependencies. Record IIS sites, app pools, bindings and services.
@@ -1588,6 +1776,8 @@ Required site/service remains available; prohibited role feature is absent.
 
 <a id="s089"></a>
 ### S089 — Inspect certificates and private-key permissions
+
+- [ ] **🎯 DO THIS — Inspect certificates and private-key permissions** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Expected certificate state**
 
@@ -1614,6 +1804,8 @@ Re-check the binding/thumbprint and test the actual HTTPS/RDP/LDAPS handshake fr
 <a id="s090"></a>
 ### S090 — Disable legacy TLS only after compatibility check
 
+- [ ] **🎯 DO THIS — Disable legacy TLS only after compatibility check** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Expected protocol baseline**
 
 Inspect SCHANNEL protocol keys:
@@ -1639,6 +1831,8 @@ After restart, test HTTPS, LDAPS and FTPS from every required client. Confirm mo
 <a id="s091"></a>
 ### S091 — Apply IPv6 firewall parity
 
+- [ ] **🎯 DO THIS — Apply IPv6 firewall parity** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 🟦 **CHECK — Expected IPv6 protection**
 
 ~~~powershell
@@ -1660,6 +1854,8 @@ From an approved IPv6 client test required service access; from an unapproved so
 
 <a id="s092"></a>
 ### S092 — Verify final fresh login, role transactions and score
+
+- [ ] **🎯 DO THIS — Verify final fresh login, role transactions and score** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 🟦 **CHECK — Find it**
 
