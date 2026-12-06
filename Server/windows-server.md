@@ -237,36 +237,60 @@ Select exact unapproved person/group → Remove → Apply. PowerShell: Remove-AD
 Repeat Get-ADGroupMember -Recursive; approved domain admin still works.
 
 <a id="s014"></a>
-### S014 — Remove unauthorized members from other privileged AD groups
+### S014 — Remove unauthorized members from privileged AD groups
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Exact groups and expected membership**
 
-DC only: inspect Builtin\\Administrators, Account Operators, Backup Operators, Server Operators, Print Operators, DnsAdmins and Group Policy Creator Owners in dsa.msc. Query with Get-ADGroupMember 'GROUP' -Recursive.
+On a DC open Server Manager → Tools → Active Directory Users and Computers. Inspect Domain Admins, Enterprise Admins, Schema Admins, Administrators, Account Operators, Backup Operators, Server Operators, Print Operators, DnsAdmins and Group Policy Creator Owners.
 
-🟨 **FIX — Do this**
+PowerShell:
 
-Open exact group → Members → select only the unapproved entry → Remove. PowerShell: Remove-ADGroupMember -Identity 'GROUP' -Members 'USER' -Confirm:$false. Run only for the actual offending group/member.
+~~~powershell
+$groups = 'Domain Admins','Enterprise Admins','Schema Admins','Administrators','Account Operators','Backup Operators','Server Operators','Print Operators','DnsAdmins','Group Policy Creator Owners'
+foreach ($g in $groups) { Get-ADGroupMember -Identity $g -Recursive | Select @{n='Group';e={$g}},Name,SamAccountName,ObjectClass }
+~~~
 
-🟩 **VERIFY — Prove it**
+**Expected baseline:** Domain Admins, Enterprise Admins and Schema Admins contain only built-in Administrator and explicitly approved admin identities/groups. Administrators normally contains Domain Admins and Enterprise Admins plus built-in Administrator; preserve these. Operator groups should be empty unless README authorizes named operators. DnsAdmins and Group Policy Creator Owners should contain only approved DNS/GPO administrators.
 
-Re-query group; required DNS/GPO/backup functions still work.
+🟨 **FIX — Exact GUI and PowerShell**
+
+1. In ADUC open the exact group → Members.
+2. Select the unapproved user/group object → Remove → Apply → OK.
+3. PowerShell for one confirmed member: Remove-ADGroupMember -Identity 'GROUP' -Members 'DOMAIN\USER' -Confirm:$false.
+4. If the unapproved person is nested inside a legitimate group, remove the person from the nested group, not the legitimate nested group.
+5. Never remove Administrator, Domain Admins/Enterprise Admins from Administrators, or required service identities.
+
+🟩 **VERIFY**
+
+Repeat Get-ADGroupMember -Identity 'GROUP' -Recursive. Confirm only approved identities remain; test fresh authorized domain-admin logon and required DNS/GPO/backup operations.
 
 <a id="s015"></a>
 ### S015 — Inspect nested groups and service identities
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Find exact risky identities**
 
-DC only: Get-ADGroupMember 'GROUP' -Recursive; inspect service accounts with Get-ADUser -Filter * -Properties ServicePrincipalName,TrustedForDelegation,PasswordNeverExpires.
+DC only:
 
-🟨 **FIX — Do this**
+~~~powershell
+Get-ADGroupMember 'Domain Admins' -Recursive
+Get-ADUser -Filter * -Properties ServicePrincipalName,TrustedForDelegation,PasswordNeverExpires,PasswordNotRequired,DoesNotRequirePreAuth | Where-Object {$_.TrustedForDelegation -or $_.PasswordNotRequired -or $_.DoesNotRequirePreAuth}
+Get-ADServiceAccount -Filter *
+Get-CimInstance Win32_Service | Select Name,StartName,State,PathName
+~~~
 
-If unauthorized person is inside a legitimate nested group, remove that person from the nested group in ADUC → Members → Remove. Do not remove the legitimate nested group or managed service account.
+**Expected baseline:** nested privileged membership resolves only to README-approved admins. Service accounts/gMSAs are used by named services/tasks and are not Domain Admins. Unconstrained delegation, PasswordNotRequired and DoNotRequirePreAuth should be absent from ordinary human accounts; delegation exceptions must match a named service role.
 
-🟩 **VERIFY — Prove it**
+🟨 **FIX**
 
-Recursive membership shows only approved identities; services using service accounts start.
+- For an unauthorized nested human member: ADUC → nested group → Members → select user → Remove.
+- For an ordinary user with PasswordNotRequired: Set-ADUser USER -PasswordNotRequired $false.
+- For an ordinary user with PasswordNeverExpires: Set-ADUser USER -PasswordNeverExpires $false.
+- For an ordinary user with unconstrained delegation: Set-ADAccountControl USER -TrustedForDelegation $false.
+- Do not change service-account flags until you identify its service and confirm it does not depend on that setting.
 
-## 03 · Password policy and authentication
+🟩 **VERIFY**
+
+Re-run the AD queries. Confirm required services/tasks still run under intended identities and no unapproved human remains in privileged groups.
 
 <a id="s016"></a>
 ### S016 — Check local password policy (standalone/member)
@@ -393,17 +417,27 @@ gpupdate /target:computer /force; auditpol /get /category:*; inspect fresh Secur
 <a id="s024"></a>
 ### S024 — Correct User Rights Assignment
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Find the exact right and expected principals**
 
-secpol.msc → Local Policies → User Rights Assignment. DC: edit GPO linked to Domain Controllers OU. Find the exact right in README, such as Allow log on locally or Access this computer from the network.
+Open secpol.msc → Local Policies → User Rights Assignment. On a DC use GPMC → Group Policy Results to identify the winning GPO; DC-specific rights normally belong in the Domain Controllers OU GPO.
 
-🟨 **FIX — Do this**
+Common expectations:
+- Act as part of the operating system, Debug programs, Load/unload device drivers and Take ownership: normally Administrators/SYSTEM only.
+- Log on as a service / Log on as a batch job: only the exact service/task identities plus administrators.
+- Allow log on locally / through Remote Desktop Services: approved users/admins only.
+- Deny logon rights: must not accidentally include Administrators or required service identities.
+- Access this computer from the network: preserve domain/client groups required for AD, SMB and management.
 
-Open the right → Add User or Group / Remove. Add approved principal before removing broad one. Preserve SYSTEM, Administrators, required domain groups and service identities. Edit the GPO that owns the setting.
+🟨 **FIX**
 
-🟩 **VERIFY — Prove it**
+1. Double-click the exact right named by the README.
+2. Select the unauthorized principal → Remove. To add the approved principal, Add User or Group → enter DOMAIN\GROUP → Check Names → OK.
+3. Add the approved replacement before removing a broad entry.
+4. On a DC edit the GPO that owns the setting, not a local policy that will be overwritten.
 
-Reopen policy; gpresult /h C:\CP-Backup\rights.html; test authorized local/network/domain logon.
+🟩 **VERIFY**
+
+Run gpupdate /force; gpresult /h C:\CP-Backup\rights.html. Reopen the exact right and test approved console, network, RDP and service logons.
 
 <a id="s025"></a>
 ### S025 — Correct security options and winning GPO
@@ -423,19 +457,29 @@ gpupdate /force; rerun gpresult; test required login and service.
 <a id="s026"></a>
 ### S026 — Find and remove a planted Group Policy
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Identify GPOs, links and effective settings**
 
-DC only: gpmc.msc → domain → Group Policy Objects. PowerShell: Get-GPO -All | Select DisplayName,Id,GpoStatus; Get-GPInheritance -Target 'OU=Domain Controllers,DC=DOMAIN,DC=LOCAL'.
+DC only:
 
-🟨 **FIX — Do this**
+~~~powershell
+Get-GPO -All | Select DisplayName,Id,GpoStatus,CreationTime,ModificationTime
+Get-GPInheritance -Target 'DC=DOMAIN,DC=LOCAL'
+Get-GPInheritance -Target 'OU=Domain Controllers,DC=DOMAIN,DC=LOCAL'
+gpresult /h C:\CP-Backup\before.html
+~~~
 
-If README/scoring identifies a planted GPO, right-click → Delete only if the entire GPO is unauthorized. If one setting is bad, Edit the GPO and remove/correct only that setting. Remove unauthorized OU link in Linked Group Policy Objects tab.
+**Expected baseline:** Default Domain Policy and Default Domain Controllers Policy are normal. Other GPOs can be legitimate. Inspect each candidate's Settings report, links, security filtering and owner. An unfamiliar name alone is not evidence of compromise.
 
-🟩 **VERIFY — Prove it**
+🟨 **FIX**
 
-gpresult /h C:\CP-Backup\after.html confirms malicious setting/link is gone and required GPOs still apply.
+1. GPMC → Group Policy Objects → select candidate → Settings tab; identify the exact bad setting.
+2. If one setting is wrong, right-click GPO → Edit → navigate to that exact policy and set it to Not Configured or the README-required value.
+3. If the whole GPO is confirmed planted, remove its links from each domain/OU first (OU → Linked Group Policy Objects → select exact GPO → Remove), then right-click the GPO → Delete.
+4. Never delete Default Domain Policy or Default Domain Controllers Policy as a shortcut.
 
-## 05 · Defender and Windows updates
+🟩 **VERIFY**
+
+Run gpupdate /force and gpresult /h C:\CP-Backup\after.html. Confirm the bad setting/link is gone and required GPOs still apply.
 
 <a id="s027"></a>
 ### S027 — Check Defender provider and service
@@ -547,17 +591,28 @@ Get-NetFirewallProfile shows Enabled=True; test RDP/WinRM and required role clie
 <a id="s034"></a>
 ### S034 — Disable one unauthorized firewall rule
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Expected firewall baseline**
 
-wf.msc → Inbound Rules → exact rule → inspect Programs, Services, Protocols/Ports, Scope and Advanced. PowerShell: Get-NetFirewallRule -Enabled True -Direction Inbound | Select DisplayName,Name,Action,Profile.
+Run:
 
-🟨 **FIX — Do this**
+~~~powershell
+Get-NetFirewallProfile | Format-Table Name,Enabled,DefaultInboundAction,DefaultOutboundAction
+Get-NetFirewallRule -Enabled True -Direction Inbound | Select DisplayName,Name,Action,Profile
+Get-NetFirewallRule -Enabled True -Direction Inbound | Get-NetFirewallAddressFilter
+~~~
 
-Disable exact confirmed rule in GUI → Disable Rule, or Disable-NetFirewallRule -Name 'RULE_NAME'. Do not disable AD/DNS/SMB/RPC rules on a DC.
+**Expected baseline:** Domain, Private and Public profiles enabled; inbound default Block; outbound default Allow unless README says otherwise. Allow rules should be limited to the profiles, programs, ports and remote IP ranges needed for actual server roles. On a DC preserve AD DS, DNS, Kerberos, LDAP, RPC, SMB, DFSR and management traffic.
 
-🟩 **VERIFY — Prove it**
+🟨 **FIX**
 
-Get-NetFirewallRule -Name RULE_NAME shows Enabled=False; required clients still connect.
+1. Open wf.msc → Inbound Rules → double-click the exact suspicious rule.
+2. Inspect Programs and Services, Protocols and Ports, Scope, Advanced and General.
+3. If it is confirmed unauthorized, right-click → Disable Rule. PowerShell: Disable-NetFirewallRule -Name 'EXACT_RULE_NAME'.
+4. Do not delete broad rule groups or built-in AD/DNS/SMB/RPC rules. If a required rule is too broad, edit Scope → Remote IP address → These IP addresses and enter approved management/client subnets.
+
+🟩 **VERIFY**
+
+Get-NetFirewallRule -Name 'EXACT_RULE_NAME' shows disabled; Get-NetFirewallProfile shows profiles enabled. Test RDP/WinRM and every required client transaction.
 
 <a id="s035"></a>
 ### S035 — Secure Remote Desktop and authorized users
@@ -639,17 +694,26 @@ Required printer works; standard users cannot install print drivers.
 <a id="s040"></a>
 ### S040 — Inspect installed roles and features
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Compare actual roles with README**
 
-Server Manager → Manage → Remove Roles and Features (inspect only). PowerShell: Get-WindowsFeature | Where Installed | Select Name,DisplayName.
+~~~powershell
+Get-WindowsFeature | Where-Object Installed | Format-Table Name,DisplayName
+Get-Service | Where-Object Status -eq Running | Sort-Object Name | Format-Table Name,DisplayName
+~~~
 
-🟨 **FIX — Do this**
+**Expected baseline:** only README-required roles and their dependencies should be installed. AD-Domain-Services, DNS, DHCP, File-Services, Web-Server, Hyper-V and Remote-Desktop-Services are legitimate when assigned. A role being installed is not itself a vulnerability.
 
-Compare with README. Do not remove AD DS, DNS, DHCP, File Services, IIS, Hyper-V or Remote Access if required. Review dependencies before removing a specifically prohibited feature.
+🟨 **FIX**
 
-🟩 **VERIFY — Prove it**
+1. Open Server Manager → Manage → Remove Roles and Features.
+2. Select the exact prohibited role/feature named by README/scoring evidence.
+3. On Role Services, uncheck only that component.
+4. Read the dependency/removal warning. If it lists a required role, cancel.
+5. Confirm removal only when explicitly prohibited and no required role depends on it. PowerShell: Uninstall-WindowsFeature -Name FEATURE.
 
-Get-WindowsFeature shows only intended roles; required role tests pass.
+🟩 **VERIFY**
+
+Run Get-WindowsFeature | Where-Object Installed. Test every required role function from an approved client; reboot only if the wizard requires it and time permits.
 
 <a id="s041"></a>
 ### S041 — Remove one prohibited Windows feature
@@ -746,17 +810,29 @@ Approved FTP client logs in/transfers; anonymous and unapproved login is rejecte
 <a id="s047"></a>
 ### S047 — Inspect DNS service, zones and forwarders
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Expected DNS configuration**
 
-Only if DNS required: Server Manager → Tools → DNS; inspect Forward/Reverse Lookup Zones and server Properties → Forwarders. PowerShell: Get-Service DNS; Get-DnsServerZone; Get-DnsServerForwarder.
+DNS Manager → server → Forward Lookup Zones / Reverse Lookup Zones; server Properties → Forwarders. PowerShell:
 
-🟨 **FIX — Do this**
+~~~powershell
+Get-Service DNS
+Get-DnsServerZone | Format-Table ZoneName,ZoneType,IsDsIntegrated,DynamicUpdate
+Get-DnsServerForwarder
+Get-DnsServerRecursion
+~~~
 
-Keep DNS running on required DC. Remove only a confirmed unauthorized zone/record. Set forwarders to README-approved resolvers; preserve AD SRV records and internal domain zone.
+**Expected baseline:** a DC normally hosts its AD-integrated domain zone and required _msdcs/SRV records; domain clients use internal DNS. Forwarders are the README/network-approved resolver IPs. Recursion is normally enabled for intended internal clients, not exposed to untrusted networks. No unknown zone or unexpected A/NS/SRV record should point to an unauthorized host.
 
-🟩 **VERIFY — Prove it**
+🟨 **FIX**
 
-Resolve-DnsName DOMAIN and required host/SRV records succeed from client.
+1. DNS Manager → Forward Lookup Zones → actual domain → inspect records. Delete a record only when hostname/IP is confirmed unauthorized and not a DC/service/client record.
+2. Server → Properties → Forwarders → Edit → remove the exact unapproved IP; add only approved forwarder IPs.
+3. Preserve AD-integrated zones, _msdcs and DC SRV records.
+4. Keep DNS running on a required DC.
+
+🟩 **VERIFY**
+
+From a domain client run Resolve-DnsName DOMAIN and Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.DOMAIN. Confirm internal names and required external lookups resolve.
 
 <a id="s048"></a>
 ### S048 — Restrict DNS zone transfers
@@ -791,32 +867,47 @@ Authorized domain client updates record; unauthorized update is rejected.
 <a id="s050"></a>
 ### S050 — Inspect DHCP scope, options and reservations
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Expected scope values**
 
-Only if DHCP required: Server Manager → Tools → DHCP → IPv4 → scope → Address Pool, Reservations, Scope Options. PowerShell: Get-DhcpServerv4Scope; Get-DhcpServerv4OptionValue; Get-DhcpServerv4Reservation -ScopeId SUBNET.
+~~~powershell
+Get-DhcpServerv4Scope | Format-Table ScopeId,StartRange,EndRange,SubnetMask,State
+Get-DhcpServerv4OptionValue
+Get-DhcpServerv4Reservation -ScopeId SUBNET
+Get-DhcpServerv4Lease -ScopeId SUBNET
+~~~
 
-🟨 **FIX — Do this**
+**Expected baseline:** each active scope matches the README subnet/range; exclusions protect server/static addresses; option 003 is the correct gateway, 006 the internal DNS server(s), and 015 the correct domain suffix. Reservations match documented MAC-to-IP assignments. The DHCP server must not lease outside the intended subnet or advertise public DNS to domain clients.
 
-Correct only the specific bad range/option/reservation. Example: Set-DhcpServerv4OptionValue -ScopeId SUBNET -Router GATEWAY -DnsServer DNSIP. Remove exact planted reservation with Remove-DhcpServerv4Reservation -ScopeId SUBNET -ClientId MAC.
+🟨 **FIX**
 
-🟩 **VERIFY — Prove it**
+1. DHCP console → IPv4 → exact scope → Scope Options. Double-click Router (003), DNS Servers (006) or DNS Domain Name (015); enter the approved values.
+2. Address Pool → add required exclusions; Reservations → delete only a confirmed planted reservation.
+3. PowerShell examples: Set-DhcpServerv4OptionValue -ScopeId SUBNET -Router GATEWAY; Set-DhcpServerv4OptionValue -ScopeId SUBNET -DnsServer INTERNAL_DNS.
+4. Do not change the range or delete leases without a specific mismatch.
 
-Renew a test client lease; verify IP, gateway, DNS and suffix; required reservations remain.
+🟩 **VERIFY**
+
+Renew a test client lease with ipconfig /release then ipconfig /renew. Run ipconfig /all; verify address, gateway, DNS and suffix. Confirm required reservations remain.
 
 <a id="s051"></a>
 ### S051 — Check DHCP server authorization
 
-🟦 **CHECK — Find it**
+🟦 **CHECK**
 
-Run Get-DhcpServerInDC. GUI: DHCP console → right-click server → Authorize/Unauthorize (inspect state).
+~~~powershell
+Get-DhcpServerInDC
+Get-Service DHCPServer
+~~~
 
-🟨 **FIX — Do this**
+**Expected baseline:** only approved DHCP server(s) for this AD domain appear in Get-DhcpServerInDC. A rogue authorized server can hand out malicious gateway/DNS options; an unlisted required server may be unable to serve clients.
 
-Authorize approved server with Add-DhcpServerInDC -DnsName SERVER.FQDN -IPAddress IP. Remove rogue server only with Remove-DhcpServerInDC -DnsName BAD.FQDN -IPAddress IP.
+🟨 **FIX**
 
-🟩 **VERIFY — Prove it**
+Authorize the exact approved server: Add-DhcpServerInDC -DnsName 'SERVER.DOMAIN' -IPAddress 'SERVER_IP'. Remove a confirmed rogue authorization: Remove-DhcpServerInDC -DnsName 'BADSERVER.DOMAIN' -IPAddress 'BAD_IP'. Do not remove the active required server.
 
-Get-DhcpServerInDC lists approved servers; clients receive leases from intended server.
+🟩 **VERIFY**
+
+Run Get-DhcpServerInDC again and renew a test client lease. Confirm it receives the approved server's scope/options.
 
 <a id="s052"></a>
 ### S052 — Check AD DS, SYSVOL and replication health
@@ -851,19 +942,23 @@ w32tm reports synchronized; Kerberos/domain logon and TLS work.
 <a id="s054"></a>
 ### S054 — Inspect SMB shares and guest access
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Expected shares**
 
-fsmgmt.msc → Shares; PowerShell: Get-SmbShare; Get-SmbShareAccess -Name SHARE; Get-SmbServerConfiguration.
+~~~powershell
+Get-SmbShare | Format-Table Name,Path,Description,Special
+Get-SmbServerConfiguration | Select EnableSMB1Protocol,EnableSMB2Protocol,EnableSecuritySignature,RequireSecuritySignature,EnableGuestAccess
+Get-SmbShareAccess -Name 'SHARE'
+~~~
 
-🟨 **FIX — Do this**
+**Expected baseline:** keep administrative shares ADMIN$, C$, IPC$, and on a DC SYSVOL/NETLOGON. Keep every README-required data share. Guest access should be disabled unless README explicitly requires it. SMB2/SMB3 should be enabled; SMB1 should be disabled unless a documented legacy client requires it.
 
-Remove only README-prohibited share with Remove-SmbShare -Name 'SHARE' -Force. Disable guest access only if no required workflow depends on it. Never remove ADMIN$, C$, IPC$, SYSVOL or NETLOGON.
+🟨 **FIX**
 
-🟩 **VERIFY — Prove it**
+For a confirmed prohibited data share: Remove-SmbShare -Name 'SHARE' -Force. To disable guest access when not required: Set-SmbServerConfiguration -EnableGuestAccess $false -Force. Do not remove built-in administrative or AD shares.
 
-Approved client accesses required share; built-in/admin/domain shares remain.
+🟩 **VERIFY**
 
-## 09 · Shares, SMB and file permissions
+Run Get-SmbShare and Get-SmbServerConfiguration again. Test approved client access to every required share; confirm guest access is rejected.
 
 <a id="s055"></a>
 ### S055 — Correct share permissions
@@ -1020,49 +1115,78 @@ Prohibited app/service absent or disabled; approved remote admin works.
 <a id="s065"></a>
 ### S065 — Inspect browser policies and extensions
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Expected browser baseline**
 
-Edge: edge://policy and Settings → Privacy, search and services → Security. Firefox/Chrome only if installed: about:policies / chrome://policy.
+Edge: open edge://policy and edge://extensions. Inspect Settings → Privacy, search and services → Security. PowerShell:
 
-🟨 **FIX — Do this**
+~~~powershell
+Get-ChildItem 'HKLM:\SOFTWARE\Policies\Microsoft\Edge' -ErrorAction SilentlyContinue
+Get-ChildItem 'HKCU:\SOFTWARE\Policies\Microsoft\Edge' -ErrorAction SilentlyContinue
+~~~
 
-Remove only README-prohibited extension or unauthorized proxy/homepage/policy. For Edge inspect HKLM\SOFTWARE\Policies\Microsoft\Edge and edit the owning GPO/value, not browser cache. Preserve required proxy/certificates.
+**Expected baseline:** Microsoft Defender SmartScreen and potentially unwanted app blocking enabled where supported; security updates enabled; no unknown forced extension, proxy, homepage or search provider. Enterprise-managed policies and required internal proxy/certificate settings may be legitimate.
 
-🟩 **VERIFY — Prove it**
+🟨 **FIX**
 
-Policy page shows intended state; required management sites open.
+1. Edge → edge://extensions → Remove only an extension identified as prohibited/unauthorized.
+2. Edge → edge://policy → identify policy name and source. If Group Policy owns it, edit the owning GPO → Computer Configuration → Administrative Templates → Microsoft Edge. If a local registry policy is planted, export the exact key and remove only the exact value with Remove-ItemProperty.
+3. Do not delete the whole Edge policy key or remove required proxy/certificates.
+
+🟩 **VERIFY**
+
+Open edge://policy → Reload policies. Confirm unwanted extension/policy is absent, SmartScreen state matches policy and required management sites still load.
 
 <a id="s066"></a>
 ### S066 — Inspect startup applications and Run/RunOnce keys
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Exact locations and expected baseline**
 
-Task Manager → Startup. PowerShell: Get-CimInstance Win32_StartupCommand | Select Name,Command,Location,User; inspect HKLM/HKCU Run and RunOnce registry keys.
+GUI: Task Manager → Startup apps. PowerShell:
 
-🟨 **FIX — Do this**
+~~~powershell
+Get-CimInstance Win32_StartupCommand | Format-Table Name,Command,Location,User
+Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run'
+Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\RunOnce'
+Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\RunOnce'
+~~~
 
-Disable exact unauthorized app in Task Manager. For planted Run value, export parent key, then Remove-ItemProperty -Path 'HKLM:\...\Run' -Name 'VALUE'. Do not delete entire Run key.
+**Expected baseline:** each entry points to an installed, signed/known application in Program Files or Windows, or a documented management agent. Unknown commands from AppData, Temp, Public, Downloads, encoded PowerShell, cmd /c download, wscript or mshta require investigation. A user startup item is not automatically malicious.
 
-🟩 **VERIFY — Prove it**
+🟨 **FIX**
 
-Repeat startup inventory; bad item absent; required agents start.
+1. Task Manager → Startup apps → select exact confirmed unauthorized item → Disable.
+2. For a confirmed planted registry value, export its exact parent key in Registry Editor (File → Export).
+3. Remove only that value: Remove-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'VALUE'. Use HKCU path if per-user.
+4. Do not delete the Run/RunOnce key or remove approved antivirus/backup/domain management entries.
+
+🟩 **VERIFY**
+
+Repeat the four registry queries and Win32_StartupCommand. Sign out/in and confirm the unauthorized process does not return; required management agents start.
 
 <a id="s067"></a>
 ### S067 — Disable a planted scheduled task
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — What a normal task looks like**
 
-taskschd.msc → Task Scheduler Library → inspect task Actions/Triggers/Author. PowerShell: Get-ScheduledTask | Select TaskPath,TaskName,State.
+GUI: taskschd.msc → Task Scheduler Library → select task → General, Triggers, Actions, Conditions, Settings. PowerShell:
 
-🟨 **FIX — Do this**
+~~~powershell
+Get-ScheduledTask | Select TaskPath,TaskName,State
+Get-ScheduledTask | ForEach-Object { $_.Actions } | Format-List *
+~~~
 
-Disable exact confirmed task: Disable-ScheduledTask -TaskName 'NAME' -TaskPath '\PATH\'. If README requires removal, use Unregister-ScheduledTask -TaskName 'NAME' -TaskPath '\PATH\' -Confirm:$false. Preserve Microsoft/update/backup tasks.
+**Expected baseline:** Microsoft tasks under \Microsoft\Windows and tasks from installed software are normally vendor-managed. Check Author, executable path, arguments, run-as account and trigger. A task launching from user-writable Temp/AppData/Public, encoded PowerShell, cmd /c download, or an unknown script as SYSTEM is suspicious; confirm the file and purpose before disabling.
 
-🟩 **VERIFY — Prove it**
+🟨 **FIX**
 
-Task disabled/absent; payload does not restart; required maintenance tasks run.
+1. In Task Scheduler, right-click only the confirmed malicious task → Disable. If README requires removal, right-click → Delete.
+2. PowerShell: Disable-ScheduledTask -TaskName 'NAME' -TaskPath '\PATH\'. Remove only if confirmed: Unregister-ScheduledTask -TaskName 'NAME' -TaskPath '\PATH\' -Confirm:$false.
+3. Preserve task XML and payload hash for forensics before removal. Do not disable Windows Update, Defender, backup or domain maintenance tasks.
 
-## 11 · Startup, persistence and endpoint controls
+🟩 **VERIFY**
+
+Repeat Get-ScheduledTask for the exact path/name; confirm Disabled/absent. Check Task Scheduler → History and ensure required maintenance tasks still run.
 
 <a id="s068"></a>
 ### S068 — Inspect suspicious service binaries
