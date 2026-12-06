@@ -1271,21 +1271,38 @@ No unexplained wildcard grant or untrusted writable parent remains. Required des
 <a id="d69"></a>
 ### D69 — NTP/time synchronization configuration
 
-
-🟦 **CHECK**
+🟦 **CHECK — Find the active daemon and time source**
 
 ~~~bash
-timedatectl
-systemctl status systemd-timesyncd chrony ntp --no-pager 2>/dev/null
+timedatectl status
+timedatectl timesync-status 2>/dev/null
+timedatectl show -p NTPSynchronized -p NTP -p Timezone
+systemctl is-active systemd-timesyncd chrony chronyd ntp 2>/dev/null
+grep -RnsE '^(NTP|FallbackNTP|pool|server|peer)' /etc/systemd/timesyncd.conf /etc/systemd/timesyncd.conf.d /etc/chrony /etc/ntp.conf 2>/dev/null
 ~~~
 
-🟨 **FIX**
+**Expected baseline:** System clock synchronized = yes; NTP enabled for a machine that needs network time; timezone matches the image/README's intended location. Use one active time-sync daemon, not several competing daemons. Configured servers must be the README-approved/internal sources or the distribution's trusted pool; no unknown IP/domain. Domain-joined systems should use the domain's time hierarchy, not an unrelated public NTP source.
 
-Inspect timedatectl, timesyncd, chrony/ntp units and configured servers. Remove unauthorized time sources only; preserve time sync needed for certificates and logs.
+**FIX — exact steps**
+- If systemd-timesyncd is the selected daemon, edit sudo nano /etc/systemd/timesyncd.conf; set NTP=APPROVED_SERVER and remove only the unauthorized server from any drop-in. Then sudo systemctl restart systemd-timesyncd.
+- If chrony is selected, edit sudo nano /etc/chrony/chrony.conf; keep the approved pool/server lines and remove only a confirmed unauthorized source. Then sudo systemctl restart chrony.
+- Do not enable chrony and timesyncd together. Do not set timezone arbitrarily; use the README/image timezone.
 
-🟩 **VERIFY**
+🟨 **FIX — Do this**
 
-Refresh the Scoring Report and record the point change.
+- If systemd-timesyncd is the selected daemon, edit sudo nano /etc/systemd/timesyncd.conf; set NTP=APPROVED_SERVER and remove only the unauthorized server from any drop-in. Then sudo systemctl restart systemd-timesyncd.
+- If chrony is selected, edit sudo nano /etc/chrony/chrony.conf; keep the approved pool/server lines and remove only a confirmed unauthorized source. Then sudo systemctl restart chrony.
+- Do not enable chrony and timesyncd together. Do not set timezone arbitrarily; use the README/image timezone.
+
+🟩 **VERIFY — Prove it**
+
+~~~bash
+timedatectl status
+timedatectl show -p NTPSynchronized -p NTP -p Timezone
+chronyc sources -v 2>/dev/null
+~~~
+
+**VERIFY:** the clock reports synchronized, the active daemon uses the approved source, and logs/certificates work. Refresh the Scoring Report.
 
 <a id="d76"></a>
 ### D76 — NetworkManager autoconnect and stored secrets
