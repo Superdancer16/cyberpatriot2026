@@ -1447,7 +1447,9 @@ namei -l /actual/FILE
 getfacl -p /actual/FILE /actual/PARENT_DIRECTORY
 ```
 
-Remove only unapproved write permissions/ACLs from both the file and its replaceable parent directory. A root-run script must not be writable or replaceable by an unauthorized user.
+**Expected baseline:** /etc/passwd and /etc/group are root:root 644; /etc/shadow and /etc/gshadow are root:shadow 640 (600 is also restrictive); /etc/sudoers is root:root 440; /etc/sudoers.d is root:root 755; /root is root:root 700; /tmp and /var/tmp are root:root 1777 with sticky bit. Package-owned config and executable files under /usr are not writable by group/other. Group-writable app data directories can be legitimate; root-run scripts and their parent directories must not be writable by ordinary users.
+
+Run namei -l /actual/file and getfacl -p /actual/file /actual/parent. If an ordinary user has write access to a root-executed file or can replace a parent directory, remove that exact ACL with sudo setfacl -x u:USER /actual/file, or correct owner/mode with sudo chown root:root /actual/file and sudo chmod 644 /actual/file (use 755 only for intended executable files/directories). Do not apply these modes recursively.
 
 🟩 **VERIFY — Done:** every relevant writable-path finding is fixed or justified; required users/apps retain necessary access. A legitimate shared writable file is not automatically a vulnerability.
 
@@ -1490,7 +1492,9 @@ sudo find /etc/sudoers.d -maxdepth 1 -type f -printf '%m %u:%g %p\\n'
 sudo visudo -c
 ~~~
 
-Inspect env_keep, SETENV, secure_path, sudo.conf plugin paths and writable included files. A user-writable plugin/config path or unsafe environment preservation can undermine sudo policy. Remove only unauthorized overrides; preserve the packaged sudoers plugin and intended environment needed by required commands.
+**Expected baseline:** /etc/sudoers and files in /etc/sudoers.d are root:root and mode 440; /etc/sudoers.d itself is root:root 755. The sudoers file should include the packaged @includedir /etc/sudoers.d and use the packaged sudoers.so plugin unless a documented local plugin is required. Defaults secure_path should contain trusted root-owned directories (normally /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin). Avoid SETENV, NOPASSWD and broad env_keep for ordinary users unless explicitly required.
+
+Open the exact file reported by grep using sudo visudo -f /etc/sudoers.d/FILE. Remove the specific unauthorized Defaults !authenticate, NOPASSWD, SETENV or unsafe env_keep entry. Do not edit with nano directly. Check every included file's owner/mode and parent with namei -l; repair only the untrusted object. Keep visudo -c clean.
 
 🟩 **VERIFY — Done:** included policy files are root-controlled, syntax passes, and effective privileges/environment match the approved policy.
 
@@ -1520,7 +1524,9 @@ sudo cat /etc/ld.so.preload 2>/dev/null
 ldconfig -p | head -30
 ~~~
 
-Inspect unexpected library directories, preload entries and writable shared libraries. A library path under a user-writable directory can affect privileged programs. Identify package ownership and dependencies before changing it. Remove only confirmed unauthorized entries, then run sudo ldconfig after a legitimate configuration change. Do not delete normal vendor libraries.
+**Expected baseline:** /etc/ld.so.preload is normally absent or empty unless a documented security/monitoring product uses it. /etc/ld.so.conf and /etc/ld.so.conf.d entries should point to trusted root-owned library directories; no ordinary user should be able to write the directory or replace a library loaded by a privileged program. Run dpkg-query -S /library, namei -l /library and stat -c '%a %U:%G %n' /library.
+
+If /etc/ld.so.preload contains an unknown library, identify its package/hash first; remove only the confirmed injected line with sudo nano /etc/ld.so.preload. If a local ld.so.conf.d file adds an untrusted path, move that exact local file to /root/cp-quarantine. Do not delete vendor libraries. After a confirmed legitimate path change run sudo ldconfig and test sudo, login and required services.
 
 🟩 **VERIFY — Done:** no untrusted library path/preload remains in privileged execution; required applications still launch.
 
@@ -1928,7 +1934,9 @@ sudo find /etc/systemd/system-generators /usr/local/lib/systemd/system-generator
 sudo grep -RnsE '(/tmp/|/dev/shm/|curl|wget|bash -c|sh -c|ExecStart=)' /etc/tmpfiles.d /etc/sysusers.d /etc/systemd/system-generators /usr/local/lib/systemd/system-generators 2>/dev/null
 ~~~
 
-Generators run during manager startup; tmpfiles rules can create files/directories and permissions; sysusers rules can create accounts. Inspect unusual local files and their package ownership. Remove only confirmed injected rules, then use systemd-analyze cat-config for the relevant config and systemd-tmpfiles --cat-config/systemd-sysusers --cat-config where supported. Do not run systemd-tmpfiles --remove as a cleanup shortcut.
+**Expected baseline:** packaged generators belong under /usr/lib/systemd/system-generators (or /lib/systemd/system-generators); local administrator generators belong under /etc/systemd/system-generators. Packaged tmpfiles rules live under /usr/lib/tmpfiles.d or /lib/tmpfiles.d; local overrides belong under /etc/tmpfiles.d. Sysusers rules follow the same /usr/lib versus /etc split. Package-owned files must be owned by root and not writable by ordinary users. Local rules should have a clear administrator purpose.
+
+For each unexplained file run dpkg-query -S /path, stat -c '%a %U:%G %n' /path, namei -l /path and systemd-analyze cat-config tmpfiles.d/NAME.conf (or sysusers.d/NAME.conf). Look for a rule creating an unexpected privileged user, granting a directory mode 0777, creating a root-owned executable in /tmp or launching a shell/curl/wget command. Move a confirmed malicious local rule from /etc to /root/cp-quarantine; never remove package files in /usr/lib. Verify effective config with systemd-analyze cat-config and inspect resulting account/path. Do not run systemd-tmpfiles --remove.
 
 🟩 **VERIFY — Done:** no unauthorized boot-time generator or file/account creation rule remains; required runtime directories and service users still exist.
 
@@ -1942,7 +1950,9 @@ sudo find /etc/initramfs-tools/hooks /etc/initramfs-tools/scripts /etc/rc*.d /et
 sudo grep -RnsE '(curl|wget|nc |bash -c|sh -c|/tmp/|/dev/shm/)' /etc/initramfs-tools /etc/init.d /etc/rc.local 2>/dev/null
 ~~~
 
-Trace unexplained hooks to their package/owner and inspect their executable target. An initramfs hook can run before the normal root filesystem is mounted; a SysV init script may still be linked into systemd. Remove only confirmed unauthorized persistence. If a legitimate initramfs change is required, validate the hook and rebuild with sudo update-initramfs -u only after the evidence and configuration checks.
+**Expected baseline:** package-owned initramfs hooks under /usr/share/initramfs-tools and /usr/lib should be package-owned, root-controlled and correspond to installed packages. Local hooks under /etc/initramfs-tools/hooks or scripts must have a documented purpose. SysV scripts in /etc/init.d should be package-owned or documented local administration; active links under /etc/rc*.d should point to a real required script.
+
+For each suspicious file run dpkg-query -S /path, stat -c '%a %U:%G %n' /path, namei -l /path and inspect the complete script. Search for shell downloads, reverse-shell commands, writes to /etc/cron* or /etc/systemd, and unexpected account creation. Quarantine only a confirmed unauthorized local hook/script. If you changed a legitimate hook, run sudo update-initramfs -u after checking the output; do not rebuild just to remove an unproven file.
 
 🟩 **VERIFY — Done:** no unapproved early-boot script remains; required boot/storage/network setup still succeeds.
 

@@ -808,7 +808,9 @@ Typical secure values: passwd/group 644; shadow/gshadow 640 or stricter; sudoers
 sudo find /etc /usr /usr/local /opt /var/www -xdev -type f -perm -0002 -ls 2>/dev/null
 sudo find /etc /usr/local /opt -xdev -type d -perm -0002 -ls 2>/dev/null
 ~~~
-Inspect ownership, package, ACL and parent path with namei -l. Remove only unauthorized write permission; some shared service directories are intentionally writable.
+**Expected baseline:** /etc/passwd and /etc/group are root:root 644; /etc/shadow and /etc/gshadow are root:shadow 640 (600 is also restrictive); /etc/sudoers is root:root 440; /etc/sudoers.d is root:root 755; /root is root:root 700; /tmp and /var/tmp are root:root 1777 with sticky bit. Package-owned config and executable files under /usr are not writable by group/other. Group-writable app data directories can be legitimate; root-run scripts and their parent directories must not be writable by ordinary users.
+
+Run namei -l /actual/file and getfacl -p /actual/file /actual/parent. If an ordinary user has write access to a root-executed file or can replace a parent directory, remove that exact ACL with sudo setfacl -x u:USER /actual/file, or correct owner/mode with sudo chown root:root /actual/file and sudo chmod 644 /actual/file (use 755 only for intended executable files/directories). Do not apply these modes recursively.
 🟩 **VERIFY — Done:** no untrusted user can replace a root-executed config/script.
 
 <a id="d27"></a>
@@ -818,7 +820,9 @@ Inspect ownership, package, ACL and parent path with namei -l. Remove only unaut
 sudo find / -xdev -type f -perm /6000 -ls 2>/dev/null
 sudo find / -xdev -type f -exec getcap {} + 2>/dev/null
 ~~~
-Compare against package ownership and known-good expectations. SUID find or shell is high risk; do not strip legitimate passwd/sudo helpers. Remove only confirmed planted bits/capabilities.
+**Expected baseline:** every SUID/SGID executable and file capability should be explained by its owning package and function. Common legitimate examples include /usr/bin/passwd, /usr/bin/su, /usr/bin/sudo and mount helpers; do not remove their bits. A SUID shell, interpreter, editor, file-copy utility or binary in a user-writable directory is high risk.
+
+For each suspicious path run dpkg-query -S /path, stat /path and getcap /path. If it is a confirmed planted SUID/SGID bit, remove only that bit: sudo chmod u-s /path or sudo chmod g-s /path. If a confirmed unauthorized capability is present, remove only it: sudo setcap -r /path. Re-run find and getcap; required sudo/passwd/mount operations must still work.
 🟩 **VERIFY — Done:** unauthorized privilege bits/caps removed; required programs work.
 
 <a id="d28"></a>
@@ -850,7 +854,9 @@ sudo grep -RnsE '^(Defaults|Plugin|Path|SetEnv|env_keep|secure_path|exempt_group
 sudo find /etc/sudoers.d -type f -printf '%m %u:%g %p\\n'
 sudo visudo -c
 ~~~
-Inspect env_keep, SETENV, plugin paths, secure_path and parent directories. Repair only untrusted writable paths or unauthorized overrides.
+**Expected baseline:** /etc/sudoers and files in /etc/sudoers.d are root:root and mode 440; /etc/sudoers.d itself is root:root 755. The sudoers file should include the packaged @includedir /etc/sudoers.d and use the packaged sudoers.so plugin unless a documented local plugin is required. Defaults secure_path should contain trusted root-owned directories (normally /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin). Avoid SETENV, NOPASSWD and broad env_keep for ordinary users unless explicitly required.
+
+Open the exact file reported by grep using sudo visudo -f /etc/sudoers.d/FILE. Remove the specific unauthorized Defaults !authenticate, NOPASSWD, SETENV or unsafe env_keep entry. Do not edit with nano directly. Check every included file's owner/mode and parent with namei -l; repair only the untrusted object. Keep visudo -c clean.
 🟩 **VERIFY — Done:** sudo policy and plugin paths are root-controlled; syntax and admin access pass.
 
 <a id="d47"></a>
