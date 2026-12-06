@@ -1189,34 +1189,68 @@ Get-ScheduledTask | ForEach-Object { $_.Actions } | Format-List *
 Repeat Get-ScheduledTask for the exact path/name; confirm Disabled/absent. Check Task Scheduler → History and ensure required maintenance tasks still run.
 
 <a id="s068"></a>
-### S068 — Inspect suspicious service binaries
+### S068 — Inspect suspicious service binaries and service accounts
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Expected service baseline**
 
-Run Get-CimInstance Win32_Service | Select Name,StartName,State,StartMode,PathName; Get-AuthenticodeSignature 'C:\path\file.exe'.
+Run elevated PowerShell:
 
-🟨 **FIX — Do this**
+~~~powershell
+Get-CimInstance Win32_Service | Select Name,DisplayName,State,StartMode,StartName,PathName | Sort Name
+Get-CimInstance Win32_Service | Where-Object {$_.PathName -match 'AppData|\\Users\\Public|\\Temp|\\Downloads'} | Format-List *
+~~~
 
-For confirmed malicious service: preserve hash, then Stop-Service NAME -Force; Set-Service NAME -StartupType Disabled. Do not disable by unfamiliar name alone; check role/dependencies first.
+For each unexpected service inspect its executable:
 
-🟩 **VERIFY — Prove it**
+~~~powershell
+Get-AuthenticodeSignature 'C:\FULL\PATH\service.exe'
+Get-FileHash 'C:\FULL\PATH\service.exe' -Algorithm SHA256
+icacls 'C:\FULL\PATH\service.exe'
+sc.exe qc SERVICE_NAME
+~~~
 
-Service stopped/disabled; binary no longer executes; required roles work.
+**Expected baseline:** Windows services normally execute from C:\Windows\System32, C:\Program Files or a documented application directory. Their executable and parent folders must not be writable by ordinary Users. A service running as LocalSystem is common for core Windows components, but a third-party app should normally use its documented service identity or virtual service account. An unsigned file is not automatically malicious; confirm publisher, package and purpose.
+
+🟨 **FIX**
+
+1. If the binary belongs to an installed package, repair/reinstall that package from a trusted source; do not delete its file manually.
+2. For a confirmed unauthorized service: preserve its executable/hash and configuration for forensics, then run sc.exe stop SERVICE_NAME and sc.exe config SERVICE_NAME start= disabled.
+3. If a normal user can replace a service binary, open Properties → Security → Advanced and remove only that user's Write/Modify permission from the file and its replaceable parent directory. Keep SYSTEM and Administrators Full Control.
+4. Do not disable AD DS, DNS, KDC, Netlogon, DFSR, RPC, EventLog, LanmanServer, W32Time or any README-required service.
+
+🟩 **VERIFY**
+
+Run sc.exe qc SERVICE_NAME and Get-Service SERVICE_NAME. The unauthorized service is stopped/disabled or the binary is no longer writable by ordinary users; required server roles still work.
 
 <a id="s069"></a>
 ### S069 — Check WMI permanent event subscriptions
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Find filters, consumers and bindings**
 
-Elevated PowerShell: Get-CimInstance -Namespace root/subscription -Class __EventFilter; query __EventConsumer and __FilterToConsumerBinding.
+Elevated PowerShell:
 
-🟨 **FIX — Do this**
+~~~powershell
+Get-CimInstance -Namespace root/subscription -ClassName __EventFilter | Format-List *
+Get-CimInstance -Namespace root/subscription -ClassName __EventConsumer | Format-List *
+Get-CimInstance -Namespace root/subscription -ClassName __FilterToConsumerBinding | Format-List *
+~~~
 
-If a binding/consumer is confirmed planted, record it, then Remove-CimInstance -InputObject $OBJECT. Remove matching filter/consumer only if no legitimate binding uses it. Do not clear all subscription objects.
+**Expected baseline:** WMI permanent subscriptions are uncommon on a simple server, but legitimate management, monitoring, inventory and security products may use them. A suspicious subscription is a filter bound to a CommandLineEventConsumer or ActiveScriptEventConsumer that launches encoded PowerShell, cmd, wscript, an executable under Temp/AppData/Public, or a download command as SYSTEM. Verify its creator, consumer command, referenced file and installed product before removal.
 
-🟩 **VERIFY — Prove it**
+🟨 **FIX**
 
-Re-query all three classes; planted binding gone; legitimate management instrumentation remains.
+1. Record the exact Filter, Consumer and Binding properties before editing.
+2. If a confirmed malicious binding exists, remove that binding first:
+   $binding = Get-CimInstance -Namespace root/subscription -ClassName __FilterToConsumerBinding | Where-Object {$_.Filter -match 'FILTER_NAME' -and $_.Consumer -match 'CONSUMER_NAME'}
+   $binding | Remove-CimInstance
+3. Remove only the matching confirmed malicious consumer/filter if no other binding references it:
+   Get-CimInstance -Namespace root/subscription -ClassName __EventConsumer | Where-Object Name -eq 'CONSUMER_NAME' | Remove-CimInstance
+   Get-CimInstance -Namespace root/subscription -ClassName __EventFilter | Where-Object Name -eq 'FILTER_NAME' | Remove-CimInstance
+4. Do not clear the entire root\subscription namespace.
+
+🟩 **VERIFY**
+
+Re-run all three queries. The planted binding/consumer/filter is gone; legitimate management subscriptions and monitoring still function.
 
 <a id="s070"></a>
 ### S070 — Check Sticky Keys / Utility Manager debugger backdoor
@@ -1388,47 +1422,70 @@ Approved input/storage works; prohibited write/execute behavior is blocked.
 <a id="s081"></a>
 ### S081 — Check LDAP signing on Domain Controllers
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Expected setting and client compatibility**
 
-DC only: Event Viewer → Directory Service events 2886–2889. GPMC → Domain Controllers OU GPO → Computer Configuration → Policies → Windows Settings → Security Settings → Local Policies → Security Options → Domain controller: LDAP server signing requirements.
+DC only: Event Viewer → Applications and Services Logs → Directory Service. Look for event 2886 (server is not requiring signing) and 2889 (client performed unsigned bind). Also inspect GPMC → Domain Controllers OU GPO → Computer Configuration → Policies → Windows Settings → Security Settings → Local Policies → Security Options → Domain controller: LDAP server signing requirements.
 
-🟨 **FIX — Do this**
+**Expected secure setting:** Require signing. In the policy this is Enabled / Require signing. Before enforcing it, identify every client generating unsigned-bind events and update its LDAP library/configuration.
 
-Identify unsigned clients (event 2889) and update them first. Then set Require signing only if all required clients support it. Do not enforce blindly.
+🟨 **FIX**
 
-🟩 **VERIFY — Prove it**
+1. Update or reconfigure the unsigned client to sign LDAP binds.
+2. In the winning DC GPO open Domain controller: LDAP server signing requirements → Enabled → Require signing.
+3. Run gpupdate /target:computer /force. Do not change this setting on a member server as a substitute for the DC policy.
 
-Required LDAP clients bind successfully; Directory Service log has no new signing failures.
+🟩 **VERIFY**
+
+Check the effective GPO and Directory Service events after client tests. Required LDAP clients bind successfully and no new unsigned-bind failures appear.
 
 <a id="s082"></a>
 ### S082 — Check LDAP channel binding on Domain Controllers
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Read current value and inspect clients**
 
-DC only: inspect Directory Service events for channel-binding failures; inspect NTDS Parameters LdapEnforceChannelBinding and applicable GPO.
+DC only:
 
-🟨 **FIX — Do this**
+~~~powershell
+Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Services\NTDS\Parameters' -Name LdapEnforceChannelBinding -ErrorAction SilentlyContinue
+~~~
 
-Identify legacy clients and TLS setup first. Set README-required policy only after compatibility test; preserve previous value for rollback.
+Check Directory Service events for channel-binding failures and identify LDAPS clients, TLS termination/proxy devices and certificate configuration.
 
-🟩 **VERIFY — Prove it**
+**Expected secure setting:** channel binding value 2 (Always) is strongest; value 1 (When supported) is the compatibility transition; 0 (Never) is weakest. Do not jump to 2 until all required LDAPS clients support CBT. If the value is absent, record the OS/version default rather than assuming a specific effective state.
 
-Required LDAPS clients bind successfully; no new channel-binding failures.
+🟨 **FIX**
+
+1. Upgrade/reconfigure legacy LDAP clients and TLS proxies first.
+2. In the applicable DC policy/registry setting, set the README-required level. If explicitly required and all clients support it, set DWORD LdapEnforceChannelBinding=2 under the NTDS Parameters key.
+3. Export the key before changing it. Do not set 2 just to maximize hardening if a required application will fail.
+
+🟩 **VERIFY**
+
+Test each required LDAPS application with its real certificate and bind operation. Check Directory Service events for new channel-binding failures.
 
 <a id="s083"></a>
 ### S083 — Check NTLM and LAN Manager restrictions
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Find current effective values**
 
-secpol.msc → Local Policies → Security Options → Network security: LAN Manager authentication level / Restrict NTLM. DC/member: identify winning GPO with gpresult.
+Open secpol.msc → Local Policies → Security Options. Inspect:
+- Network security: LAN Manager authentication level.
+- Network security: Do not store LAN Manager hash value on next password change.
+- Network security: Restrict NTLM: Audit Incoming NTLM Traffic / Audit NTLM authentication in this domain.
+Use gpresult /h C:\CP-Backup\ntlm.html to identify the winning GPO. Check Event Viewer → Applications and Services Logs → Microsoft → Windows → NTLM → Operational.
 
-🟨 **FIX — Do this**
+**Expected secure baseline:** LAN Manager authentication level should be Send NTLMv2 response only. Refuse LM & NTLM (level 5) is stronger but can break legacy clients; test before applying. Do not store LM hash should be Enabled. Restrict NTLM should be audited first, then denied only after required clients/services have been migrated.
 
-Set README-required restriction only after checking required legacy clients. Do not set Deny all without a client test.
+🟨 **FIX**
 
-🟩 **VERIFY — Prove it**
+1. Set Send NTLMv2 response only in the winning policy if compatible.
+2. Enable Do not store LAN Manager hash value on next password change.
+3. Use NTLM audit policy to identify legacy use. Remove or migrate those dependencies before setting Deny all.
+4. Do not disable NTLM wholesale on a domain that still needs it for an approved application.
 
-Required domain/application authentication succeeds; no new NTLM errors.
+🟩 **VERIFY**
+
+Run gpupdate /force; confirm effective policy with gpresult. Test domain logon, SMB, IIS and every required legacy application; check NTLM Operational for new failures.
 
 <a id="s084"></a>
 ### S084 — Check Netlogon secure RPC / Zerologon protection
@@ -1448,47 +1505,69 @@ Domain logon and secure-channel operations succeed; required updates are present
 <a id="s085"></a>
 ### S085 — Restrict DNS forwarders and recursion
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Expected resolver configuration**
 
-DNS Manager → server Properties → Forwarders; inspect recursion. PowerShell: Get-DnsServerForwarder; Get-DnsServerRecursion.
+~~~powershell
+Get-DnsServerForwarder | Format-List *
+Get-DnsServerRecursion | Format-List *
+Get-DnsServerSetting -All | Select ListeningIpAddress,EnableDnsSec
+~~~
 
-🟨 **FIX — Do this**
+**Expected baseline:** forwarders should be exact approved internal/upstream resolver IPs; no unknown public or attacker-controlled IP. Recursion is enabled for the internal clients that require external resolution. A server exposed to untrusted networks must not provide open recursion to the Internet.
 
-Set forwarders to README-approved resolvers. Restrict recursion only to intended clients; do not turn off recursion if domain clients require it.
+🟨 **FIX**
 
-🟩 **VERIFY — Prove it**
+DNS Manager → server → Properties → Forwarders → Edit; remove the exact unapproved IP and add only approved resolvers. If recursion must be restricted, apply the appropriate DNS policy/firewall scope to trusted client subnets; do not simply turn recursion off on a domain DNS server.
 
-Resolve-DnsName external-name -Server DNSIP and internal domain lookups both succeed.
+🟩 **VERIFY**
+
+From a domain client test Resolve-DnsName internal-host and Resolve-DnsName example.com -Server DNS_IP. Confirm both required internal and external resolution work and no unapproved forwarder remains.
 
 <a id="s086"></a>
 ### S086 — Check DNS scavenging and stale records
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Expected aging configuration**
 
-DNS Manager → server Properties → Advanced → Enable automatic scavenging; zone Properties → Aging. PowerShell: Get-DnsServerScavenging; Get-DnsServerZoneAging -Name ZONE.
+~~~powershell
+Get-DnsServerScavenging
+Get-DnsServerZoneAging -Name 'DOMAIN'
+Get-DnsServerResourceRecord -ZoneName 'DOMAIN' | Select HostName,RecordType,Timestamp,RecordData
+~~~
 
-🟨 **FIX — Do this**
+**Expected baseline:** scavenging is not universally required. If DHCP clients dynamically register records, aging/scavenging may be enabled with a refresh + no-refresh interval long enough for client update behavior. Static DC, DNS, DHCP, file and application server records must be timestamp 0/static or otherwise excluded from scavenging. Never delete AD SRV records.
 
-Do not enable scavenging until DHCP registration and static records are reviewed. If required, set README intervals and preserve static server records. Remove only a confirmed planted record.
+🟨 **FIX**
 
-🟩 **VERIFY — Prove it**
+1. If stale dynamic records are confirmed, enable scavenging only after verifying DHCP DNS registration and static server records.
+2. DNS Manager → server Properties → Advanced → Enable automatic scavenging; set the README-approved interval. Zone Properties → Aging → enable aging only on the intended dynamic zone.
+3. Remove only a record whose hostname/IP is proven obsolete or planted. Do not bulk-delete timestamped records.
 
-Required host/SRV records remain; stale records are handled per policy; domain logon works.
+🟩 **VERIFY**
+
+Check required A/PTR/SRV records and renew a test DHCP client lease. Confirm dynamic records refresh and static server records remain.
 
 <a id="s087"></a>
 ### S087 — Enable DHCP audit logging
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Expected audit log state**
 
-DHCP Manager → IPv4 → Properties → Advanced → Enable DHCP audit logging. PowerShell: Get-DhcpServerAuditLog; Get-DhcpServerv4Lease -ScopeId SUBNET.
+GUI: DHCP Manager → IPv4 → Properties → General/Advanced → Enable DHCP audit logging. PowerShell:
 
-🟨 **FIX — Do this**
+~~~powershell
+Get-DhcpServerAuditLog
+Get-DhcpServerv4Scope
+Get-DhcpServerv4Lease -ScopeId SUBNET
+~~~
 
-Enable audit logging if required and set a protected log path with adequate space. Do not delete active client leases wholesale.
+**Expected baseline:** audit logging enabled for a DHCP server that is part of the assigned role; the log path should be the default DHCP audit directory or an approved protected directory. Log files should be writable by DHCP service/SYSTEM and administrators, not ordinary users. The server must retain adequate disk space.
 
-🟩 **VERIFY — Prove it**
+🟨 **FIX**
 
-Test lease request creates a log entry; clients retain valid leases/options.
+DHCP Manager → server → Properties → Advanced → check Enable DHCP audit logging → Apply. If changing the path, choose a local protected directory and grant write only to SYSTEM/Administrators/DHCP service identity. Do not delete active leases or log history.
+
+🟩 **VERIFY**
+
+Generate a test lease renewal and confirm a new entry appears in the DHCP audit log. Confirm clients retain valid leases and options.
 
 <a id="s088"></a>
 ### S088 — Secure IIS and role-service dependencies before removing roles
@@ -1510,47 +1589,74 @@ Required site/service remains available; prohibited role feature is absent.
 <a id="s089"></a>
 ### S089 — Inspect certificates and private-key permissions
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Expected certificate state**
 
-certlm.msc → Personal → Certificates; inspect expiry, subject, thumbprint and private-key indicator. PowerShell: Get-ChildItem Cert:\LocalMachine\My | Select Subject,Thumbprint,NotAfter,HasPrivateKey.
+Open certlm.msc → Personal → Certificates. Inspect Subject, Issuer, Enhanced Key Usage, NotAfter, thumbprint and whether a private key exists. PowerShell:
 
-🟨 **FIX — Do this**
+~~~powershell
+Get-ChildItem Cert:\LocalMachine\My | Select Subject,Issuer,Thumbprint,NotAfter,HasPrivateKey,EnhancedKeyUsageList
+netsh http show sslcert
+~~~
 
-Remove only a certificate identified as unauthorized/expired and not bound to IIS/RDP/LDAPS. Renew and update binding before deleting a required cert. Restrict private-key ACL to service identity/admins.
+**Expected baseline:** each IIS/RDP/LDAPS certificate matches the service hostname, is within validity dates, chains to a trusted CA, has Server Authentication EKU where applicable, and has a private key. The bound thumbprint must match the intended certificate. Private keys should be readable only by SYSTEM, Administrators and the exact service identity that needs them.
 
-🟩 **VERIFY — Prove it**
+🟨 **FIX**
 
-IIS/RDP/LDAPS uses intended valid certificate; client handshake succeeds.
+1. Do not delete a certificate while it is bound to IIS/RDP/LDAPS. Renew/replace it first and update the binding.
+2. IIS: inetmgr → site → Bindings → https → Edit → select correct certificate.
+3. Private key: certlm.msc → certificate → All Tasks → Manage Private Keys → remove unapproved users; retain SYSTEM/Administrators and grant Read to the exact service account if needed.
+4. Remove an expired/untrusted certificate only after confirming no service uses its thumbprint.
+
+🟩 **VERIFY**
+
+Re-check the binding/thumbprint and test the actual HTTPS/RDP/LDAPS handshake from an approved client. Required service remains reachable without certificate warnings.
 
 <a id="s090"></a>
 ### S090 — Disable legacy TLS only after compatibility check
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Expected protocol baseline**
 
-Inspect HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols and test required client/.NET versions.
+Inspect SCHANNEL protocol keys:
 
-🟨 **FIX — Do this**
+~~~powershell
+$base='HKLM:\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols'
+Get-ChildItem $base -Recurse -ErrorAction SilentlyContinue | ForEach-Object { Get-ItemProperty $_.PSPath }
+~~~
 
-If README explicitly requires and all clients support modern TLS, export exact key, then set legacy protocol Server Enabled=0 and DisabledByDefault=1. Do not disable TLS 1.2/1.3 or use blanket registry script.
+**Expected secure baseline:** SSL 2.0/3.0 and TLS 1.0/1.1 disabled for Server role when supported clients no longer need them; TLS 1.2 enabled. TLS 1.3 support depends on Windows Server version/build. Missing registry values mean Windows defaults apply; do not assume missing = disabled. Check required .NET, LDAP, FTP, IIS and management clients before changing.
 
-🟩 **VERIFY — Prove it**
+🟨 **FIX**
 
-Test HTTPS/LDAPS/FTP SSL from every required client; modern TLS succeeds; legacy protocol is rejected.
+1. Export the exact SCHANNEL Protocols key first: reg export "HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols" C:\CP-Backup\schannel.reg.
+2. If README requires disabling a legacy protocol and all clients pass compatibility tests, create the exact Server subkey and DWORDs Enabled=0 and DisabledByDefault=1 for that protocol.
+3. Do not disable TLS 1.2 or 1.3. Do not apply a generic registry script across every protocol.
+4. Schedule the required restart; SCHANNEL settings may not fully apply until reboot.
+
+🟩 **VERIFY**
+
+After restart, test HTTPS, LDAPS and FTPS from every required client. Confirm modern TLS works and legacy protocols are rejected.
 
 <a id="s091"></a>
 ### S091 — Apply IPv6 firewall parity
 
-🟦 **CHECK — Find it**
+🟦 **CHECK — Expected IPv6 protection**
 
-Run Get-NetFirewallProfile; Get-NetTCPConnection -State Listen; Get-NetIPAddress -AddressFamily IPv6. Inspect firewall rule AddressFamily/RemoteAddress.
+~~~powershell
+Get-NetFirewallProfile | Format-Table Name,Enabled,DefaultInboundAction
+Get-NetTCPConnection -State Listen | Select LocalAddress,LocalPort,OwningProcess
+Get-NetIPAddress -AddressFamily IPv6 | Select InterfaceAlias,IPAddress
+Get-NetFirewallRule -Enabled True -Direction Inbound | Get-NetFirewallAddressFilter
+~~~
 
-🟨 **FIX — Do this**
+**Expected baseline:** firewall profiles are enabled for IPv6 as well as IPv4; inbound is blocked by default; each required IPv6 listener has a matching scoped allow rule for the approved client subnet. IPv6 loopback/link-local and required domain services must remain functional. Do not disable IPv6 on a DC/member as a shortcut.
 
-Disable or scope exact unauthorized IPv6 rule to approved RemoteAddress. Do not disable IPv6 on a DC/member as shortcut.
+🟨 **FIX**
 
-🟩 **VERIFY — Prove it**
+In wf.msc → Inbound Rules → exact exposed rule → Scope → Remote IP address → These IP addresses, add only approved IPv6 prefixes. Disable an unauthorized IPv6-specific rule by exact rule name with Disable-NetFirewallRule. Do not remove IPv6 bindings or blanket-block ICMPv6 required for network operation.
 
-Required IPv6/domain services work; unapproved IPv6 listeners are not reachable.
+🟩 **VERIFY**
+
+From an approved IPv6 client test required service access; from an unapproved source confirm access is blocked. Re-query the rule scopes and verify domain/DNS/SMB functionality.
 
 <a id="s092"></a>
 ### S092 — Verify final fresh login, role transactions and score
