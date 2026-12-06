@@ -680,23 +680,54 @@ Inspect active profile, per-link DNS, search domains and split-DNS. Preserve man
 🟩 **VERIFY — Done:** correct DNS server resolves required internal/external names; network remains connected.
 
 <a id="d68"></a>
-### D68 — D-Bus service policy and activation files
+### D68 — D-Bus policy, activation files and systemd service ownership
 
+🟦 **CHECK — Find the exact files and expected baseline**
 
-🟦 **CHECK**
+Run:
 
 ~~~bash
-sudo find /etc/dbus-1 /usr/share/dbus-1 -type f -ls 2>/dev/null
-systemctl list-unit-files | grep -i dbus
+sudo find /etc/dbus-1 /usr/share/dbus-1 /usr/local/share/dbus-1 /run/dbus-1 -type f \( -name '*.conf' -o -name '*.service' \) -printf '%m %u:%g %p\n' 2>/dev/null
+sudo grep -RnsE '<(allow|deny)|send_destination|send_interface|own=|<policy|Exec=|User=|SystemdService=' /etc/dbus-1 /usr/share/dbus-1 /usr/local/share/dbus-1 /run/dbus-1 2>/dev/null
+systemctl list-unit-files --type=service | grep -Ei 'dbus|polkit|udisks|NetworkManager|accounts'
 ~~~
 
-🟨 **FIX**
+For every suspicious file:
 
-Inspect D-Bus service files, policy XML and systemd activation units. Verify package ownership and writable parents; remove only confirmed unauthorized activation or permissive policy.
+~~~bash
+dpkg-query -S /exact/file 2>/dev/null
+stat -c '%A %a %U:%G %n' /exact/file
+namei -l /exact/file
+systemctl cat exact-unit.service
+~~~
 
-🟩 **VERIFY**
+**Expected baseline:**
+- Package-supplied system-bus policy normally lives in /usr/share/dbus-1/system.d and is package-owned, normally root:root and not writable by ordinary users.
+- /etc/dbus-1/system.d and system-local.conf are administrator override locations. An unowned local file is not automatically malicious; it needs a legitimate admin purpose.
+- System activation files can be in /usr/share/dbus-1/system-services, /lib/dbus-1/system-services, /usr/local/share/dbus-1/system-services, /run/dbus-1/system-services or /etc/dbus-1/system-services. /etc and /run can legitimately contain local/temporary activations.
+- The system bus defaults to denying arbitrary method calls and ownership of well-known names. A service should receive narrowly scoped allow rules for its own bus name; do not allow every user to own arbitrary names or send to every destination.
+- A system D-Bus .service file should name one bus service and an absolute Exec path, or a SystemdService unit. The referenced executable/unit must exist and be trusted.
+- Configuration files and parent directories must not be writable by unprivileged users. Typical package files are root-owned and mode 644; directories are root-owned and not group/other-writable. Check the package's actual expected mode before changing it.
 
-Refresh the Scoring Report and record the point change.
+🟨 **FIX — Exact repair**
+
+1. If dpkg-query -S reports a package owner, do not delete the file. If dpkg -V PACKAGE reports a changed packaged file, restore it only after APT repositories are trusted: sudo apt-get install --reinstall PACKAGE.
+2. If a file under /etc/dbus-1 is unowned, identify its author/purpose. Open it with sudo nano /exact/file. Remove only a confirmed broad grant such as <allow send_destination="*">, <allow own="*">, or a rule granting a normal user access to a privileged bus interface. Preserve service-specific allow rules required by installed packages.
+3. If an unapproved local activation file is confirmed, preserve it outside the active search path: sudo install -d -m 700 /root/cp-quarantine; sudo mv /exact/local/file /root/cp-quarantine/. Do not move package files from /usr/share or /lib.
+4. If the D-Bus activation file points to an unauthorized executable, check dpkg-query -S on that executable and its parent path. Quarantine only the confirmed planted executable and activation file.
+5. If a systemd unit/drop-in is the unauthorized trigger, inspect systemctl cat UNIT and systemctl show UNIT -p FragmentPath,DropInPaths,ExecStart,User,EnvironmentFiles. Remove the confirmed bad ExecStart/Environment override from the exact local drop-in; then run sudo systemctl daemon-reload. Do not disable dbus.service, dbus.socket, polkit, udisks2 or NetworkManager as a blanket fix.
+6. After changing D-Bus XML, reload the running bus configuration: sudo dbus-send --system --type=method_call --dest=org.freedesktop.DBus / org.freedesktop.DBus.ReloadConfig. Restart only the affected application service if its activation target changed.
+
+🟩 **VERIFY — Prove the repair**
+
+~~~bash
+sudo grep -RnsE 'send_destination="\*"|own="\*"' /etc/dbus-1 /usr/share/dbus-1 2>/dev/null
+busctl --system list
+systemctl --failed
+namei -l /exact/remaining/file
+~~~
+
+No unexplained wildcard grant or untrusted writable parent remains. Required desktop login, device mounting, network management and other installed D-Bus clients still work. Refresh the Scoring Report.
 
 <a id="d69"></a>
 ### D69 — NTP/time synchronization configuration
