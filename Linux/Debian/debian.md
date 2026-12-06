@@ -586,6 +586,8 @@ Use the authorized user's desktop, not the root console:
 
 ## D55 — Removable-media automount and autorun policy
 
+- [ ] **🎯 DO THIS — Removable-media automount and autorun policy** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ~~~bash
 gsettings get org.gnome.desktop.media-handling automount 2>/dev/null
@@ -602,6 +604,8 @@ Run GNOME gsettings as the logged-in desktop user, not root. Inspect effective d
 
 ## D56 — Login-screen and dconf overrides that defeat desktop settings
 
+- [ ] **🎯 DO THIS — Login-screen and dconf overrides that defeat desktop settings** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ~~~bash
 sudo grep -RnsE 'automount|autorun-never|lock-enabled|idle-delay|autologin|allow-guest|disable-user-list' /etc/dconf /etc/gdm3 /etc/lightdm /etc/sddm.conf* 2>/dev/null
@@ -615,6 +619,8 @@ Check effective display-manager configuration and dconf database order. On GNOME
 <a id="d57"></a>
 
 ## D57 — Firefox profile-level security overrides and managed policies
+
+- [ ] **🎯 DO THIS — Firefox profile-level security overrides and managed policies** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 ~~~bash
@@ -1188,6 +1194,8 @@ From an approved client, complete the real README-required transaction for this 
 
 ## D40 — SSH trust files, forced commands and user startup hooks
 
+- [ ] **🎯 DO THIS — SSH trust files, forced commands and user startup hooks** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ~~~bash
 sudo find /root /home -type f \\( -path '*/.ssh/authorized_keys' -o -path '*/.ssh/rc' -o -name environment \\) -ls 2>/dev/null
@@ -1201,6 +1209,8 @@ Inspect every key and its options. An approved key may intentionally restrict a 
 <a id="d41"></a>
 
 ## D41 — Legacy remote-login and inetd socket activation
+
+- [ ] **🎯 DO THIS — Legacy remote-login and inetd socket activation** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 ~~~bash
@@ -1219,6 +1229,8 @@ A listener can be launched by inetd/xinetd or a systemd socket even when its ser
 
 ## D42 — NFS exports, root mapping and RPC exposure
 
+- [ ] **🎯 DO THIS — NFS exports, root mapping and RPC exposure** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ~~~bash
 sudo exportfs -v
@@ -1235,6 +1247,8 @@ If NFS is required, restrict each export to the assigned client/network, avoid w
 
 ## D43 — CUPS and printer discovery exposure
 
+- [ ] **🎯 DO THIS — CUPS and printer discovery exposure** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ~~~bash
 systemctl status cups cups-browsed --no-pager
@@ -1249,6 +1263,8 @@ If printing is not required, disable only the unnecessary CUPS/cups-browsed serv
 <a id="d44"></a>
 
 ## D44 — Avahi/mDNS, Bluetooth and discovery daemons
+
+- [ ] **🎯 DO THIS — Avahi/mDNS, Bluetooth and discovery daemons** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 ~~~bash
@@ -1265,6 +1281,8 @@ Check whether .local name discovery, Bluetooth, modem support, or Windows networ
 
 ## D45 — Container sockets and privileged container groups
 
+- [ ] **🎯 DO THIS — Container sockets and privileged container groups** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ~~~bash
 getent group docker lxd incus podman
@@ -1279,6 +1297,8 @@ Membership in docker, lxd or similar groups can effectively grant root-equivalen
 <a id="d58"></a>
 
 ## D58 — systemd-resolved, split DNS and resolver symlink ownership
+
+- [ ] **🎯 DO THIS — systemd-resolved, split DNS and resolver symlink ownership** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 ~~~bash
@@ -1587,6 +1607,8 @@ Use only the applicable command; do not remove a legitimate capability needed by
 
 ## D46 — Sudo environment, plugins and command aliases
 
+- [ ] **🎯 DO THIS — Sudo environment, plugins and command aliases** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ~~~bash
 sudo grep -RnsE '^(Defaults|Plugin|Path|SetEnv|env_keep|secure_path|exempt_group|rootpw|targetpw|runaspw)' /etc/sudoers /etc/sudoers.d /etc/sudo.conf 2>/dev/null
@@ -1604,6 +1626,8 @@ Open the exact file reported by grep using sudo visudo -f /etc/sudoers.d/FILE. R
 
 ## D47 — System-wide command PATH and environment injection
 
+- [ ] **🎯 DO THIS — System-wide command PATH and environment injection** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ~~~bash
 sudo grep -RnsE '(^|:)(\\.|/tmp|/var/tmp|/dev/shm)|LD_PRELOAD|LD_LIBRARY_PATH|BASH_ENV|ENV=' /etc/environment /etc/profile /etc/profile.d /etc/bash.bashrc /etc/security /etc/sudoers /etc/sudoers.d 2>/dev/null
@@ -1617,6 +1641,8 @@ Inspect system-wide and sudo-specific environment sources, not just a user's .ba
 <a id="d48"></a>
 
 ## D48 — Dynamic-loader configuration and library search paths
+
+- [ ] **🎯 DO THIS — Dynamic-loader configuration and library search paths** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 ~~~bash
@@ -1636,6 +1662,8 @@ If /etc/ld.so.preload contains an unknown library, identify its package/hash fir
 
 ## D54 — Filesystem mount options and fstab overrides
 
+- [ ] **🎯 DO THIS — Filesystem mount options and fstab overrides** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ~~~bash
 findmnt --verify --verbose
@@ -1650,6 +1678,8 @@ Check whether temporary or user-writable filesystems have the required nodev, no
 <a id="d59"></a>
 
 ## D59 — Temporary directories, sticky bits and executable payloads
+
+- [ ] **🎯 DO THIS — Temporary directories, sticky bits and executable payloads** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 ~~~bash
@@ -2038,6 +2068,8 @@ Create the containing directory first. Inspect `systemd-analyze cat-config syste
 
 ## D49 — Logrotate scripts and permissions
 
+- [ ] **🎯 DO THIS — Logrotate scripts and permissions** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ~~~bash
 sudo grep -RnsE '^[[:space:]]*(include|prerotate|postrotate|firstaction|lastaction|su |create|compress|rotate)' /etc/logrotate.conf /etc/logrotate.d 2>/dev/null
@@ -2052,6 +2084,8 @@ Review every prerotate, postrotate, firstaction and lastaction command: log rota
 <a id="d50"></a>
 
 ## D50 — systemd generators, tmpfiles and sysusers overrides
+
+- [ ] **🎯 DO THIS — systemd generators, tmpfiles and sysusers overrides** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 ~~~bash
@@ -2070,6 +2104,8 @@ For each unexplained file run dpkg-query -S /path, stat -c '%a %U:%G %n' /path, 
 
 ## D51 — Initramfs hooks and legacy boot scripts
 
+- [ ] **🎯 DO THIS — Initramfs hooks and legacy boot scripts** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ~~~bash
 sudo find /etc/initramfs-tools/hooks /etc/initramfs-tools/scripts /etc/rc*.d /etc/init.d -type f -ls 2>/dev/null
@@ -2086,6 +2122,8 @@ For each suspicious file run dpkg-query -S /path, stat -c '%a %U:%G %n' /path, n
 
 ## D52 — GRUB boot arguments and recovery-console exposure
 
+- [ ] **🎯 DO THIS — GRUB boot arguments and recovery-console exposure** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
+
 
 ~~~bash
 cat /proc/cmdline
@@ -2100,6 +2138,8 @@ Investigate unauthorized init=/bin/sh, init=/bin/bash, single, rd.break, debug o
 <a id="d53"></a>
 
 ## D53 — Kernel module loading and modprobe overrides
+
+- [ ] **🎯 DO THIS — Kernel module loading and modprobe overrides** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 ~~~bash
@@ -2267,6 +2307,8 @@ Refresh the Scoring Report and record the point change.
 <a id="d39"></a>
 
 ## D39 — Close the core pass and isolate remaining findings
+
+- [ ] **🎯 DO THIS — Close the core pass and isolate remaining findings** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
 
 
 Refresh the scoring report and list only findings unresolved after D01–D38. Record the last change associated with each regression. Do not repeat completed checks or make speculative changes to a setting that already passes.
