@@ -1,44 +1,30 @@
-# 🪟 Windows Server — State Round runbook
+# 🪟 Windows Server — State Round: identify your server first
 
-> 🟦 **CHECK** = find the exact setting · 🟨 **FIX** = make the listed change · 🟩 **VERIFY** = run the stated test · 🟥 **STOP** = do not risk admin access or a required server role.
+This is the **starting guide**. Identify the server role, complete the shared baseline, then open the matching role-specific guide. A server may also run optional roles (IIS, DNS, DHCP, File Services, Hyper-V); complete those modules below only when installed and required by the README.
 
-**Execution order:** preparation → accounts → password policy → local/domain policy → Defender/updates → firewall/remote access → services/roles → AD/DNS/DHCP → shares → prohibited software/media → persistence → niche checks → final tests.
+## 1. Identify the server type
 
-This replaces the old 246-item reference checklist with **92 execution checks**. Each check has one place to look, an exact fix and a result to confirm. Use the [92-check tracker](Checklists/windows-server-checklist.md).
-
-- **Standalone/member server:** use local users/local security policy; a member server may also receive domain GPO.
-- **Domain Controller (DC):** use domain accounts, AD groups and domain/DC-linked GPOs. Do not use local SAM cmdlets for domain users.
-- **Desktop Experience:** GUI routes are included. **Server Core:** use the PowerShell commands.
-- Run role checks only for roles listed in the image README.
-
-Do not run bulk hardening scripts, wildcard deletions, blanket service disables or recursive ACL resets. After each fix, refresh the Scoring Report and record the point change. No version-history review is needed.
-
-> **🧭 Jump to a stage:** [Start](#s001) · [Accounts](#s006) · [Passwords](#s016) · [Policies and auditing](#s021) · [Defender and updates](#s027) · [Firewall and remote access](#s033) · [Services and roles](#s037) · [AD/DNS/DHCP](#s047) · [Shares and SMB](#s054) · [Software and media](#s059) · [Persistence](#s066) · [Advanced checks](#s081) · [Final verification](#s092)
-
-## How to use this guide
-
-- [ ] **🎯 DO THIS:** Read the README, answer forensics and establish the server role before remediation.
-- [ ] **🎯 DO THIS:** Complete each applicable check in order: CHECK → FIX → VERIFY → refresh the Scoring Report.
-- **⭐ EASIEST WAY — GUI:** Use the listed Server Manager, MMC, Control Panel or Settings path first when available.
-- **🔁 ALTERNATE — PowerShell:** Use the command method only when it is clearer/faster or the server is Core. Do not perform both methods for the same change.
-- **↩️ UNDO:** Before changing a setting, record/export its original value. If the test fails, restore that exact value or the task-specific backup; don't roll back unrelated completed work.
-- **⚠️ STOP:** If a change risks the only admin session, domain authentication, a required role, or client connectivity, keep the console open and resolve the dependency before proceeding.
-- **Point tracking:** A completed hardening task is not automatically a scored task. Refresh the report after each change and record the actual point delta; don't make unrelated changes just to increase the count.
-
-## Quick start — do these once
-
-1. Open README and forensic questions. Record approved admins/users, required roles/services/ports, prohibited apps/files and protected passwords.
-2. Answer/preserve forensic evidence before deleting accounts, files, apps, tasks or logs.
-3. Identify server role:
+Open elevated PowerShell:
 
 ~~~powershell
 Get-CimInstance Win32_OperatingSystem | Select Caption,Version,BuildNumber,ProductType
 Get-CimInstance Win32_ComputerSystem | Select Name,Domain,PartOfDomain,DomainRole
-whoami /all
 ~~~
 
-4. Keep VM console and one elevated PowerShell session open. Verify a second approved admin path.
-5. Back up current policy and firewall:
+| DomainRole | Server type | Next guide |
+|---:|---|---|
+| 2 | Standalone Server (workgroup) | [Standalone Server](windows-server-standalone.md) |
+| 3 | Domain Member Server (domain joined, not a DC) | [Domain Member Server](windows-server-member.md) |
+| 4 or 5 | Domain Controller | [Domain Controller](windows-server-dc.md) |
+
+ProductType should be 2 for Windows Server. DomainRole 0/1 indicates a workstation OS. If the result conflicts with PartOfDomain, investigate before choosing.
+
+## 2. Shared workflow
+
+1. Read the image README and forensic questions. Record approved users/admins, required roles/services/ports, prohibited apps/files and protected passwords.
+2. Preserve forensic evidence before deleting accounts, files, applications, tasks or logs. Never clear event logs.
+3. Keep VM console access and an elevated PowerShell session open. Verify a second approved admin path before changing accounts, RDP, firewall, WinRM or policy.
+4. Back up current policy and firewall:
 
 ~~~powershell
 New-Item -ItemType Directory C:\CP-Backup -Force
@@ -47,9 +33,14 @@ netsh advfirewall export C:\CP-Backup\firewall.wfw
 gpresult /h C:\CP-Backup\gpresult.html
 ~~~
 
-6. Open Scoring Report and record starting score/time. Before each later registry/GPO/file change, export that exact object.
+5. Complete the shared checks below, then the matching role guide.
+6. For every check: CHECK → FIX → VERIFY → refresh Scoring Report → record actual point delta.
 
-## 01 · Preparation and image identification
+**Legend:** 🟦 CHECK = what to find and expected state · 🟨 FIX = exact action · 🟩 VERIFY = proof · ↩️ UNDO = restore original setting if needed. GUI first where shown; PowerShell is an alternative, not a second fix.
+
+## 3. Shared baseline and optional role modules
+
+Complete these on every server unless a check explicitly says a role/feature is absent. IIS/FTP, DNS/DHCP and SMB modules apply only when installed and required.
 
 <a id="s001"></a>
 ### S001 — Read README and forensic questions
@@ -138,289 +129,6 @@ Baseline and client tests are documented; no changes made.
 
 ## 02 · Accounts, groups and administrator access
 
-<a id="s006"></a>
-### S006 — List local users (standalone/member only)
-
-- [ ] **🎯 DO THIS — List local users (standalone/member only)** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-GUI: Win+R → lusrmgr.msc → Users. PowerShell: Get-LocalUser | Format-Table Name,Enabled,PasswordRequired,PasswordExpires,LastLogon.
-
-🟨 **FIX — Do this**
-
-Compare local human users with README. Do not use Get-LocalUser to enumerate domain accounts on a DC; use ADUC/Get-ADUser instead.
-
-🟩 **VERIFY — Prove it**
-
-Every local account is approved, built-in/service or a confirmed unauthorized human account.
-
-<a id="s007"></a>
-### S007 — Disable an unauthorized local user
-
-- [ ] **🎯 DO THIS — Disable an unauthorized local user** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-lusrmgr.msc → Users → exact user → Properties → Account is disabled. PowerShell: Disable-LocalUser -Name 'USER'.
-
-🟨 **FIX — Do this**
-
-Disable first and preserve home/evidence. If README explicitly requires deletion after evidence review: Remove-LocalUser -Name 'USER'. Do not delete built-in Administrator or service accounts.
-
-🟩 **VERIFY — Prove it**
-
-Get-LocalUser -Name USER shows Enabled=False or account absent; required logins work.
-
-<a id="s008"></a>
-### S008 — Correct local Administrators membership
-
-- [ ] **🎯 DO THIS — Correct local Administrators membership** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-lusrmgr.msc → Groups → Administrators → Properties. PowerShell: Get-LocalGroupMember Administrators.
-
-🟨 **FIX — Do this**
-
-Remove exact unapproved member in GUI → select → Remove → Apply. PowerShell: Remove-LocalGroupMember -Group Administrators -Member 'DOMAIN\\USER'. Keep at least one approved admin and required domain admin group.
-
-🟩 **VERIFY — Prove it**
-
-Repeat Get-LocalGroupMember; approved admin can elevate in a fresh session.
-
-<a id="s009"></a>
-### S009 — Correct local Remote Desktop Users and Backup Operators
-
-- [ ] **🎯 DO THIS — Correct local Remote Desktop Users and Backup Operators** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-lusrmgr.msc → Groups → Remote Desktop Users / Backup Operators. PowerShell: Get-LocalGroupMember 'Remote Desktop Users'; repeat for Backup Operators.
-
-🟨 **FIX — Do this**
-
-Remove exact unapproved member with Remove-LocalGroupMember -Group 'Remote Desktop Users' -Member 'DOMAIN\\USER' or GUI → Remove. Preserve required backup/RDP service identities.
-
-🟩 **VERIFY — Prove it**
-
-Group output matches README; required backup/RDP task works.
-
-<a id="s010"></a>
-### S010 — Disable Guest and check built-in Administrator
-
-- [ ] **🎯 DO THIS — Disable Guest and check built-in Administrator** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-Run Get-LocalUser Guest,Administrator | Format-Table Name,Enabled,PasswordRequired. GUI: lusrmgr.msc → Users → Properties.
-
-🟨 **FIX — Do this**
-
-Disable Guest unless README requires it: Disable-LocalUser Guest. Do not disable built-in Administrator until another approved admin has elevated and README permits it.
-
-🟩 **VERIFY — Prove it**
-
-Guest is disabled where required; approved admin recovery remains.
-
-<a id="s011"></a>
-### S011 — Inventory domain users on a DC
-
-- [ ] **🎯 DO THIS — Inventory domain users on a DC** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-DC only: dsa.msc → domain → Users and README-relevant OUs. PowerShell: Get-ADUser -Filter * -Properties Enabled,PasswordNeverExpires,PasswordNotRequired,LastLogonDate | Select Name,SamAccountName,Enabled,PasswordNeverExpires,PasswordNotRequired,LastLogonDate.
-
-🟨 **FIX — Do this**
-
-Compare human accounts with README. Preserve Administrator, krbtgt, computer objects, managed service accounts and required service users.
-
-🟩 **VERIFY — Prove it**
-
-Every human domain account is approved or identified for a specific correction.
-
-<a id="s012"></a>
-### S012 — Disable an unauthorized domain user
-
-- [ ] **🎯 DO THIS — Disable an unauthorized domain user** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-DC only: dsa.msc → exact user → right-click → Disable Account. PowerShell: Disable-ADAccount -Identity 'USER'.
-
-🟨 **FIX — Do this**
-
-Disable rather than delete unless README specifically requires removal after evidence review. Never disable krbtgt, computer objects or required service accounts.
-
-🟩 **VERIFY — Prove it**
-
-Get-ADUser USER -Properties Enabled shows Enabled=False; domain logon still works.
-
-<a id="s013"></a>
-### S013 — Remove unauthorized Domain Admins / Enterprise Admins members
-
-- [ ] **🎯 DO THIS — Remove unauthorized Domain Admins / Enterprise Admins members** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-DC only: dsa.msc → Users → Domain Admins / Enterprise Admins / Schema Admins → Properties → Members. PowerShell: Get-ADGroupMember 'Domain Admins' -Recursive.
-
-🟨 **FIX — Do this**
-
-Select exact unapproved person/group → Remove → Apply. PowerShell: Remove-ADGroupMember -Identity 'Domain Admins' -Members 'USER' -Confirm:$false. Preserve built-in Administrator and required nested groups.
-
-🟩 **VERIFY — Prove it**
-
-Repeat Get-ADGroupMember -Recursive; approved domain admin still works.
-
-<a id="s014"></a>
-### S014 — Remove unauthorized members from privileged AD groups
-
-- [ ] **🎯 DO THIS — Remove unauthorized members from privileged AD groups** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Exact groups and expected membership**
-
-On a DC open Server Manager → Tools → Active Directory Users and Computers. Inspect Domain Admins, Enterprise Admins, Schema Admins, Administrators, Account Operators, Backup Operators, Server Operators, Print Operators, DnsAdmins and Group Policy Creator Owners.
-
-PowerShell:
-
-~~~powershell
-$groups = 'Domain Admins','Enterprise Admins','Schema Admins','Administrators','Account Operators','Backup Operators','Server Operators','Print Operators','DnsAdmins','Group Policy Creator Owners'
-foreach ($g in $groups) { Get-ADGroupMember -Identity $g -Recursive | Select @{n='Group';e={$g}},Name,SamAccountName,ObjectClass }
-~~~
-
-**Expected baseline:** Domain Admins, Enterprise Admins and Schema Admins contain only built-in Administrator and explicitly approved admin identities/groups. Administrators normally contains Domain Admins and Enterprise Admins plus built-in Administrator; preserve these. Operator groups should be empty unless README authorizes named operators. DnsAdmins and Group Policy Creator Owners should contain only approved DNS/GPO administrators.
-
-🟨 **FIX — Exact GUI and PowerShell**
-
-1. In ADUC open the exact group → Members.
-2. Select the unapproved user/group object → Remove → Apply → OK.
-3. PowerShell for one confirmed member: Remove-ADGroupMember -Identity 'GROUP' -Members 'DOMAIN\USER' -Confirm:$false.
-4. If the unapproved person is nested inside a legitimate group, remove the person from the nested group, not the legitimate nested group.
-5. Never remove Administrator, Domain Admins/Enterprise Admins from Administrators, or required service identities.
-
-🟩 **VERIFY**
-
-Repeat Get-ADGroupMember -Identity 'GROUP' -Recursive. Confirm only approved identities remain; test fresh authorized domain-admin logon and required DNS/GPO/backup operations.
-
-<a id="s015"></a>
-### S015 — Inspect nested groups and service identities
-
-- [ ] **🎯 DO THIS — Inspect nested groups and service identities** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find exact risky identities**
-
-DC only:
-
-~~~powershell
-Get-ADGroupMember 'Domain Admins' -Recursive
-Get-ADUser -Filter * -Properties ServicePrincipalName,TrustedForDelegation,PasswordNeverExpires,PasswordNotRequired,DoesNotRequirePreAuth | Where-Object {$_.TrustedForDelegation -or $_.PasswordNotRequired -or $_.DoesNotRequirePreAuth}
-Get-ADServiceAccount -Filter *
-Get-CimInstance Win32_Service | Select Name,StartName,State,PathName
-~~~
-
-**Expected baseline:** nested privileged membership resolves only to README-approved admins. Service accounts/gMSAs are used by named services/tasks and are not Domain Admins. Unconstrained delegation, PasswordNotRequired and DoNotRequirePreAuth should be absent from ordinary human accounts; delegation exceptions must match a named service role.
-
-🟨 **FIX**
-
-- For an unauthorized nested human member: ADUC → nested group → Members → select user → Remove.
-- For an ordinary user with PasswordNotRequired: Set-ADUser USER -PasswordNotRequired $false.
-- For an ordinary user with PasswordNeverExpires: Set-ADUser USER -PasswordNeverExpires $false.
-- For an ordinary user with unconstrained delegation: Set-ADAccountControl USER -TrustedForDelegation $false.
-- Do not change service-account flags until you identify its service and confirm it does not depend on that setting.
-
-🟩 **VERIFY**
-
-Re-run the AD queries. Confirm required services/tasks still run under intended identities and no unapproved human remains in privileged groups.
-
-<a id="s016"></a>
-### S016 — Check local password policy (standalone/member)
-
-- [ ] **🎯 DO THIS — Check local password policy (standalone/member)** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-Win+R → secpol.msc → Account Policies → Password Policy. PowerShell: net accounts.
-
-🟨 **FIX — Do this**
-
-Set README values in secpol.msc by double-clicking each item → enter value → Apply. Terminal alternative for age/length/history: net accounts /minpwlen:VALUE /maxpwage:DAYS /minpwage:DAYS /uniquepw:COUNT. Enable complexity in secpol.msc.
-
-🟩 **VERIFY — Prove it**
-
-net accounts and secpol.msc show requested values; test only a disposable account.
-
-<a id="s017"></a>
-### S017 — Check domain password policy on a DC
-
-- [ ] **🎯 DO THIS — Check domain password policy on a DC** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-DC only: gpmc.msc → Forest → Domains → domain → Group Policy Objects → Default Domain Policy (or actual domain-root-linked account-policy GPO) → Edit → Computer Configuration → Policies → Windows Settings → Security Settings → Account Policies → Password Policy.
-
-🟨 **FIX — Do this**
-
-Set only README values for length, complexity, history, age and reversible encryption. Right-click the owning GPO → Back Up before editing. Do not create an OU GPO for domain-wide password policy.
-
-🟩 **VERIFY — Prove it**
-
-Get-ADDefaultDomainPasswordPolicy shows intended values; disposable domain test account can change password.
-
-<a id="s018"></a>
-### S018 — Inspect fine-grained password policies
-
-- [ ] **🎯 DO THIS — Inspect fine-grained password policies** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-DC only: PowerShell Get-ADFineGrainedPasswordPolicy -Filter *; Get-ADUserResultantPasswordPolicy USER. GUI: ADAC → System → Password Settings Container.
-
-🟨 **FIX — Do this**
-
-Do not delete a FGPP simply because it exists. Open the policy → Properties → Directly Applies To; remove only a planted principal. Correct only the bad policy value; preserve intended scope.
-
-🟩 **VERIFY — Prove it**
-
-Get-ADUserResultantPasswordPolicy USER shows intended effective policy.
-
-<a id="s019"></a>
-### S019 — Set account lockout policy
-
-- [ ] **🎯 DO THIS — Set account lockout policy** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-Standalone/member: secpol.msc → Account Policies → Account Lockout Policy. DC: GPMC → domain-root account-policy GPO → same path.
-
-🟨 **FIX — Do this**
-
-Set README threshold, duration and reset counter. Do not set no-lockout unless required. Never deliberately lock the active administrator.
-
-🟩 **VERIFY — Prove it**
-
-Standalone: net accounts. DC: Get-ADDefaultDomainPasswordPolicy | Select LockoutThreshold,LockoutDuration,LockoutObservationWindow.
-
-<a id="s020"></a>
-### S020 — Reset required user password safely
-
-- [ ] **🎯 DO THIS — Reset required user password safely** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-Local: lusrmgr.msc → Users → right-click user → Set Password. AD: dsa.msc → user → Reset Password. PowerShell local: Set-LocalUser -Name USER -Password (Read-Host -AsSecureString). AD: Set-ADAccountPassword -Identity USER -Reset -NewPassword (Read-Host -AsSecureString).
-
-🟨 **FIX — Do this**
-
-Use only the README-required password. Never put passwords in commands, scripts or notes. Require change at next logon only if the README says so.
-
-🟩 **VERIFY — Prove it**
-
-User completes a fresh authorized logon; password policy accepts the password.
-
-## 04 · Local security policy, Group Policy and auditing
-
 <a id="s021"></a>
 ### S021 — Enable UAC and secure elevation
 
@@ -437,113 +145,6 @@ Enable UAC; never set EnableLUA=0. Set admin prompt and secure desktop to README
 🟩 **VERIFY — Prove it**
 
 Re-query registry and test that an admin operation prompts/elevates correctly.
-
-<a id="s022"></a>
-### S022 — Set local audit policy
-
-- [ ] **🎯 DO THIS — Set local audit policy** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-Standalone/member: secpol.msc → Local Policies → Audit Policy / Advanced Audit Policy Configuration. PowerShell: auditpol /get /category:*.
-
-🟨 **FIX — Do this**
-
-Enable README-required subcategories in GUI or auditpol /set /subcategory:"Logon" /success:enable /failure:enable. Repeat only for required categories; do not enable all high-volume auditing.
-
-🟩 **VERIFY — Prove it**
-
-auditpol /get /category:* shows requested state; test logon event appears in Event Viewer → Windows Logs → Security.
-
-<a id="s023"></a>
-### S023 — Set DC audit policy in Domain Controllers GPO
-
-- [ ] **🎯 DO THIS — Set DC audit policy in Domain Controllers GPO** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-DC only: gpmc.msc → GPO linked to Domain Controllers OU → Edit → Computer Configuration → Policies → Windows Settings → Security Settings → Advanced Audit Policy Configuration.
-
-🟨 **FIX — Do this**
-
-Enable required Account Logon, Account Management, Logon/Logoff, Policy Change and Directory Service Changes subcategories. Back up exact GPO first; do not edit domain-root GPO for DC-only auditing.
-
-🟩 **VERIFY — Prove it**
-
-gpupdate /target:computer /force; auditpol /get /category:*; inspect fresh Security/Directory Service events.
-
-<a id="s024"></a>
-### S024 — Correct User Rights Assignment
-
-- [ ] **🎯 DO THIS — Correct User Rights Assignment** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find the exact right and expected principals**
-
-Open secpol.msc → Local Policies → User Rights Assignment. On a DC use GPMC → Group Policy Results to identify the winning GPO; DC-specific rights normally belong in the Domain Controllers OU GPO.
-
-Common expectations:
-- Act as part of the operating system, Debug programs, Load/unload device drivers and Take ownership: normally Administrators/SYSTEM only.
-- Log on as a service / Log on as a batch job: only the exact service/task identities plus administrators.
-- Allow log on locally / through Remote Desktop Services: approved users/admins only.
-- Deny logon rights: must not accidentally include Administrators or required service identities.
-- Access this computer from the network: preserve domain/client groups required for AD, SMB and management.
-
-🟨 **FIX**
-
-1. Double-click the exact right named by the README.
-2. Select the unauthorized principal → Remove. To add the approved principal, Add User or Group → enter DOMAIN\GROUP → Check Names → OK.
-3. Add the approved replacement before removing a broad entry.
-4. On a DC edit the GPO that owns the setting, not a local policy that will be overwritten.
-
-🟩 **VERIFY**
-
-Run gpupdate /force; gpresult /h C:\CP-Backup\rights.html. Reopen the exact right and test approved console, network, RDP and service logons.
-
-<a id="s025"></a>
-### S025 — Correct security options and winning GPO
-
-- [ ] **🎯 DO THIS — Correct security options and winning GPO** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-Run gpresult /h C:\CP-Backup\policy.html; open secpol.msc → Local Policies → Security Options. DC/member: use GPMC to identify the winning GPO.
-
-🟨 **FIX — Do this**
-
-Open the exact option from README → set requested Enabled/Disabled/value → Apply. If GPO overrides local policy, edit that GPO, not secpol.msc. Do not change NTLM/LDAP/SMB compatibility blindly.
-
-🟩 **VERIFY — Prove it**
-
-gpupdate /force; rerun gpresult; test required login and service.
-
-<a id="s026"></a>
-### S026 — Find and remove a planted Group Policy
-
-- [ ] **🎯 DO THIS — Find and remove a planted Group Policy** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Identify GPOs, links and effective settings**
-
-DC only:
-
-~~~powershell
-Get-GPO -All | Select DisplayName,Id,GpoStatus,CreationTime,ModificationTime
-Get-GPInheritance -Target 'DC=DOMAIN,DC=LOCAL'
-Get-GPInheritance -Target 'OU=Domain Controllers,DC=DOMAIN,DC=LOCAL'
-gpresult /h C:\CP-Backup\before.html
-~~~
-
-**Expected baseline:** Default Domain Policy and Default Domain Controllers Policy are normal. Other GPOs can be legitimate. Inspect each candidate's Settings report, links, security filtering and owner. An unfamiliar name alone is not evidence of compromise.
-
-🟨 **FIX**
-
-1. GPMC → Group Policy Objects → select candidate → Settings tab; identify the exact bad setting.
-2. If one setting is wrong, right-click GPO → Edit → navigate to that exact policy and set it to Not Configured or the README-required value.
-3. If the whole GPO is confirmed planted, remove its links from each domain/OU first (OU → Linked Group Policy Objects → select exact GPO → Remove), then right-click the GPO → Delete.
-4. Never delete Default Domain Policy or Default Domain Controllers Policy as a shortcut.
-
-🟩 **VERIFY**
-
-Run gpupdate /force and gpresult /h C:\CP-Backup\after.html. Confirm the bad setting/link is gone and required GPOs still apply.
 
 <a id="s027"></a>
 ### S027 — Check Defender provider and service
@@ -1022,40 +623,6 @@ Authorize the exact approved server: Add-DhcpServerInDC -DnsName 'SERVER.DOMAIN'
 🟩 **VERIFY**
 
 Run Get-DhcpServerInDC again and renew a test client lease. Confirm it receives the approved server's scope/options.
-
-<a id="s052"></a>
-### S052 — Check AD DS, SYSVOL and replication health
-
-- [ ] **🎯 DO THIS — Check AD DS, SYSVOL and replication health** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-DC only: dcdiag /q; dcdiag /test:dns; repadmin /replsummary; Get-Service NTDS,KDC,Netlogon,DFSR,DNS,W32Time. Event Viewer → Directory Service, DNS Server, DFS Replication.
-
-🟨 **FIX — Do this**
-
-Do not repair imaginary replication partners in a single-DC lab. Fix only a specific reported issue with the relevant AD/DNS/DFSR procedure. Never disable NTDS or Netlogon as hardening.
-
-🟩 **VERIFY — Prove it**
-
-dcdiag has no unexplained errors; SYSVOL/NETLOGON open; domain logon works.
-
-<a id="s053"></a>
-### S053 — Check domain time synchronization
-
-- [ ] **🎯 DO THIS — Check domain time synchronization** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-Run w32tm /query /status; w32tm /query /source; Get-Service W32Time. DC: netdom query fsmo.
-
-🟨 **FIX — Do this**
-
-Keep W32Time enabled. Domain members use domain hierarchy. Configure approved upstream peers only on the PDC emulator if required; do not set every DC to public NTP.
-
-🟩 **VERIFY — Prove it**
-
-w32tm reports synchronized; Kerberos/domain logon and TLS work.
 
 <a id="s054"></a>
 ### S054 — Inspect SMB shares and guest access
@@ -1591,170 +1158,6 @@ Disable prohibited removable storage/write access named in README. Do not block 
 
 Approved input/storage works; prohibited write/execute behavior is blocked.
 
-<a id="s081"></a>
-### S081 — Check LDAP signing on Domain Controllers
-
-- [ ] **🎯 DO THIS — Check LDAP signing on Domain Controllers** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Expected setting and client compatibility**
-
-DC only: Event Viewer → Applications and Services Logs → Directory Service. Look for event 2886 (server is not requiring signing) and 2889 (client performed unsigned bind). Also inspect GPMC → Domain Controllers OU GPO → Computer Configuration → Policies → Windows Settings → Security Settings → Local Policies → Security Options → Domain controller: LDAP server signing requirements.
-
-**Expected secure setting:** Require signing. In the policy this is Enabled / Require signing. Before enforcing it, identify every client generating unsigned-bind events and update its LDAP library/configuration.
-
-🟨 **FIX**
-
-1. Update or reconfigure the unsigned client to sign LDAP binds.
-2. In the winning DC GPO open Domain controller: LDAP server signing requirements → Enabled → Require signing.
-3. Run gpupdate /target:computer /force. Do not change this setting on a member server as a substitute for the DC policy.
-
-🟩 **VERIFY**
-
-Check the effective GPO and Directory Service events after client tests. Required LDAP clients bind successfully and no new unsigned-bind failures appear.
-
-<a id="s082"></a>
-### S082 — Check LDAP channel binding on Domain Controllers
-
-- [ ] **🎯 DO THIS — Check LDAP channel binding on Domain Controllers** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Read current value and inspect clients**
-
-DC only:
-
-~~~powershell
-Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Services\NTDS\Parameters' -Name LdapEnforceChannelBinding -ErrorAction SilentlyContinue
-~~~
-
-Check Directory Service events for channel-binding failures and identify LDAPS clients, TLS termination/proxy devices and certificate configuration.
-
-**Expected secure setting:** channel binding value 2 (Always) is strongest; value 1 (When supported) is the compatibility transition; 0 (Never) is weakest. Do not jump to 2 until all required LDAPS clients support CBT. If the value is absent, record the OS/version default rather than assuming a specific effective state.
-
-🟨 **FIX**
-
-1. Upgrade/reconfigure legacy LDAP clients and TLS proxies first.
-2. In the applicable DC policy/registry setting, set the README-required level. If explicitly required and all clients support it, set DWORD LdapEnforceChannelBinding=2 under the NTDS Parameters key.
-3. Export the key before changing it. Do not set 2 just to maximize hardening if a required application will fail.
-
-🟩 **VERIFY**
-
-Test each required LDAPS application with its real certificate and bind operation. Check Directory Service events for new channel-binding failures.
-
-<a id="s083"></a>
-### S083 — Check NTLM and LAN Manager restrictions
-
-- [ ] **🎯 DO THIS — Check NTLM and LAN Manager restrictions** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find current effective values**
-
-Open secpol.msc → Local Policies → Security Options. Inspect:
-- Network security: LAN Manager authentication level.
-- Network security: Do not store LAN Manager hash value on next password change.
-- Network security: Restrict NTLM: Audit Incoming NTLM Traffic / Audit NTLM authentication in this domain.
-Use gpresult /h C:\CP-Backup\ntlm.html to identify the winning GPO. Check Event Viewer → Applications and Services Logs → Microsoft → Windows → NTLM → Operational.
-
-**Expected secure baseline:** LAN Manager authentication level should be Send NTLMv2 response only. Refuse LM & NTLM (level 5) is stronger but can break legacy clients; test before applying. Do not store LM hash should be Enabled. Restrict NTLM should be audited first, then denied only after required clients/services have been migrated.
-
-🟨 **FIX**
-
-1. Set Send NTLMv2 response only in the winning policy if compatible.
-2. Enable Do not store LAN Manager hash value on next password change.
-3. Use NTLM audit policy to identify legacy use. Remove or migrate those dependencies before setting Deny all.
-4. Do not disable NTLM wholesale on a domain that still needs it for an approved application.
-
-🟩 **VERIFY**
-
-Run gpupdate /force; confirm effective policy with gpresult. Test domain logon, SMB, IIS and every required legacy application; check NTLM Operational for new failures.
-
-<a id="s084"></a>
-### S084 — Check Netlogon secure RPC / Zerologon protection
-
-- [ ] **🎯 DO THIS — Check Netlogon secure RPC / Zerologon protection** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Find it**
-
-DC only: Get-HotFix; inspect Netlogon event log and HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters for unsafe exceptions.
-
-🟨 **FIX — Do this**
-
-Install permitted security updates. Remove only a confirmed unsafe compatibility exception identified by README/vendor guidance. Do not disable Netlogon or invent registry values.
-
-🟩 **VERIFY — Prove it**
-
-Domain logon and secure-channel operations succeed; required updates are present.
-
-<a id="s085"></a>
-### S085 — Restrict DNS forwarders and recursion
-
-- [ ] **🎯 DO THIS — Restrict DNS forwarders and recursion** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Expected resolver configuration**
-
-~~~powershell
-Get-DnsServerForwarder | Format-List *
-Get-DnsServerRecursion | Format-List *
-Get-DnsServerSetting -All | Select ListeningIpAddress,EnableDnsSec
-~~~
-
-**Expected baseline:** forwarders should be exact approved internal/upstream resolver IPs; no unknown public or attacker-controlled IP. Recursion is enabled for the internal clients that require external resolution. A server exposed to untrusted networks must not provide open recursion to the Internet.
-
-🟨 **FIX**
-
-DNS Manager → server → Properties → Forwarders → Edit; remove the exact unapproved IP and add only approved resolvers. If recursion must be restricted, apply the appropriate DNS policy/firewall scope to trusted client subnets; do not simply turn recursion off on a domain DNS server.
-
-🟩 **VERIFY**
-
-From a domain client test Resolve-DnsName internal-host and Resolve-DnsName example.com -Server DNS_IP. Confirm both required internal and external resolution work and no unapproved forwarder remains.
-
-<a id="s086"></a>
-### S086 — Check DNS scavenging and stale records
-
-- [ ] **🎯 DO THIS — Check DNS scavenging and stale records** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Expected aging configuration**
-
-~~~powershell
-Get-DnsServerScavenging
-Get-DnsServerZoneAging -Name 'DOMAIN'
-Get-DnsServerResourceRecord -ZoneName 'DOMAIN' | Select HostName,RecordType,Timestamp,RecordData
-~~~
-
-**Expected baseline:** scavenging is not universally required. If DHCP clients dynamically register records, aging/scavenging may be enabled with a refresh + no-refresh interval long enough for client update behavior. Static DC, DNS, DHCP, file and application server records must be timestamp 0/static or otherwise excluded from scavenging. Never delete AD SRV records.
-
-🟨 **FIX**
-
-1. If stale dynamic records are confirmed, enable scavenging only after verifying DHCP DNS registration and static server records.
-2. DNS Manager → server Properties → Advanced → Enable automatic scavenging; set the README-approved interval. Zone Properties → Aging → enable aging only on the intended dynamic zone.
-3. Remove only a record whose hostname/IP is proven obsolete or planted. Do not bulk-delete timestamped records.
-
-🟩 **VERIFY**
-
-Check required A/PTR/SRV records and renew a test DHCP client lease. Confirm dynamic records refresh and static server records remain.
-
-<a id="s087"></a>
-### S087 — Enable DHCP audit logging
-
-- [ ] **🎯 DO THIS — Enable DHCP audit logging** Complete this check when it applies to the image README. Use the easiest method shown; a command alternative is optional, not a second fix.
-
-🟦 **CHECK — Expected audit log state**
-
-GUI: DHCP Manager → IPv4 → Properties → General/Advanced → Enable DHCP audit logging. PowerShell:
-
-~~~powershell
-Get-DhcpServerAuditLog
-Get-DhcpServerv4Scope
-Get-DhcpServerv4Lease -ScopeId SUBNET
-~~~
-
-**Expected baseline:** audit logging enabled for a DHCP server that is part of the assigned role; the log path should be the default DHCP audit directory or an approved protected directory. Log files should be writable by DHCP service/SYSTEM and administrators, not ordinary users. The server must retain adequate disk space.
-
-🟨 **FIX**
-
-DHCP Manager → server → Properties → Advanced → check Enable DHCP audit logging → Apply. If changing the path, choose a local protected directory and grant write only to SYSTEM/Administrators/DHCP service identity. Do not delete active leases or log history.
-
-🟩 **VERIFY**
-
-Generate a test lease renewal and confirm a new entry appears in the DHCP audit log. Confirm clients retain valid leases and options.
-
 <a id="s088"></a>
 ### S088 — Secure IIS and role-service dependencies before removing roles
 
@@ -1869,21 +1272,8 @@ Fix only exact remaining scoring finding. Reboot only if update/feature requires
 
 Scoring Report has no unexplained penalties; all required roles pass client tests; forensic answers are saved.
 
-## Role rules — read once
+## 4. Finish
 
-- Never disable AD DS, NTDS, KDC, Netlogon, DNS on a required DC, DFSR, RPC, Event Log, LanmanServer, W32Time, DHCP, IIS, SMB, WinRM or backup services when the README requires them.
-- Never remove built-in Administrator, Guest, krbtgt, computer objects, managed service accounts, SYSVOL/NETLOGON, ADMIN$, C$, IPC$, or required nested AD groups merely to shorten a list.
-- On a DC, edit domain password policy in the domain-root-linked account-policy GPO; edit DC audit/security policy in the GPO linked to the Domain Controllers OU.
-- For LDAP signing, channel binding, NTLM, SMB signing and TLS, identify legacy clients before enforcement. These settings can break required domain/application traffic.
-- A check is N/A only when the role/feature is genuinely absent. Do not install a server role just to complete a checklist item.
+After the shared baseline, open the matching role guide. Do not run DC-only AD/GPO/LDAP steps on a standalone/member server. Do not use local SAM procedures for domain users on a DC.
 
-## Official references
-
-- [Microsoft Security Compliance Toolkit](https://learn.microsoft.com/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10) — compare supported Server baselines; do not import a full baseline blindly.
-- [Windows Server 2016/2019/2022 security baselines](https://www.microsoft.com/en-us/download/details.aspx?id=55319).
-- [LDAP signing configuration](https://learn.microsoft.com/en-us/windows-server/identity/manage-ldap-signing-group-policy) — identify unsigned clients before requiring signing.
-- [System audit policy recommendations](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/audit-policy-recommendations).
-- [SMB security hardening](https://learn.microsoft.com/windows-server/storage/file-server/smb-security-hardening).
-- [Active Directory security best practices](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory).
-
-**Scoring note:** these are actionable checks for common and niche Windows Server weaknesses, not guaranteed scoring items. The active image README and Scoring Report decide what earns points.
+Scoring checks are not guaranteed points. The active image README and scoring report decide what earns credit.

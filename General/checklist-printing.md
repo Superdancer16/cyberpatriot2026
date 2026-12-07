@@ -7,7 +7,10 @@ The PDFs are black-and-white-friendly, **US Letter (8.5 x 11 in), portrait**. Pr
 | Platform | Printable PDF | Editable Markdown | Individual tasks | PDF pages |
 |---|---|---|---:|---:|
 | Windows 10 / 11 | [Print Windows checklist](../Windows/Checklists/windows-10-11-checklist.pdf) | [Track Windows completion](../Windows/Checklists/windows-10-11-checklist.md) | 175 | 8 |
-| Windows Server — State Round | [Legacy 246-item PDF — superseded](../Server/Checklists/windows-server-checklist.pdf) | [92-check categorized tracker](../Server/Checklists/windows-server-checklist.md) | 92 | — |
+| Windows Server — shared baseline | [Shared guide](../Server/windows-server.md) | [Shared tracker](../Server/Checklists/windows-server-common-checklist.md) | 63 | — |
+| Windows Server — Standalone | [Standalone guide](../Server/windows-server-standalone.md) | [Standalone tracker](../Server/Checklists/windows-server-standalone-checklist.md) | 12 + common | — |
+| Windows Server — Domain Member | [Member guide](../Server/windows-server-member.md) | [Member tracker](../Server/Checklists/windows-server-member-checklist.md) | 16 + common | — |
+| Windows Server — Domain Controller | [DC guide](../Server/windows-server-dc.md) | [DC tracker](../Server/Checklists/windows-server-dc-checklist.md) | 32 + common | — |
 | Debian 12 — State Round | [Legacy 39-task PDF — superseded](../Linux/Debian/Checklists/debian-checklist.pdf) | [Track Debian completion](../Linux/Debian/Checklists/debian-checklist.md) | 80 | — |
 | Cisco Packet Tracer / dCloud VM | [Print Cisco checklist](../Cisco/Checklists/cisco-packet-tracer-checklist.pdf) | [Track Packet Tracer completion](../Cisco/Checklists/cisco-packet-tracer-checklist.md) | 96 | 4 |
 
