@@ -26,9 +26,12 @@ Windows/
   forensics.md
   Checklists/   windows-10-11-checklist.md · windows-10-11-checklist.pdf
 Server/
-  windows-server.md
+  windows-server.md                    ← role identification + shared baseline
+  windows-server-standalone.md          ← workgroup server
+  windows-server-member.md              ← domain-joined member server
+  windows-server-dc.md                  ← Active Directory Domain Controller
   forensics.md
-  Checklists/   windows-server-checklist.md · windows-server-checklist.pdf
+  Checklists/   shared + standalone + member + DC Markdown trackers
 Cisco/
   packet-tracer.md · cisco-quiz.md
   Checklists/   cisco-packet-tracer-checklist.md · cisco-packet-tracer-checklist.pdf
