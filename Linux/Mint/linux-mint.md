@@ -29,7 +29,7 @@ sudo -v
 Confirm Mint version and Ubuntu base (for example Jammy or Noble), desktop and actual display manager. Keep a root-capable console open. Mint commonly uses LightDM; do not assume GDM.
 🟩 **VERIFY — Done:** correct release and admin recovery are known.
 
-> **🧭 Jump to a stage:** [Start](#d01) · [Accounts](#d03) · [Password policy](#d08) · [Software and media](#d14) · [Desktop security](#d19) · [Services and network](#d23) · [Permissions](#d25) · [Persistence](#d30) · [Logging and boot](#d35) · [Advanced checks](#d68) · [Final verification](#d80)
+> **🧭 Jump to a stage:** [Start](#d01) · [Accounts](#d03) · [Password policy](#d08) · [Software and media](#d14) · [Desktop security](#d19) · [Services and network](#d23) · [Permissions](#d25) · [Persistence](#d30) · [Logging and boot](#d35) · [Advanced checks](#d68) · [Final verification](#d80) · [Hands-on field cards](#field-cards)
 
 ## How to use this guide
 
@@ -1437,6 +1437,162 @@ Refresh score and list only unresolved D01–D38 issues. Retest required service
 Refresh the report; revisit only unresolved findings; test fresh authorized login, sudo, DNS/network, every README-required service and its real client transaction. Check systemctl --failed and unexpected listeners. Reboot only if required and permitted, then retest affected controls. Save forensic answers and keep credentials private.
 
 🟩 **VERIFY — Done:** no unexplained penalty or required-service failure remains. A score below 100 means investigate remaining evidence, not random hardening.
+<a id="field-cards"></a>
+## 🧰 Hands-on field cards — exact baselines and repairs
+
+Use these cards when the numbered checks identify a finding. Do not repeat a repair already completed.
+
+### FC1 — Sensitive permissions and writable parent directories
+
+- [ ] **🎯 DO THIS — Compare the critical paths with the expected values.**
+
+🟦 **CHECK**
+~~~bash
+sudo stat -c '%a %U:%G %n' /etc/passwd /etc/group /etc/shadow /etc/gshadow /etc/sudoers /etc/sudoers.d /root /tmp /var/tmp /dev/shm
+sudo getfacl -p /etc/shadow /etc/gshadow /etc/sudoers
+~~~
+
+| Path | Expected owner:group | Mode |
+|---|---|---:|
+| /etc/passwd, /etc/group | root:root | 644 |
+| /etc/shadow, /etc/gshadow | root:shadow | 640 (600 also safe) |
+| /etc/sudoers | root:root | 440 |
+| /etc/sudoers.d | root:root | 755 |
+| /root | root:root | 700 |
+| /tmp, /var/tmp, /dev/shm | root:root | 1777 |
+
+For every other suspicious file, run namei -l /PATH, getfacl -p /PATH and dpkg-query -S /PATH. A root-run script and every parent directory must not be writable by ordinary users. Group-writable application data may be legitimate.
+
+🟨 **FIX**
+
+Run only the command for the path whose mode/owner is actually wrong:
+~~~bash
+sudo chown root:root /etc/passwd /etc/group && sudo chmod 644 /etc/passwd /etc/group
+sudo chown root:shadow /etc/shadow /etc/gshadow && sudo chmod 640 /etc/shadow /etc/gshadow
+sudo chown root:root /etc/sudoers && sudo chmod 440 /etc/sudoers
+sudo chown root:root /etc/sudoers.d && sudo chmod 755 /etc/sudoers.d
+sudo chown root:root /root && sudo chmod 700 /root
+sudo chown root:root /tmp /var/tmp /dev/shm && sudo chmod 1777 /tmp /var/tmp /dev/shm
+~~~
+For one unauthorized named ACL: sudo setfacl -x u:BADUSER /PATH. For a root-owned file with an unauthorized write bit: sudo chmod o-w /PATH or sudo chmod g-w /PATH. Never use chmod -R on system directories.
+
+🟩 **VERIFY**
+
+Repeat stat/getfacl/namei; run sudo visudo -c; test login, sudo and the affected service.
+
+**↩️ UNDO:** restore the exact saved owner, mode and ACL if a legitimate service loses access.
+
+### FC2 — Firewall: choose the active manager and secure the default
+
+- [ ] **🎯 DO THIS — Identify the firewall manager before changing rules.**
+
+🟦 **CHECK**
+~~~bash
+systemctl is-active nftables ufw firewalld 2>/dev/null
+sudo nft list ruleset
+sudo ufw status verbose
+sudo iptables -S
+sudo ss -lntup
+~~~
+
+**Expected baseline:** one intended firewall manager controls filtering. A normal desktop denies unsolicited inbound traffic and allows outbound traffic. A server permits only README-required ports from required client networks. Preserve loopback and established/related traffic. Do not enable UFW on top of a custom nftables ruleset or flush active rules.
+
+⭐ **EASIEST WAY — Mint GUI:** Menu → Administration → Firewall Configuration (GUFW) → Unlock → Status ON → Incoming: Deny → Outgoing: Allow. Keep only README-required services in Rules.
+
+🟨 **FIX — UFW terminal alternative**
+
+Use only if UFW is already the selected manager. Add required management access before enabling:
+~~~bash
+sudo ufw allow from APPROVED_SUBNET to any port 22 proto tcp
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw enable
+sudo ufw status numbered
+~~~
+Run the SSH rule only when SSH is required. Add exact rules for other required services.
+
+If nftables is active, edit the existing /etc/nftables.conf. Keep loopback and established/related traffic; set input policy drop; allow only required ports from approved sources; allow outbound unless README says otherwise. Validate first with sudo nft -c -f /etc/nftables.conf, then apply with sudo nft -f /etc/nftables.conf. Do not start a second manager.
+
+🟩 **VERIFY**
+
+Run sudo ufw status verbose or sudo nft list ruleset. Test every required service from an approved client and confirm unrelated inbound ports are blocked. Confirm DNS and package updates still work.
+
+**↩️ UNDO:** use the VM console and restore the saved firewall config if a required connection fails.
+
+### FC3 — systemd units, timers, sockets and lingering
+
+- [ ] **🎯 DO THIS — Check every enabled activation path and its executable.**
+
+🟦 **CHECK**
+~~~bash
+systemd-delta
+systemctl list-unit-files --state=enabled
+systemctl list-timers --all
+systemctl list-sockets --all
+loginctl list-users
+sudo ls -la /var/lib/systemd/linger
+~~~
+
+For an unknown unit:
+~~~bash
+systemctl cat UNIT
+systemctl show UNIT -p FragmentPath,DropInPaths,ExecStart,ExecStartPre,User,EnvironmentFiles
+dpkg-query -S /PATH/TO/UNIT /PATH/TO/EXECUTABLE 2>/dev/null
+namei -l /PATH/TO/EXECUTABLE
+~~~
+
+**Expected baseline:** vendor units are package-owned under /lib/systemd/system or /usr/lib/systemd/system. Local units/drop-ins under /etc/systemd/system need a documented purpose. A root service must not execute a user-writable script or read a user-writable EnvironmentFile. User units under ~/.config/systemd/user are normal for desktop apps. Lingering is needed only for accounts whose user services must survive logout.
+
+Red flags: root ExecStart launches a shell/download from /tmp or /home; executable or parent is user-writable; unexplained local drop-in replaces vendor ExecStart; ordinary account has lingering without a required user service.
+
+🟨 **FIX**
+
+1. Save the unit text and hash the executable.
+2. Move only a confirmed malicious local drop-in to /root/cp-quarantine; run sudo systemctl daemon-reload.
+3. If the whole local unit is planted, move it out of /etc/systemd/system; run daemon-reload and sudo systemctl disable --now UNIT.
+4. For unauthorized lingering: sudo loginctl disable-linger USER.
+5. Never disable dbus, polkit, NetworkManager, systemd-logind, cron or package timers as blanket hardening.
+
+🟩 **VERIFY**
+
+Run systemctl cat UNIT, systemctl status UNIT, systemctl --failed and systemctl list-timers --all. Confirm required desktop, network, update and README services still work.
+
+**↩️ UNDO:** restore the saved unit/drop-in, run daemon-reload and re-enable only the previously enabled legitimate unit.
+
+### FC4 — Package integrity, APT hooks and diversions
+
+- [ ] **🎯 DO THIS — Verify package ownership and repository trust before repair.**
+
+🟦 **CHECK**
+~~~bash
+dpkg --audit
+dpkg -V
+dpkg-divert --list
+apt-cache policy PACKAGE
+dpkg-query -S /EXACT/FILE 2>/dev/null
+stat /EXACT/FILE
+sha256sum /EXACT/FILE
+sudo grep -RnsE 'Pre-Invoke|Post-Invoke|DPkg::|APT::' /etc/apt/apt.conf /etc/apt/apt.conf.d 2>/dev/null
+~~~
+
+**Expected baseline:** package files match dpkg metadata; repositories are signed and belong to the installed Mint/Ubuntu base or Debian 12 Bookworm/security. No unexplained APT hook or local package diversion. dpkg -V prints detected differences; no output means no differences detected by available package metadata, not proof that every file is safe. Locally created files under /etc, /usr/local and /opt may be legitimate.
+
+🟨 **FIX**
+
+1. Identify the owner with dpkg-query -S /EXACT/FILE.
+2. Confirm apt-cache policy PACKAGE points to the intended trusted signed repository. Never bypass signature errors or install an unknown .deb.
+3. Preserve the changed file, then reinstall only its owning package: sudo apt-get install --reinstall PACKAGE.
+4. If dpkg-divert lists the file, inspect the diversion before reinstalling; it may be a legitimate local replacement.
+5. Back up and edit only a confirmed unauthorized local APT hook in /etc/apt/apt.conf.d. Do not edit vendor maintainer scripts under /var/lib/dpkg/info without specific evidence.
+6. If an unowned file is confirmed planted, preserve its hash/evidence and move only that file to /root/cp-quarantine.
+
+🟩 **VERIFY**
+
+Run dpkg -V PACKAGE, dpkg --audit and apt-cache policy PACKAGE. Run apt update; it must complete without signature errors. Test the affected application/service.
+
+**↩️ UNDO:** restore saved local configuration if package reinstall replaced an intentional local edit; do not roll back unrelated packages.
+
+
 ## Research sources
 
 - [Public CyberPatriot Linux practice-image fixture](https://github.com/Ripper1004/CyberPatriot-Toolkit/blob/main/tests/linux/plant-vulns.sh) — explicitly plants a second UID-0 account, unauthorized sudo, SUID find, readable shadow, hosts redirect, cron persistence, sudo alias, SSH key, ld.so.preload, early PAM permit, sysctl overrides, LightDM/dconf, core dump and Firefox profile changes.
