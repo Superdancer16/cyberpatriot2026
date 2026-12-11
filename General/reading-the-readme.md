@@ -77,7 +77,7 @@ That is exactly what the scripts ask for when they start.
 
 <a id="topic-3"></a>
 ## After the README: the Forensics Questions
-Open each Forensics Question file and **answer them before fixing anything**. Fixing things can destroy evidence: deleting a user deletes the clue that was in their home folder. See [Forensics questions](forensics-workflows.md).
+Open every forensic-question file before related changes. **Answer straightforward questions early and preserve the evidence needed for unresolved questions before changing it.** Removing a user or their files, resetting a password, stopping a process, or clearing logs can destroy a clue. Use the [forensic question finder](forensics-workflows.md) to open the complete guide for your image.
 
 ---
 
