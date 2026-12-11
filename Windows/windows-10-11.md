@@ -136,7 +136,7 @@ More: [Windows forensics guide](forensics.md).
 > **↩️ Undo:** Reverse the most recent change using the recorded value or the procedure's backup. A VM snapshot rollback can discard later fixes; use it only within the rules and verify the resulting score again.
 
 > [!CAUTION]
-> **⚠️ Warnings:** Never use a guessed list of authorized users or bulk-delete files. See [Using the scripts safely](../General/script-safety.md) for the limits of external tools.
+> **⚠️ Warnings:** Never use a guessed list of authorized users or bulk-delete files. Use external tools only when the current round rules permit them.
 
 ---
 
@@ -1394,7 +1394,7 @@ Get-CimInstance Win32_NetworkAdapterConfiguration -Filter "IPEnabled=TRUE" | Sel
 
 ### 17. Critical services
 
-If the README says this computer runs a website, FTP or file shares, harden them instead of removing them. See the IIS/FTP sections of the [Windows Server checklist](../Server/windows-server.md#9-critical-server-roles-only-if-the-readme-lists-them). They work the same on Windows 10/11.
+If the README says this computer runs a website, FTP or file shares, harden them instead of removing them. The Server guide's [IIS checks](../Server/windows-server-standalone.md#s042) and [FTP check](../Server/windows-server-standalone.md#s046) provide detailed service-specific procedures. Use those sections with this workstation guide's account, policy and firewall instructions.
 
 ---
 

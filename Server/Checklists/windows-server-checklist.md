@@ -1,16 +1,25 @@
-# Windows Server — choose one four-hour route
+# Windows Server — choose one complete checklist
 
-Start with [Windows Server identification and the shared guide](../windows-server.md). Complete preparation **S001–S005**, identify the actual role, then follow **one** role guide's timed route. Keep its tracker and the [shared tracker](windows-server-common-checklist.md) open together.
+Start with [Windows Server — beginning and identification](../windows-server.md). Complete **S001–S002** there, then open **one complete role guide and its matching checklist**. All remaining preparation, hardening, required-service checks and final verification are inside that guide. You do not need a second shared tracker.
 
-| Result | Detailed guide | Role tracker |
+| Identification result | Complete guide | Complete checklist |
 |---|---|---|
-| ProductType 3; DomainRole 2; PartOfDomain False | [Standalone / workgroup](../windows-server-standalone.md) | [12 role cards](windows-server-standalone-checklist.md) |
-| ProductType 3; DomainRole 3; PartOfDomain True | [Domain Member](../windows-server-member.md) | [16 role cards](windows-server-member-checklist.md) |
-| ProductType 2; DomainRole 4 or 5 | [Domain Controller](../windows-server-dc.md) | [27 role cards](windows-server-dc-checklist.md) |
+| ProductType **3** · DomainRole **2** · PartOfDomain **False** | [Standalone / workgroup](../windows-server-standalone.md) | [73 reference cards](windows-server-standalone-checklist.md) |
+| ProductType **3** · DomainRole **3** · PartOfDomain **True** | [Domain Member](../windows-server-member.md) | [77 reference cards](windows-server-member-checklist.md) |
+| ProductType **2** · DomainRole **4 or 5** · PartOfDomain **True** | [Domain Controller](../windows-server-dc.md) | [88 reference cards](windows-server-dc-checklist.md) |
 
-The shared **63 cards** include conditional IIS/FTP/DNS/DHCP/SMB and advanced checks. Use the applicable ones **inside the same four hours**; do not finish all shared cards and then start another full role pass. All three routes reserve **3:30–4:00** for final verification, necessary restart and recovery.
+## How to use the chosen checklist
 
-Check **verified / N/A with reason / unresolved with reason**, and record actual score changes. A missing required service is unresolved. Keep passwords out of the tracker. The active image README decides accounts, services and exact requirements.
+1. Keep the chosen guide and its one checklist open. Follow the guide's timed route from its beginning; **do not restart the four-hour clock** after identification.
+2. Follow **🟦 CHECK → 🟨 FIX → 🟩 VERIFY** for each applicable card. Use **↩️ UNDO / RECOVERY** if a change breaks required behavior.
+3. Mark **verified**, **N/A + reason**, or **unresolved + reason**. An absent, unneeded service is N/A; a missing or failing required service is unresolved.
+4. Record actual score changes and verification evidence. A checklist card is not a guaranteed scoring item, and an unchanged score is not a service test.
+5. At **3:30**, stop optional work. Every guide reserves **3:30–4:00** for final verification, a necessary restart, fresh logins, required-service tests and recovery.
+
+The role checklists include all common and role-specific cards after identification, including conditional IIS/FTP/DNS/DHCP/SMB modules and optional checks. Use only the modules that apply inside the same four hours. The active image README decides accounts, services and exact requirements.
 
 **Image:** __________ **Version/build:** __________ **Core/Desktop:** __________
-**DomainRole / chosen route:** __________ **Starting score/time:** __________
+
+**DomainRole / selected guide:** __________ **Starting score/time:** __________
+
+Keep passwords out of the tracker. Use a private copy for competition details; leave the repository templates blank. The optional [two-card beginning tracker](windows-server-common-checklist.md) is only for S001–S002 and ends at identification.
