@@ -10,7 +10,7 @@
 | Image / activity | Complete handbook | Searchable forensics | Printable checklist |
 |---|---|---|---|
 | 🪟 **Windows 10 / 11** | [Windows workstation](Windows/windows-10-11.md) | [Windows forensics](Windows/forensics.md) | [Checklist PDF](Windows/Checklists/windows-10-11-checklist.pdf) |
-| 🖥️ **Windows Server / AD** | [Server identification and shared baseline](Server/windows-server.md) · [Standalone](Server/windows-server-standalone.md) · [Domain Member](Server/windows-server-member.md) · [Domain Controller](Server/windows-server-dc.md) | [Server forensics](Server/forensics.md) | [Choose server-type tracker](Server/Checklists/windows-server-checklist.md) |
+| 🖥️ **Windows Server / AD** | [Start here: identify server + four-hour route](Server/windows-server.md) · [Standalone](Server/windows-server-standalone.md) · [Domain Member](Server/windows-server-member.md) · [Domain Controller](Server/windows-server-dc.md) | [Server forensics](Server/forensics.md) | [Choose one timed server tracker](Server/Checklists/windows-server-checklist.md) |
 | 🌐 **Cisco dCloud Packet Tracer / quiz** | [VM launch, configuration and submission guide](Cisco/packet-tracer.md) · [Networking quiz](Cisco/cisco-quiz.md) | Use activity tasks / topology first | [Cisco checklist PDF](Cisco/Checklists/cisco-packet-tracer-checklist.pdf) |
 | 🐧 **Debian 12 — State Round** | [Ordered fix-and-verify guide](Linux/Debian/debian.md) | [Linux forensics](Linux/forensics.md) | [80-check categorized tracker](Linux/Debian/Checklists/debian-checklist.md) |
 | 🌿 **Linux Mint** | [Categorized 80-check step-by-step guide](Linux/Mint/linux-mint.md) | [Linux forensics](Linux/forensics.md) | [60-task Markdown tracker](Linux/Mint/Checklists/linux-mint-checklist.md) |
@@ -26,10 +26,10 @@ Windows/
   forensics.md
   Checklists/   windows-10-11-checklist.md · windows-10-11-checklist.pdf
 Server/
-  windows-server.md                    ← role identification + shared baseline
-  windows-server-standalone.md          ← workgroup server
-  windows-server-member.md              ← domain-joined member server
-  windows-server-dc.md                  ← Active Directory Domain Controller
+  windows-server.md                    ← role identification + shared four-hour reference
+  windows-server-standalone.md          ← standalone four-hour route + local-account policy
+  windows-server-member.md              ← member four-hour route + domain policy/trust
+  windows-server-dc.md                  ← DC four-hour route + AD/DNS/GPO procedures
   forensics.md
   Checklists/   shared + standalone + member + DC Markdown trackers
 Cisco/
