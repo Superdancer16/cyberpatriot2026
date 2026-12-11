@@ -28,7 +28,7 @@ Use the [four-hour tracker](Checklists/linux-mint-checklist.md). These instructi
 - A `#` at the start of a configuration line makes it a comment; a required setting must not start with `#`. Edit existing active settings instead of repeatedly appending duplicates.
 - Run each **CHECK** first. Run **FIX** only for a mismatch. Run its **VERIFY** before continuing. `grep` with no matches is often normal; a missing file for an absent optional app is N/A.
 - Before editing an existing file, preserve it outside the active configuration directory: `sudo cp -an --parents /exact/path /root/cp-backup/`. Restore that one file with `sudo cp -a /root/cp-backup/exact/path /exact/path`, then validate/reload the affected service. `-n` preserves the first copy; do not overwrite it on a later pass.
-- Keep credentials, private keys, forensic answers and image-specific results off GitHub. Use only resources allowed by the current round rules. Detailed forensics remain in [the separate Linux guide](../forensics.md).
+- Keep credentials, private keys, forensic answers and image-specific results off GitHub. Use only resources allowed by the current round rules. Detailed investigation and answer steps are in [the complete Mint forensics guide](forensics.md).
 
 **Baseline rule:** README values take priority. Keep a stronger existing compatible setting when the README does not require a different value; the worked examples fill missing/weak policy rather than lowering a correct setting.
 

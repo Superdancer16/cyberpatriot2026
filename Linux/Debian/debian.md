@@ -44,7 +44,7 @@ Open the README on the VM desktop. Write down these five things before changing 
 | Required services | Service, port, allowed clients, and one way to test it |
 | Prohibited content | Software, games, media and other banned files |
 
-Record the starting score and report time. Open any forensic questions before removing accounts/files; preserve their required evidence or finish those questions using the [separate Linux guide](../forensics.md). Continue here for hardening. Do not post image passwords or evidence in this repository.
+Record the starting score and report time. Open any forensic questions before removing accounts/files; preserve their required evidence or finish those questions using the [complete Debian forensics guide](forensics.md). Continue here for hardening. Do not post image passwords or evidence in this repository.
 
 **Done:** you can decide whether each user, service and file is allowed using that list.
 
@@ -2394,4 +2394,4 @@ The D11 sequence is an adaptation for the stated local Debian stack. It is not a
 
 </details>
 
-[Repository index](../../README.md) · [Linux forensics](../forensics.md) · [Current checklist](Checklists/debian-checklist.md)
+[Repository index](../../README.md) · [Debian forensics](forensics.md) · [Current checklist](Checklists/debian-checklist.md)

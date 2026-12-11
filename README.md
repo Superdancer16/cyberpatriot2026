@@ -10,14 +10,16 @@
 | Image / activity | Complete handbook | Searchable forensics | Printable checklist |
 |---|---|---|---|
 | 🪟 **Windows 10 / 11** | [Windows workstation](Windows/windows-10-11.md) | [Windows forensics](Windows/forensics.md) | [Checklist PDF](Windows/Checklists/windows-10-11-checklist.pdf) |
-| 🖥️ **Windows Server / AD** | [Start here: README + identification only](Server/windows-server.md) → choose a complete guide: [Standalone](Server/windows-server-standalone.md) · [Domain Member](Server/windows-server-member.md) · [Domain Controller](Server/windows-server-dc.md) | [Server forensics](Server/forensics.md) | [Choose one complete server tracker](Server/Checklists/windows-server-checklist.md) |
+| 🖥️ **Windows Server / AD** | [Start here: README + identification only](Server/windows-server.md) → choose a complete guide: [Standalone](Server/windows-server-standalone.md) · [Domain Member](Server/windows-server-member.md) · [Domain Controller](Server/windows-server-dc.md) | [Complete Server forensics](Server/forensics.md) | [Choose one complete server tracker](Server/Checklists/windows-server-checklist.md) |
 | 🌐 **Cisco dCloud Packet Tracer / quiz** | [VM launch, configuration and submission guide](Cisco/packet-tracer.md) · [Networking quiz](Cisco/cisco-quiz.md) | Use activity tasks / topology first | [Cisco checklist PDF](Cisco/Checklists/cisco-packet-tracer-checklist.pdf) |
-| 🐧 **Debian 12 — State Round** | [Beginner guide with a four-hour route](Linux/Debian/debian.md) | [Linux forensics](Linux/forensics.md) | [Timed tracker and optional checks](Linux/Debian/Checklists/debian-checklist.md) |
-| 🌿 **Linux Mint** | [Beginner guide with a four-hour route](Linux/Mint/linux-mint.md) | [Linux forensics](Linux/forensics.md) | [Timed tracker and optional checks](Linux/Mint/Checklists/linux-mint-checklist.md) |
+| 🐧 **Debian 12 — State Round** | [Beginner guide with a four-hour route](Linux/Debian/debian.md) | [Complete Debian forensics](Linux/Debian/forensics.md) | [Timed tracker and optional checks](Linux/Debian/Checklists/debian-checklist.md) |
+| 🌿 **Linux Mint** | [Beginner guide with a four-hour route](Linux/Mint/linux-mint.md) | [Complete Mint forensics](Linux/Mint/forensics.md) | [Timed tracker and optional checks](Linux/Mint/Checklists/linux-mint-checklist.md) |
 | 🟠 **Ubuntu** | [Ubuntu handbook](Linux/Ubuntu/ubuntu.md) | [Linux forensics](Linux/forensics.md) | Manual reference only |
 | 🐡 **FreeBSD** | [FreeBSD handbook](Misc/FreeBSD/freebsd.md) | [BSD-specific forensic quick reference](General/forensics-workflows.md#freebsd-quick-reference) | FreeBSD commands differ from Linux |
 
 **For a four-hour Linux session:** open your distribution's guide and follow its timed route. Each guide separates the main pass from checks for specific server roles and advanced findings. Use the matching Markdown tracker; the old Debian checklist PDF is superseded. The image README determines which settings and services apply, and only its Scoring Report confirms points.
+
+**For forensic questions:** open the complete Server, Debian or Mint guide above and use its question finder. Follow **🟦 CHECK → 🟨 INVESTIGATE → 🟩 VERIFY → ✍️ RECORD ANSWER** for the relevant clue. Each guide includes evidence handling, exact commands, output interpretation and answer submission; optional advanced topics are lookups, not a mandatory pass.
 
 ## 🗂️ Repository layout
 
@@ -38,11 +40,13 @@ Cisco/
   packet-tracer.md · cisco-quiz.md
   Checklists/   cisco-packet-tracer-checklist.md · cisco-packet-tracer-checklist.pdf
 Linux/
-  forensics.md
+  forensics.md                         ← choose the complete Debian or Mint forensic guide
   Debian/
-    debian.md
+    debian.md · forensics.md
     Checklists/ debian-checklist.md · debian-checklist.pdf
-  Mint/         linux-mint.md
+  Mint/
+    linux-mint.md · forensics.md
+    Checklists/ linux-mint-checklist.md
   Ubuntu/       ubuntu.md
 General/                             ← Cross-platform study, safety and reference
   what-is-cyberpatriot.md · reading-the-readme.md
@@ -56,7 +60,7 @@ Misc/
 
 - **Getting started:** [What is CyberPatriot?](General/what-is-cyberpatriot.md) · [How to read the image README](General/reading-the-readme.md) · [Round game plan](General/round-game-plan.md)
 - **Common reference:** [Security glossary](General/glossary.md) · [Things that lose points](General/things-that-lose-points.md)
-- **Evidence and questions:** [Cross-platform forensics workflows](General/forensics-workflows.md) — safe preservation, hashes, logs, process correlation and FreeBSD-specific commands
+- **Evidence and questions:** [Forensic question finder](General/forensics-workflows.md) → complete [Server](Server/forensics.md), [Debian](Linux/Debian/forensics.md), or [Mint](Linux/Mint/forensics.md) instructions for preserving evidence, investigating clues and recording exact answers; the hub also retains a FreeBSD quick reference.
 - **Printing:** [Printable checklist instructions](General/checklist-printing.md) — how to track progress on paper and in Markdown
 
 ## 📝 Editable checklist trackers
