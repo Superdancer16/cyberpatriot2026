@@ -1,98 +1,153 @@
-# Domain Member Server — four-hour tracker
+# Domain Member Server — complete four-hour tracker
 
-Use this beside the [member-server guide and timed route](../windows-server-member.md#member-four-hour-route). Shared and member tasks fit in **one four-hour run**. Follow the linked shared cards when the route calls for them; do not finish the entire shared guide before starting member work.
+Use with the [complete member-server guide](../windows-server-member.md#member-four-hour-route). This is the single tracker for **all 77 member tasks**, including preparation, updates, accounts, policy, protection, installed roles, firewall and final verification. Mark an optional card N/A when its feature is absent/unneeded; do not perform every optional change to fill boxes.
 
-**Image / Server release:** ____________________ **Computer / domain:** ____________________
+**Image / release / build:** ____________________ **Computer / domain:** ____________________
 
-**Start time / starting score:** ____________________ **Finish deadline:** ____________________
+**Role:** ProductType **3** · DomainRole **3** · PartOfDomain **True**
 
-**Approved local recovery admin verified:** ____________________ **Required roles:** ____________________
+**Start time / score:** ____________________ **3:30 verification start:** ____________________ **4:00 deadline:** ____________________
 
-Use **V = verified**, **N/A = does not apply, with reason**, **B = blocked, with exact cause**. Record **original value → change → result** and any score change. A configured checkbox is not a completed client test. Keep passwords out of this sheet.
+**Approved local recovery administrator / console test:** ____________________ **Protected backup path:** ____________________
 
-## 0:00–0:10 — Prepare and preserve access
+**README users/admins, protected credentials and required roles:** ____________________
 
-- [ ] **S001–S005** — [README, OS/role, elevated shell, backups, required services and starting status](../windows-server.md#s001). **State / notes:** ____________________
-- [ ] Confirm **ProductType 3, DomainRole 3, PartOfDomain True**; use another role guide if these do not match.
-- [ ] Record approved local vs domain users separately; preserve required service/task identities.
-- [ ] Keep console access and an existing approved local recovery administrator; test elevation before removing access.
-- [ ] Record one working transaction for each required role and preserve information needed for the existing questions.
+**Legend:** 🟦 CHECK → 🟨 FIX only a mismatch → 🟩 VERIFY the actual setting and required task → ↩️ UNDO / RECOVERY for a failed change. Tick a task only after verification; write **OK/no change**, **fixed**, **N/A + reason**, or **blocked + exact error**. Record passwords nowhere on this sheet. Δ is the observed score change, not a promised point value.
 
-## 0:10–0:50 — Start updates, check domain health, fix access
+The first ten minutes include initial README/role identification already completed. Follow this guide's timed sequence; every task link below stays in the member guide.
 
-- [ ] **S031–S032** — [Start approved security updates and check update policy](../windows-server.md#s031). **State / reboot needed:** ____________________
-- [ ] **MB001** — [Member identity and secure-channel TEST](../windows-server-member.md#mb001). **True / exact error:** ____________________
-- [ ] **MB002** — [Internal AD DNS, correct adapter, and DC locator SRV lookup](../windows-server-member.md#mb002). **Old → intended DNS / result:** ____________________
-- [ ] **MB005** — [Domain time hierarchy](../windows-server-member.md#mb005). **Type / actual source / last sync:** ____________________
-- [ ] **MB003** — [Applied policy and exact winning GPO](../windows-server-member.md#mb003). **GPO GUID / setting / authorized scope:** ____________________
-- [ ] **S006** — [Classify local users/dependencies; enable or create only explicitly required local humans](../windows-server-member.md#s006). **State / findings:** ____________________
-- [ ] **S007** — [Disable one confirmed unauthorized local user](../windows-server-member.md#s007). **Identity / previous status / result / score Δ:** ____________________
-- [ ] **S008 + MB004** — [Local Administrators](../windows-server-member.md#s008) and [domain groups granting access](../windows-server-member.md#mb004). **Exact membership / GPO source / result / score Δ:** ____________________
-- [ ] **S009** — [Remote Desktop Users and Backup Operators](../windows-server-member.md#s009). **Exact change / required RDP or backup result:** ____________________
-- [ ] **S010** — [Guest RID -501 and Administrator RID -500](../windows-server-member.md#s010). **Actual names / status / recovery login result:** ____________________
-- [ ] **S020** — [Required LOCAL password changes through masked input](../windows-server-member.md#s020). **Account / fresh login result; no password:** ____________________
+## 0:00–0:10 — Preparation and recovery
 
-**Stop condition:** a broken trust test is not permission to repair or rejoin the domain. Check DNS, time, DC reachability, and authorized computer-account scope first. Domain-user changes belong to the authorized AD workflow.
+Complete these three cards before the member diagnostic setup; S004 initializes `$CPBackup`. Preserve existing question evidence before removals.
 
-## 0:50–1:30 — Effective local policy and login tests
+- [ ] **S003** — [Keep a working administrator and console](../windows-server-member.md#s003). **Status / evidence / time / Δ:** ____________________
+- [ ] **S004** — [Save protected, non-overwriting backups](../windows-server-member.md#s004). **Status / evidence / time / Δ:** ____________________
+- [ ] **S005** — [Record required roles and working client tests](../windows-server-member.md#s005). **Status / evidence / time / Δ:** ____________________
 
-Use the README values first. If silent, the guide's worked example is **length 14, history 24, max age 90 days, min age 1 day, complexity enabled, reversible encryption disabled; lockout 10 attempts / 15-minute duration / 15-minute reset**. Keep stronger compatible existing policy. These are examples, not promised scorer thresholds.
+## 0:10–0:50 — Updates, domain health and local access
 
-- [ ] **S016** — [LOCAL password policy](../windows-server-member.md#s016). **Old → intended values / owning policy / persists after refresh:** ____________________
-- [ ] **S019** — [LOCAL lockout policy](../windows-server-member.md#s019). **Threshold / duration / reset / persists:** ____________________
-- [ ] **S022** — [Advanced audit subcategories and override setting](../windows-server-member.md#s022). **Effective result / recent legitimate Security event:** ____________________
-- [ ] **S024** — [User Rights Assignment](../windows-server-member.md#s024). **Exact right / old principals → approved principals / functional result:** ____________________
-- [ ] **S025** — [Security options and winning GPO](../windows-server-member.md#s025). **Exact setting / old → new / functional result / pending restart or idle test:** ____________________
-- [ ] **S021** — [UAC and secure elevation](../windows-server.md#s021). **State / elevation result:** ____________________
-- [ ] Refresh computer policy after an authorized change; confirm no removed access reappears through Restricted Groups or preferences.
-- [ ] Test a fresh approved ordinary-user login and intended administrator elevation. Keep the recovery session open; do not force an account lockout to test policy.
+- [ ] **S031** — [Start trusted Windows security updates early](../windows-server-member.md#s031). **Status / evidence / time / Δ:** ____________________
+- [ ] **MB001** — [Verify domain membership and test the secure channel](../windows-server-member.md#mb001). **Status / evidence / time / Δ:** ____________________
+- [ ] **MB002** — [Use the correct internal AD DNS servers](../windows-server-member.md#mb002). **Status / evidence / time / Δ:** ____________________
+- [ ] **MB005** — [Keep member-server time on the domain hierarchy](../windows-server-member.md#mb005). **Status / evidence / time / Δ:** ____________________
+- [ ] **MB003** — [Find the winning GPO before correcting a managed setting](../windows-server-member.md#mb003). **Status / evidence / time / Δ:** ____________________
+- [ ] **S032** — [Keep automatic updates configured](../windows-server-member.md#s032). **Status / evidence / time / Δ:** ____________________
+- [ ] **S006** — [Inventory local users without confusing them with AD users](../windows-server-member.md#s006). **Status / evidence / time / Δ:** ____________________
+- [ ] **S007** — [Disable one confirmed unauthorized local user](../windows-server-member.md#s007). **Status / evidence / time / Δ:** ____________________
+- [ ] **MB004** — [Check domain groups that grant local administrator access](../windows-server-member.md#mb004). **Status / evidence / time / Δ:** ____________________
+- [ ] **S008** — [Correct local Administrators membership](../windows-server-member.md#s008). **Status / evidence / time / Δ:** ____________________
+- [ ] **S009** — [Review Remote Desktop Users and Backup Operators](../windows-server-member.md#s009). **Status / evidence / time / Δ:** ____________________
+- [ ] **S010** — [Identify renamed Guest and Administrator by SID](../windows-server-member.md#s010). **Status / evidence / time / Δ:** ____________________
 
-## 1:30–1:55 — Protection and prohibited items
+## 0:50–1:30 — Effective policy, passwords and auditing
 
-- [ ] **S027–S030** — [Protection provider, real-time settings, exclusions, signatures, scan](../windows-server.md#s027). **State / detections / required-app test:** ____________________
-- [ ] **S059–S064** — [Confirmed prohibited software/media](../windows-server.md#s059). **Exact item / action / result / score Δ:** ____________________
+Actual requirements take priority. Worked example: **14 / 24 / 90 days / 1 day / complexity on / reversible off**, lockout **10 attempts / 15 minutes / 15 minutes**. Keep stronger compatible settings.
 
-## 1:55–2:40 — Only installed, required roles
+- [ ] **S016** — [Local password policy: exact GUI path and values](../windows-server-member.md#s016). **Status / evidence / time / Δ:** ____________________
+- [ ] **S020** — [Change only the required account passwords, using a masked prompt](../windows-server-member.md#s020). **Status / evidence / time / Δ:** ____________________
+- [ ] **S019** — [Local lockout policy: keep threshold, duration, and reset consistent](../windows-server-member.md#s019). **Status / evidence / time / Δ:** ____________________
+- [ ] **S022** — [Enable useful advanced auditing and prove an event appears](../windows-server-member.md#s022). **Status / evidence / time / Δ:** ____________________
+- [ ] **S024** — [Correct User Rights Assignment without breaking logons or services](../windows-server-member.md#s024). **Status / evidence / time / Δ:** ____________________
+- [ ] **S025** — [Set useful security options and verify their owner](../windows-server-member.md#s025). **Status / evidence / time / Δ:** ____________________
+- [ ] **S021** — [Enable UAC and secure elevation](../windows-server-member.md#s021). **Status / evidence / time / Δ:** ____________________
 
-Use the [member role-selection table](../windows-server-member.md#member-role-modules). Mark unneeded roles N/A. Preserve domain groups, service credentials, authentication paths, and application dependencies.
+## 1:30–1:55 — Protection and prohibited software/files
 
-| Required role | Linked cards | State / original value → change | Real ordinary-client transaction and result |
-| --- | --- | --- | --- |
-| SMB file sharing | [S054–S058](../windows-server.md#s054) | ____________________ | ____________________ |
-| IIS web application | [S042–S045](../windows-server.md#s042), [S088](../windows-server.md#s088) | ____________________ | ____________________ |
-| FTP | [S046](../windows-server.md#s046) | ____________________ | ____________________ |
-| DNS server | [S047–S049](../windows-server.md#s047) | ____________________ | ____________________ |
-| DHCP server | [S050–S051](../windows-server.md#s050) | ____________________ | ____________________ |
-| Required backup/printing/other service | [S037–S041](../windows-server.md#s037), [S068](../windows-server.md#s068) | ____________________ | ____________________ |
+- [ ] **S027** — [Confirm the intended antivirus is active](../windows-server-member.md#s027). **Status / evidence / time / Δ:** ____________________
+- [ ] **S028** — [Enable Defender real-time, cloud and unwanted-app protection](../windows-server-member.md#s028). **Status / evidence / time / Δ:** ____________________
+- [ ] **S029** — [Remove an unauthorized Defender exclusion](../windows-server-member.md#s029). **Status / evidence / time / Δ:** ____________________
+- [ ] **S030** — [Update definitions and finish a quick scan](../windows-server-member.md#s030). **Status / evidence / time / Δ:** ____________________
+- [ ] **S059** — [Uninstall a prohibited application](../windows-server-member.md#s059). **Status / evidence / time / Δ:** ____________________
+- [ ] **S060** — [Remove games/launchers without deleting system components](../windows-server-member.md#s060). **Status / evidence / time / Δ:** ____________________
+- [ ] **S061** — [Find and remove prohibited audio](../windows-server-member.md#s061). **Status / evidence / time / Δ:** ____________________
+- [ ] **S062** — [Find and remove prohibited video or media archives](../windows-server-member.md#s062). **Status / evidence / time / Δ:** ____________________
+- [ ] **S063** — [Identify prohibited portable tools and archives](../windows-server-member.md#s063). **Status / evidence / time / Δ:** ____________________
+- [ ] **S064** — [Remove unauthorized torrent or remote-control software](../windows-server-member.md#s064). **Status / evidence / time / Δ:** ____________________
+- [ ] **S065** — [Fix browser policies, extensions and protection](../windows-server-member.md#s065). **Status / evidence / time / Δ:** ____________________
 
-## 2:40–3:05 — Firewall and required remote management
+## 1:55–2:40 — Required services, shares and installed roles
 
-- [ ] **S033–S036** — [Firewall profiles/rules, required RDP, required WinRM](../windows-server.md#s033). **Exact rule or setting / old → new / client result:** ____________________
-- [ ] **S091** — [IPv6 firewall parity](../windows-server.md#s091). **State / required client result:** ____________________
-- [ ] Recheck **S009** membership and **S024** Allow/Deny rights if required remote login fails. Preserve console recovery and domain DNS/authentication access.
+Use the [installed-role selector](../windows-server-member.md#member-role-modules). Mark absent/unneeded roles N/A. Preserve domain/service identities and record a real ordinary-client transaction for each required role.
 
-## 3:05–3:30 — Targeted persistence and required extras
+- [ ] **S037** — [Identify a service before changing it](../windows-server-member.md#s037). **Status / evidence / time / Δ:** ____________________
+- [ ] **S038** — [Stop and disable one confirmed unauthorized service](../windows-server-member.md#s038). **Status / evidence / time / Δ:** ____________________
+- [ ] **S039** — [Decide whether printing is needed; protect driver installation](../windows-server-member.md#s039). **Status / evidence / time / Δ:** ____________________
+- [ ] **S040** — [Match installed roles/features to the README](../windows-server-member.md#s040). **Status / evidence / time / Δ:** ____________________
+- [ ] **S041** — [Remove only a prohibited feature after a preview](../windows-server-member.md#s041). **Status / evidence / time / Δ:** ____________________
+- [ ] **S042** — [Keep the right website, binding and authentication](../windows-server-member.md#s042). **Status / evidence / time / Δ:** ____________________
+- [ ] **S043** — [Disable unwanted directory listings and WebDAV](../windows-server-member.md#s043). **Status / evidence / time / Δ:** ____________________
+- [ ] **S044** — [Set a suitable app-pool identity and folder permissions](../windows-server-member.md#s044). **Status / evidence / time / Δ:** ____________________
+- [ ] **S045** — [Enable useful IIS logs and inspect web content](../windows-server-member.md#s045). **Status / evidence / time / Δ:** ____________________
+- [ ] **S046** — [Secure required FTP and test its data connection](../windows-server-member.md#s046). **Status / evidence / time / Δ:** ____________________
+- [ ] **S047** — [Correct DNS records/forwarders without breaking AD DNS](../windows-server-member.md#s047). **Status / evidence / time / Δ:** ____________________
+- [ ] **S048** — [Restrict conventional DNS zone transfers](../windows-server-member.md#s048). **Status / evidence / time / Δ:** ____________________
+- [ ] **S049** — [Set the correct dynamic-update mode for this zone type](../windows-server-member.md#s049). **Status / evidence / time / Δ:** ____________________
+- [ ] **S050** — [Correct DHCP scope options and preserve reservations](../windows-server-member.md#s050). **Status / evidence / time / Δ:** ____________________
+- [ ] **S051** — [Check DHCP authorization only in an AD environment](../windows-server-member.md#s051). **Status / evidence / time / Δ:** ____________________
+- [ ] **S054** — [Keep required shares and reject unintended guest access](../windows-server-member.md#s054). **Status / evidence / time / Δ:** ____________________
+- [ ] **S055** — [Give each share only its required users and access](../windows-server-member.md#s055). **Status / evidence / time / Δ:** ____________________
+- [ ] **S056** — [Correct NTFS permissions on the actual share folder](../windows-server-member.md#s056). **Status / evidence / time / Δ:** ____________________
+- [ ] **S057** — [Require SMB signing in the required direction](../windows-server-member.md#s057). **Status / evidence / time / Δ:** ____________________
+- [ ] **S058** — [Disable SMB1 while retaining SMB2/3](../windows-server-member.md#s058). **Status / evidence / time / Δ:** ____________________
+- [ ] **S088** — [Recheck application dependencies before removing a role](../windows-server-member.md#s088). **Status / evidence / time / Δ:** ____________________
+- [ ] **S089** — [Correct the service certificate and its private-key access](../windows-server-member.md#s089). **Status / evidence / time / Δ:** ____________________
+- [ ] **S090** — [Disable a legacy TLS protocol only after client compatibility is known](../windows-server-member.md#s090). **Status / evidence / time / Δ:** ____________________
 
-- [ ] **S065–S072** — [Browser/startup/task/service checks and listeners](../windows-server.md#s065). **Exact suspicious item / approved action / result:** ____________________
-- [ ] **S073–S074** — [Required logging and retention](../windows-server.md#s073). **State / event evidence:** ____________________
-- [ ] **S075–S080** — [README-specific network/desktop restrictions](../windows-server.md#s075). **Applies / exact setting / result:** ____________________
+## 2:40–3:05 — Firewall and approved remote access
 
-Move past optional checks that consume about five minutes without a clear finding. Do not interrupt a required service to complete an unrelated optional checkbox.
+- [ ] **S033** — [Enable all firewall profiles without losing required traffic](../windows-server-member.md#s033). **Status / evidence / time / Δ:** ____________________
+- [ ] **S034** — [Remove one unauthorized firewall exposure](../windows-server-member.md#s034). **Status / evidence / time / Δ:** ____________________
+- [ ] **S035** — [Set RDP access and require NLA when RDP is needed](../windows-server-member.md#s035). **Status / evidence / time / Δ:** ____________________
+- [ ] **S036** — [Secure WinRM without breaking required management](../windows-server-member.md#s036). **Status / evidence / time / Δ:** ____________________
+- [ ] **S091** — [Apply the same firewall intent to IPv6](../windows-server-member.md#s091). **Status / evidence / time / Δ:** ____________________
 
-## 3:30–4:00 — Stop optional work and prove the final state
+## 3:05–3:30 — Targeted persistence, logging and session settings
 
-- [ ] **S092** — [Shared final login, update/reboot, service, and score verification](../windows-server.md#s092).
-- [ ] [Member final health pass](../windows-server-member.md#member-final): correct member identity, trust `True`, approved DNS, successful SRV lookup, synchronized domain time.
-- [ ] Final Group Policy report exists; intended local policy and memberships persist after refresh/reboot.
-- [ ] Fresh approved domain login, required local recovery login, and appropriate administrator elevation succeed.
-- [ ] Every required role passes its real client transaction under the intended ordinary identity.
-- [ ] Protection/firewall/update state checked; existing evidence and logs preserved; no new optional work started.
-- [ ] Any failed change has a targeted rollback and retest recorded. Use the [member recovery table](../windows-server-member.md#member-recovery).
+- [ ] **S066** — [Remove one unauthorized startup entry](../windows-server-member.md#s066). **Status / evidence / time / Δ:** ____________________
+- [ ] **S067** — [Disable a confirmed planted scheduled task](../windows-server-member.md#s067). **Status / evidence / time / Δ:** ____________________
+- [ ] **S068** — [Fix an unsafe service binary or replaceable path](../windows-server-member.md#s068). **Status / evidence / time / Δ:** ____________________
+- [ ] **S069** — [Inspect WMI persistence; delete only an exact confirmed binding](../windows-server-member.md#s069). **Status / evidence / time / Δ:** ____________________
+- [ ] **S070** — [Remove an unauthorized accessibility debugger redirect](../windows-server-member.md#s070). **Status / evidence / time / Δ:** ____________________
+- [ ] **S071** — [Remove an unauthorized hosts-file redirect](../windows-server-member.md#s071). **Status / evidence / time / Δ:** ____________________
+- [ ] **S072** — [Map an unexpected listener to its real owner](../windows-server-member.md#s072). **Status / evidence / time / Δ:** ____________________
+- [ ] **S073** — [Enable PowerShell logging and confirm new events](../windows-server-member.md#s073). **Status / evidence / time / Δ:** ____________________
+- [ ] **S074** — [Give event logs useful capacity without stopping new events](../windows-server-member.md#s074). **Status / evidence / time / Δ:** ____________________
+- [ ] **S075** — [Disable LLMNR after confirming proper DNS works](../windows-server-member.md#s075). **Status / evidence / time / Δ:** ____________________
+- [ ] **S076** — [Disable NetBIOS only on a compatible interface](../windows-server-member.md#s076). **Status / evidence / time / Δ:** ____________________
+- [ ] **S077** — [Turn off AutoPlay and automatic AutoRun commands](../windows-server-member.md#s077). **Status / evidence / time / Δ:** ____________________
+- [ ] **S078** — [Lock an idle interactive session](../windows-server-member.md#s078). **Status / evidence / time / Δ:** ____________________
+- [ ] **S079** — [Enable browser protection appropriate to the version](../windows-server-member.md#s079). **Status / evidence / time / Δ:** ____________________
+- [ ] **S080** — [Restrict only the removable-storage access actually prohibited](../windows-server-member.md#s080). **Status / evidence / time / Δ:** ____________________
 
-**Final time / score:** ____________________ **Score change:** ____________________
+## 3:30–4:00 — Final verification and recovery
 
-**Required client tests passed:** ____________________
+Stop new optional hardening. Allow time for any required reboot, post-restart tests, actual idle timeout, and a targeted recovery.
 
-**Blocked checks / exact error / next owner or action:** ____________________
+- [ ] **S092** — [Final thirty minutes: fresh sessions, actual work and recovery](../windows-server-member.md#s092). **Status / evidence / time / Δ:** ____________________
 
-**Changes reversed and retest results:** ____________________
+## Final member evidence
+
+Complete the [member health pass](../windows-server-member.md#member-final) and use the [recovery table](../windows-server-member.md#member-recovery) for a failed transaction.
+
+| Required outcome | Actual result / evidence |
+| --- | --- |
+| Fresh approved local recovery login and administrator elevation | ____________________ |
+| Fresh approved domain authentication and intended ordinary-user access | ____________________ |
+| Secure channel True; internal DNS and DC locator lookup succeed | ____________________ |
+| Domain time configuration/source synchronized | ____________________ |
+| Password/lockout values, memberships and winning policies persist | ____________________ |
+| Required IIS/FTP/SMB/DNS/DHCP/application transactions | ____________________ |
+| New approved RDP/WinRM session, if required | ____________________ |
+| Protection, firewall, audit/logging and update results | ____________________ |
+| Required restart and actual post-restart idle test | ____________________ |
+| Final score / time; blocked tasks and exact errors | ____________________ |
+
+## Change log
+
+Add rows for each meaningful change; keep originals and recovery steps specific.
+
+| Time / task | Exact object or setting | Original value | New value | Verification / score change | Narrow undo / remaining issue |
+| --- | --- | --- | --- | --- | --- |
+| ____ | ____ | ____ | ____ | ____ | ____ |
+| ____ | ____ | ____ | ____ | ____ | ____ |
+| ____ | ____ | ____ | ____ | ____ | ____ |

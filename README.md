@@ -1,6 +1,6 @@
 # 🛡️ CyberPatriot 2026–2027 — Complete Security Handbook
 
-**One README. Four platform areas. One shared General library.** Choose the image you are working on below, then use **Ctrl+F** within its guide. Every platform guide emphasizes **🔎 Check → 🛠️ Fix → ✅ Verify → ↩️ Undo** and clearly flags risky changes.
+**One README. Four platform areas. One shared General library.** Choose the image you are working on below, then use **Ctrl+F** within its guide. Follow each guide's **Check → Fix → Verify → Undo** steps and its conditions for making a change.
 
 > [!IMPORTANT]
 > **The active competition image README and current round rules take priority.** Identify authorized accounts and required services, preserve forensic evidence, retain administrative access, and verify the scoring report after changes. Sample settings are not guaranteed scoring items. Only use external sites or tools when permitted.
@@ -10,7 +10,7 @@
 | Image / activity | Complete handbook | Searchable forensics | Printable checklist |
 |---|---|---|---|
 | 🪟 **Windows 10 / 11** | [Windows workstation](Windows/windows-10-11.md) | [Windows forensics](Windows/forensics.md) | [Checklist PDF](Windows/Checklists/windows-10-11-checklist.pdf) |
-| 🖥️ **Windows Server / AD** | [Start here: identify server + four-hour route](Server/windows-server.md) · [Standalone](Server/windows-server-standalone.md) · [Domain Member](Server/windows-server-member.md) · [Domain Controller](Server/windows-server-dc.md) | [Server forensics](Server/forensics.md) | [Choose one timed server tracker](Server/Checklists/windows-server-checklist.md) |
+| 🖥️ **Windows Server / AD** | [Start here: README + identification only](Server/windows-server.md) → choose a complete guide: [Standalone](Server/windows-server-standalone.md) · [Domain Member](Server/windows-server-member.md) · [Domain Controller](Server/windows-server-dc.md) | [Server forensics](Server/forensics.md) | [Choose one complete server tracker](Server/Checklists/windows-server-checklist.md) |
 | 🌐 **Cisco dCloud Packet Tracer / quiz** | [VM launch, configuration and submission guide](Cisco/packet-tracer.md) · [Networking quiz](Cisco/cisco-quiz.md) | Use activity tasks / topology first | [Cisco checklist PDF](Cisco/Checklists/cisco-packet-tracer-checklist.pdf) |
 | 🐧 **Debian 12 — State Round** | [Beginner guide with a four-hour route](Linux/Debian/debian.md) | [Linux forensics](Linux/forensics.md) | [Timed tracker and optional checks](Linux/Debian/Checklists/debian-checklist.md) |
 | 🌿 **Linux Mint** | [Beginner guide with a four-hour route](Linux/Mint/linux-mint.md) | [Linux forensics](Linux/forensics.md) | [Timed tracker and optional checks](Linux/Mint/Checklists/linux-mint-checklist.md) |
@@ -28,12 +28,12 @@ Windows/
   forensics.md
   Checklists/   windows-10-11-checklist.md · windows-10-11-checklist.pdf
 Server/
-  windows-server.md                    ← role identification + shared four-hour reference
-  windows-server-standalone.md          ← standalone four-hour route + local-account policy
-  windows-server-member.md              ← member four-hour route + domain policy/trust
-  windows-server-dc.md                  ← DC four-hour route + AD/DNS/GPO procedures
+  windows-server.md                    ← README + server identification only
+  windows-server-standalone.md          ← complete standalone guide + four-hour route
+  windows-server-member.md              ← complete domain-member guide + four-hour route
+  windows-server-dc.md                  ← complete domain-controller guide + four-hour route
   forensics.md
-  Checklists/   shared + standalone + member + DC Markdown trackers
+  Checklists/   initial identification + one complete Markdown tracker per server role
 Cisco/
   packet-tracer.md · cisco-quiz.md
   Checklists/   cisco-packet-tracer-checklist.md · cisco-packet-tracer-checklist.pdf
