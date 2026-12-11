@@ -1,13 +1,16 @@
-# Windows Server — choose the correct State Round tracker
+# Windows Server — choose one four-hour route
 
-1. Start with [Windows Server identification and shared baseline](../windows-server.md).
-2. Identify DomainRole using the commands in that guide.
-3. Complete the matching role-specific tracker:
+Start with [Windows Server identification and the shared guide](../windows-server.md). Complete preparation **S001–S005**, identify the actual role, then follow **one** role guide's timed route. Keep its tracker and the [shared tracker](windows-server-common-checklist.md) open together.
 
-- [Standalone Server tracker](windows-server-standalone-checklist.md)
-- [Domain Member Server tracker](windows-server-member-checklist.md)
-- [Domain Controller tracker](windows-server-dc-checklist.md)
+| Result | Detailed guide | Role tracker |
+|---|---|---|
+| ProductType 3; DomainRole 2; PartOfDomain False | [Standalone / workgroup](../windows-server-standalone.md) | [12 role cards](windows-server-standalone-checklist.md) |
+| ProductType 3; DomainRole 3; PartOfDomain True | [Domain Member](../windows-server-member.md) | [16 role cards](windows-server-member-checklist.md) |
+| ProductType 2; DomainRole 4 or 5 | [Domain Controller](../windows-server-dc.md) | [27 role cards](windows-server-dc-checklist.md) |
 
-Do not complete DC-only checks on standalone/member servers. Do not use local-account procedures for domain users on a DC. Optional roles are covered in the shared guide.
+The shared **63 cards** include conditional IIS/FTP/DNS/DHCP/SMB and advanced checks. Use the applicable ones **inside the same four hours**; do not finish all shared cards and then start another full role pass. All three routes reserve **3:30–4:00** for final verification, necessary restart and recovery.
 
-**Image:** __________ **Windows Server version:** __________ **DomainRole:** __________ **Starting score:** __________
+Check **verified / N/A with reason / unresolved with reason**, and record actual score changes. A missing required service is unresolved. Keep passwords out of the tracker. The active image README decides accounts, services and exact requirements.
+
+**Image:** __________ **Version/build:** __________ **Core/Desktop:** __________
+**DomainRole / chosen route:** __________ **Starting score/time:** __________
