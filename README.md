@@ -12,10 +12,12 @@
 | 🪟 **Windows 10 / 11** | [Windows workstation](Windows/windows-10-11.md) | [Windows forensics](Windows/forensics.md) | [Checklist PDF](Windows/Checklists/windows-10-11-checklist.pdf) |
 | 🖥️ **Windows Server / AD** | [Start here: identify server + four-hour route](Server/windows-server.md) · [Standalone](Server/windows-server-standalone.md) · [Domain Member](Server/windows-server-member.md) · [Domain Controller](Server/windows-server-dc.md) | [Server forensics](Server/forensics.md) | [Choose one timed server tracker](Server/Checklists/windows-server-checklist.md) |
 | 🌐 **Cisco dCloud Packet Tracer / quiz** | [VM launch, configuration and submission guide](Cisco/packet-tracer.md) · [Networking quiz](Cisco/cisco-quiz.md) | Use activity tasks / topology first | [Cisco checklist PDF](Cisco/Checklists/cisco-packet-tracer-checklist.pdf) |
-| 🐧 **Debian 12 — State Round** | [Ordered fix-and-verify guide](Linux/Debian/debian.md) | [Linux forensics](Linux/forensics.md) | [80-check categorized tracker](Linux/Debian/Checklists/debian-checklist.md) |
-| 🌿 **Linux Mint** | [Categorized 80-check step-by-step guide](Linux/Mint/linux-mint.md) | [Linux forensics](Linux/forensics.md) | [60-task Markdown tracker](Linux/Mint/Checklists/linux-mint-checklist.md) |
+| 🐧 **Debian 12 — State Round** | [Beginner guide with a four-hour route](Linux/Debian/debian.md) | [Linux forensics](Linux/forensics.md) | [Timed tracker and optional checks](Linux/Debian/Checklists/debian-checklist.md) |
+| 🌿 **Linux Mint** | [Beginner guide with a four-hour route](Linux/Mint/linux-mint.md) | [Linux forensics](Linux/forensics.md) | [Timed tracker and optional checks](Linux/Mint/Checklists/linux-mint-checklist.md) |
 | 🟠 **Ubuntu** | [Ubuntu handbook](Linux/Ubuntu/ubuntu.md) | [Linux forensics](Linux/forensics.md) | Manual reference only |
 | 🐡 **FreeBSD** | [FreeBSD handbook](Misc/FreeBSD/freebsd.md) | [BSD-specific forensic quick reference](General/forensics-workflows.md#freebsd-quick-reference) | FreeBSD commands differ from Linux |
+
+**For a four-hour Linux session:** open your distribution's guide and follow its timed route. Each guide separates the main pass from checks for specific server roles and advanced findings. Use the matching Markdown tracker; the old Debian checklist PDF is superseded. The image README determines which settings and services apply, and only its Scoring Report confirms points.
 
 ## 🗂️ Repository layout
 
@@ -61,7 +63,7 @@ Misc/
 
 The checklist PDFs above are for printing; use the matching Markdown for practice progress. Keep competition-specific notes, credentials, session details and screenshots private and follow the current round's resource rules.
 
-[Windows 10/11](Windows/Checklists/windows-10-11-checklist.md) · [Windows Server](Server/Checklists/windows-server-checklist.md) · [Debian](Linux/Debian/Checklists/debian-checklist.md) · [Cisco](Cisco/Checklists/cisco-packet-tracer-checklist.md)
+[Windows 10/11](Windows/Checklists/windows-10-11-checklist.md) · [Windows Server](Server/Checklists/windows-server-checklist.md) · [Debian](Linux/Debian/Checklists/debian-checklist.md) · [Linux Mint](Linux/Mint/Checklists/linux-mint-checklist.md) · [Cisco](Cisco/Checklists/cisco-packet-tracer-checklist.md)
 
 ## 📜 Reference and reuse notice
 
